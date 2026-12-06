@@ -1,0 +1,40 @@
+// Trophy Roofing & Construction: a 1-story ranch on a semi-rural lane at mid-morning. Teal shingle rows, cyan ridge, black trim and gutters, then the ranch fence rises.
+const Q = new URLSearchParams(location.search); const q = (k, d) => (Q.has(k) ? +Q.get(k) : d);
+export const config = {
+  model: new URL('../models/house.glb.js', import.meta.url).href,
+  sky: 'img/sky.webp', skyRot: q('rot', 0.35), skyMode: 'far', skyBlur: 0.004,
+  textures: {
+    shingles: { src: 'img/tex-shingles.webp', scale: 1.2, nstr: 6, rough: 0.86, color: 0xffffff, filter: 'sepia(1) hue-rotate(128deg) saturate(2.6) brightness(0.92) contrast(1.1)' },
+    limestone: { src: 'img/tex-limestone.webp', scale: 1.1, nstr: 7, rough: 0.92, nscale: 1.4, color: 0xf2ebdb },
+    cedar: { src: 'img/tex-cedar.webp', scale: 1.0, nstr: 3, rough: 0.72, filter: 'saturate(0.7) brightness(1.0)' },
+    concrete: { src: 'img/tex-concrete.webp', scale: 2.0, nstr: 2.5, rough: 0.85, color: 0xd8d3c8 },
+    grass: { src: 'img/tex-grass.webp', scale: 2.0, nstr: 3, rough: 0.95, color: 0xd9cf96, filter: 'sepia(0.55) brightness(1.55) saturate(0.75)' },
+    leaves: { src: 'img/tex-grass.webp', scale: 0.5, nstr: 9, rough: 0.85, color: 0x5a7a44, nscale: 2.5 },
+  },
+  materials: [
+    [/^tree_/, 'hide'],
+    [/^ridge_cap/, { color: 0x1fb8cf, roughness: 0.36, metalness: 0.5 }],
+    [/^drip_edge/, { color: 0x15191b, roughness: 0.4, metalness: 0.5 }],
+    [/^front_door/, { color: 0x1fb8cf, roughness: 0.4 }],
+    [/^walls_siding/, { color: 0xe4e6e3, roughness: 0.82 }],
+    [/^(fascia|soffit|trim)/, { color: 0x1b2022, roughness: 0.55 }],
+    [/^(roof_course|starter_course)/, 'shingles'],
+    [/^(gutter|downspout)/, { color: 0x15191b, roughness: 0.38, metalness: 0.4 }],
+    [/^fence_ranch/, { color: 0x1fb8cf, roughness: 0.42, metalness: 0.45 }],
+    [/mortar/, { color: 0xb7b2a8, roughness: 0.95 }], [/limestone|wainscot/, 'limestone'],
+    [/glass/, { color: 0x1f2c38, roughness: 0.06, metalness: 0.7 }],
+    [/porch_post|carport_post|carport_beam/, 'cedar'],
+    [/concrete|foundation|porch_floor|front_walk|gravel/, 'concrete'], [/leaves|shrub/, 'leaves'],
+  ],
+  steps: [
+    [/^roof_truss_/, 0.02, 0.14, 1], [/^roof_deck_/, 0.13, 0.24, 1], [/^underlayment_/, 0.25, 0.35, 1],
+    [/^(drip_edge|starter_course)/, 0.36, 0.42, 1], [/^roof_course_/, 0.41, 0.72, 1],
+    [/^(roof_vent|pipe_boot)/, 0.72, 0.78, 1], [/^ridge_cap/, 0.76, 0.82, 1],
+    [/^(gutter_|downspout_|fascia|soffit)/, 0.81, 0.86, 1],
+    [/^fence_ranch/, 0.87, 0.97, 1],
+  ],
+  dusk: null, lamps: [],
+  focus: [q('fx', 2.0), q('fy', 1.5), 0], focusPhone: [q('fxp', 0), q('fyp', 1.5), 0], fitW: q('fit', 27), fitWPhone: q('fitp', 31), lawn: { key: 'grass', radius: q('lr', 160), tint: 0xd9cf96 },
+  sun: { color: 0xfff1d8, intensity: 2.9, pos: [q('sx', -12), q('sy', 14), q('sz', 8)] }, exposure: q('ex', 1.3), domeGain: q('dome', 1.35), envIntensity: 1.2,
+  cam: { a0: q('a0', -0.4), a1: q('a1', 0.3), heroA: 0.2, elevHero: q('eh', 0.06), elevBuild: q('eb', 0.2), elevEnd: q('ee', 0.07), fovDesk: 34, fovPhone: 48, shareDesk: q('sd', 0.5), sharePhone: q('shp', 1.1), offsetPhone: q('off', 0.3) },
+};
