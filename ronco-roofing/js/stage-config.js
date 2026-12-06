@@ -1,0 +1,39 @@
+// Ronco Roofing and Fences: ChatGPT 2-story brick-and-stone house (house_2story_gable_stone.glb) in the spring street panorama.
+// Shingle rows tinted mocha, deck-rust ridge cap, starter and door, ink gutters. Query params (?rot=, ?a0=...) are for tuning only.
+const q = (k, d) => { const v = new URLSearchParams(location.search).get(k); return v === null ? d : +v; };
+export const config = {
+  model: new URL('../models/gablestone.glb.js', import.meta.url).href,
+  sky: 'img/sky.webp', skyMode: 'far', skyRot: q('rot', 0.4), skyBlur: 0.006,
+  textures: {
+    shingles: { src: 'img/tex/tex-shingles.webp', scale: 1.4, nstr: 6, rough: 0.84, filter: 'brightness(2.3) saturate(0.15)', color: 0x8a7262 },
+    brick: { src: 'img/tex/tex-brick.webp', scale: 1.7, nstr: 4, rough: 0.9, filter: 'saturate(0.9) brightness(1.02)' },
+    limestone: { src: 'img/tex/tex-limestone.webp', scale: 1.1, nstr: 7, rough: 0.92, nscale: 1.4, color: 0xe9e0cf },
+    concrete: { src: 'img/tex/tex-concrete.webp', scale: 2.0, nstr: 2.5, rough: 0.85, color: 0xd6d2ca },
+    grass: { src: 'img/tex/tex-grass.webp', scale: 2.0, nstr: 3, rough: 0.95, color: 0xc4cf95, filter: 'saturate(0.55) brightness(1.1)' },
+    leaves: { src: 'img/tex/tex-grass.webp', scale: 0.5, nstr: 9, rough: 0.85, color: 0x5f7a3c, nscale: 2.5 },
+  },
+  materials: [
+    [/^tree/, 'hide'], [/lawn|ground/, 'hide'],
+    [/^window_\d+_glass/, { color: 0x2f4a63, roughness: 0.06, metalness: 0.2 }],
+    [/^window_\d+_stone/, 'limestone'],
+    [/^front_door/, { color: 0xa4322f, roughness: 0.4 }],
+    [/^garage_door/, { color: 0xe8e4dc, roughness: 0.6 }],
+    [/^(ridge_cap|starter_course)/, { color: 0xa4322f, roughness: 0.5, metalness: 0.2 }],
+    [/^(drip_edge|valley_flashing|pipe_boot|roof_vent)/, { color: 0x1d1411, roughness: 0.4, metalness: 0.5 }],
+    [/^roof_course/, 'shingles'],
+    [/^(gutter|downspout)/, { color: 0x1d1411, roughness: 0.45, metalness: 0.4 }],
+    [/^(fascia|soffit|window|trim|porch_)/, { color: 0xf3efe6, roughness: 0.65 }],
+    [/^walls_siding/, { color: 0xe6dcc6, roughness: 0.8 }],
+    [/^walls_stone_stone/, 'limestone'], [/^walls_brick_brick/, 'brick'],
+    [/^(foundation|driveway|front_walk)/, 'concrete'], [/^shrub/, 'leaves'],
+  ],
+  steps: [
+    [/^roof_truss_/, 0.02, 0.15, 1], [/^roof_deck_/, 0.15, 0.30, 1], [/^(valley_flashing|pipe_boot)/, 0.29, 0.33, 1],
+    [/^underlayment_/, 0.32, 0.43, 1], [/^(drip_edge|starter_course)/, 0.42, 0.46, 1], [/^roof_course_/, 0.45, 0.70, 1],
+    [/^roof_vent/, 0.68, 0.72, 1], [/^ridge_cap/, 0.71, 0.78, 1], [/^(fascia|soffit)/, 0.78, 0.82, 1], [/^(gutter_|downspout_)/, 0.80, 0.92, 1],
+  ],
+  dusk: null, lamps: [],
+  focus: [q('fx', 0), q('fy', 3.6), q('fz', 0)], fitW: q('fw', 23.5), fitWPhone: q('fwp', 32), lawn: { key: 'grass', radius: 78, tint: 0xffffff },
+  cam: { flip: true, a0: q('a0', -0.2), a1: q('a1', 0.45), heroA: q('ha', 0.25), elevHero: 0.06, elevBuild: 0.3, elevEnd: 0.09, radEnd: 1.1, fovDesk: 32, fovPhone: 46, shareDesk: q('sd', 0.5), sharePhone: 1.25, offsetPhone: q('op', 0.31) },
+  sun: { color: 0xfff6e8, intensity: q('si', 2.1), pos: [q('sx', 10), q('sy', 13), q('sz', 12)] }, exposure: q('ex', 1.3), envIntensity: q('ei', 1.5),
+};
