@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>TOP-TIER WOOD STAINING | Fence staining</title>
+<meta name="description" content="TOP-TIER WOOD STAINING. Homeowners hire Espi to power wash and stain their fences. 5.0 from 40 Google reviews. Call (682) 206-7177.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232A1C13'/><rect x='7' y='5' width='5' height='22' fill='%23D08A4A'/><rect x='14' y='5' width='5' height='22' fill='%23D08A4A'/><rect x='21' y='5' width='5' height='22' fill='%23A9A59C'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "TOP-TIER WOOD STAINING",
+  "telephone": "+1-682-206-7177",
+  "description": "Fence contractor. Customer reviews on Google mention fence staining."
+}
+</script>
+<style>
+:root {
+  --sc-canvas: #ECEEEA;
+  --sc-surface: #E1E4DE;
+  --sc-ink: #24170E;
+  --sc-ink-soft: #5A4636;
+  --sc-accent: #1F4E79;
+  --sc-accent-ink: #F4F6F8;
+  --sc-font-display: "Fraunces", Georgia, serif;
+  --sc-font-text: "Work Sans", system-ui, sans-serif;
+  --bone: #ECEEEA;
+  --walnut: #2A1C13;
+  --walnut-2: #3A2719;
+  --grey: #CFCBC2;
+  --tobacco: #B98052;
+  --darkwalnut: #7A5238;
+  --stain: var(--tobacco);
+  --metal: #B9BEC2;
+  --metal-d: #7C8388;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+html { background: var(--sc-canvas); }
+body { margin: 0; background: var(--sc-canvas); color: var(--sc-ink); font-family: var(--sc-font-text); font-size: 1.0625rem; line-height: 1.6; }
+.sc-body, p { color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sc-accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--sc-font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1; margin: 0; font-variation-settings: "opsz" 144; }
+.wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); box-sizing: border-box; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--sc-accent); color: var(--sc-accent-ink); font-weight: 600; font-size: 1.0625rem; text-decoration: none; border-radius: 999px; padding: 15px 26px; white-space: nowrap; transition: transform 140ms var(--ease), background-color 140ms; }
+.btn:hover { transform: translateY(-2px); background: #2A6094; }
+.btn:active { transform: translateY(0) scale(.98); }
+.textlink { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.textlink:hover { text-decoration-color: var(--sc-accent); }
+.cite { display: block; margin-top: 10px; font-size: 0.9375rem; color: var(--sc-ink-soft); font-family: var(--sc-font-text); font-style: normal; }
+
+/* banner (no nav bar: one shot, one entry point) */
+.banner { background: var(--walnut); color: var(--bone); font-size: 0.9375rem; padding: 12px 0; position: relative; z-index: 5; }
+
+/* ---------- the fence: real wood texture, stain coat tinted live ---------- */
+.fence { display: flex; gap: 4px; }
+.board { position: relative; flex: 1 0 0; min-width: 0; background-color: #B5B1A8; background-image: url(assets/grain.svg); background-repeat: repeat-y; background-size: 980% auto; clip-path: polygon(0 18px, 50% 0, 100% 18px, 100% 100%, 0 100%); --f: 0; --wet: 0; }
+.board:nth-child(9n+1) { background-position: 0% 10%; }
+.board:nth-child(9n+2) { background-position: 11.2% 40%; }
+.board:nth-child(9n+3) { background-position: 22.6% 0%; }
+.board:nth-child(9n+4) { background-position: 34.4% 70%; }
+.board:nth-child(9n+5) { background-position: 46.8% 25%; }
+.board:nth-child(9n+6) { background-position: 58.4% 90%; }
+.board:nth-child(9n+7) { background-position: 70% 50%; }
+.board:nth-child(9n+8) { background-position: 82.2% 15%; }
+.board:nth-child(9n+9) { background-position: 96.6% 60%; }
+.coat { position: absolute; inset: 0; background: var(--stain); mix-blend-mode: multiply; clip-path: inset(0 0 calc((1 - var(--f)) * 100%) 0); filter: brightness(calc(1 - var(--wet) * .16)) saturate(calc(1 + var(--wet) * .25)); }
+.sheen { position: absolute; left: 0; right: 0; height: 42px; top: calc(var(--f) * 100% - 42px); background: rgba(255,240,215,.22); mix-blend-mode: screen; opacity: calc(var(--wet) * .9); pointer-events: none; }
+.coat-all .coat { --f: 1; }
+
+/* ---------- 1 · hero: sky / trees / headline / fence / brush & can ---------- */
+.hero { position: relative; overflow: hidden; min-height: max(calc(100svh - 46px), 700px); background: #CFDCE6; isolation: isolate; }
+.plane { position: absolute; left: 0; right: 0; pointer-events: none; }
+.plane > .pd { width: 100%; height: 100%; transform: translate3d(calc(var(--mx, 0) * var(--d, 0) * 1px), calc(var(--my, 0) * var(--d, 0) * 1px), 0); transition: transform 600ms var(--ease); }
+.p-sky { top: -60px; bottom: 34%; z-index: 0; }
+.p-sky img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.p-haze { inset: 0; z-index: 1; }
+.p-haze svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.p-trees { bottom: 30%; height: 34%; z-index: 2; }
+.p-trees svg { width: 100%; height: 100%; display: block; }
+.hero__type { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(44% - 0.14em); }
+.hero__type .wrap { display: block; }
+.hero h1 { font-size: clamp(3.4rem, 1rem + 7.2vw, 8.4rem); line-height: .9; color: var(--walnut); }
+.hero h1 span { display: block; }
+.p-fence { bottom: 0; height: 44%; z-index: 4; }
+.p-fence .fence { height: 100%; }
+.p-fence .board { flex: 0 0 clamp(58px, 6.6vw, 104px); }
+.p-fore { bottom: -8px; height: 26%; z-index: 6; }
+.p-fore svg { position: absolute; display: block; }
+.grass { left: 0; bottom: 0; width: 100%; height: 70px; }
+.can { right: clamp(12px, 6vw, 110px); bottom: 26px; width: clamp(110px, 12vw, 190px); height: auto; }
+.p-fence .pd { position: relative; }
+.hero .brush { position: absolute; z-index: 5; width: clamp(70px, 6vw, 110px); left: calc(8 * (clamp(58px, 6.6vw, 104px) + 4px) + clamp(58px, 6.6vw, 104px) * .05); top: calc(56% - clamp(70px, 6vw, 110px) * 2.1); transform: rotate(-16deg); transform-origin: 50% 100%; }
+.hero__card { position: absolute; z-index: 7; border-top: 6px solid var(--walnut); left: max(clamp(20px, 4vw, 56px), calc((100% - 1320px) / 2 + clamp(20px, 4vw, 56px))); bottom: clamp(20px, 5vh, 56px); width: calc(100% - 2 * clamp(20px, 4vw, 56px)); box-sizing: border-box; max-width: 32rem; background: #F5F6F3; padding: clamp(20px, 2.4vw, 30px); }
+.hero__card .lede { font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem); line-height: 1.4; margin: 0; }
+.hero__card .rating { margin: 10px 0 0; color: var(--sc-ink-soft); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 20px; }
+.motes span { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,236,200,.85); animation: mote 9s ease-in-out infinite; }
+@keyframes mote { 0%,100% { transform: translate(0,0); opacity: .2; } 50% { transform: translate(18px,-26px); opacity: .9; } }
+
+/* ---------- 2 · washed first ---------- */
+.washed { background: var(--grey); }
+.washed .wrap { display: grid; grid-template-columns: 6fr 6fr; gap: clamp(28px, 5vw, 80px); align-items: center; padding-block: clamp(80px, 12vw, 170px); }
+.washed h2 { font-size: clamp(2.6rem, 1.2rem + 4vw, 5.4rem); }
+.washed .strip { aspect-ratio: 16 / 10; position: relative; overflow: hidden; background: url(assets/grain.svg) 30% 40% / cover; }
+.washed .strip .dirty { position: absolute; inset: 0; background: rgba(80,88,62,.55); mix-blend-mode: multiply; clip-path: inset(0 0 0 calc(var(--w, 0) * 100%)); }
+.washed .strip .line { position: absolute; top: 0; bottom: 0; left: calc(var(--w, 0) * 100%); width: 3px; background: rgba(255,255,255,.7); }
+.washed .strip figcaption { position: absolute; left: 12px; bottom: 10px; background: rgba(242,236,226,.92); padding: 4px 10px; font-size: 0.875rem; }
+.washed blockquote { margin: 26px 0 0; font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(1.2rem, 1rem + .5vw, 1.5rem); line-height: 1.2; }
+
+/* ---------- 3 · PEAK: the coat ---------- */
+.peak { background: var(--walnut); color: var(--bone); }
+.peak .btn, .peak :focus-visible { outline-color: #9CC3E6; }
+.peak .stage { height: 100svh; display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.peak h2 { font-size: clamp(2.2rem, 1.2rem + 2.8vw, 4rem); }
+.peak .art { position: relative; height: min(76svh, 720px); }
+.peak .fence { height: 100%; gap: 5px; }
+.peak .board { clip-path: polygon(0 26px, 50% 0, 100% 26px, 100% 100%, 0 100%); }
+.hw { position: absolute; z-index: 3; pointer-events: none; }
+.hw svg { display: block; width: 100%; height: auto; }
+.hw.h1 { top: 14%; }
+.hw.h2 { top: 72%; }
+.peak .brush { position: absolute; z-index: 4; left: 0; top: 0; width: clamp(64px, 6vw, 104px); transform-origin: 30% 100%; will-change: transform; pointer-events: none; }
+.peak .brush.is-off { opacity: 0; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.swatches button { display: inline-flex; align-items: center; gap: 10px; font: 600 0.9375rem/1 var(--sc-font-text); padding: 10px 16px 10px 10px; border-radius: 999px; border: 2px solid rgba(242,236,226,.35); background: transparent; color: var(--bone); cursor: pointer; transition: border-color 150ms, transform 140ms var(--ease); }
+.swatches button i { width: 22px; height: 22px; border-radius: 50%; display: block; }
+.swatches button[aria-pressed="true"] { border-color: var(--bone); background: rgba(242,236,226,.1); }
+.swatches button:hover { transform: translateY(-1px); }
+.note { margin: 10px 0 0; font-size: 0.9375rem; color: #D7CBBB; }
+.slot { position: relative; min-height: 13.5rem; margin-top: 26px; }
+.slot .q { position: absolute; inset: 0 0 auto 0; }
+.slot blockquote { margin: 0; font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(1.3rem, 1rem + .7vw, 1.7rem); line-height: 1.2; }
+.peak .cite { color: #D7CBBB; }
+
+/* ---------- 4 · more than fences ---------- */
+.range { background: var(--bone); }
+.range .wrap { padding-block: clamp(80px, 11vw, 160px); }
+.range h2 { font-size: clamp(2.6rem, 1.2rem + 4vw, 5.4rem); max-width: 14ch; }
+.range .lead { margin: 18px 0 0; max-width: 46ch; color: var(--sc-ink-soft); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); margin-top: clamp(36px, 5vw, 68px); }
+.job { display: flex; flex-direction: column; gap: 14px; }
+.job .draw { background: #DDE1D9; aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 18px; box-sizing: border-box; }
+.job .draw svg { width: 100%; height: 100%; display: block; }
+.job h3 { font-size: 1.75rem; }
+.job p, .job blockquote { margin: 0; }
+.job blockquote { font-size: 1.0625rem; }
+
+/* ---------- 5 · reviews ---------- */
+.reviews { background: #DFE3DC; }
+.reviews .wrap { padding-block: clamp(80px, 11vw, 150px); }
+.reviews .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; }
+.reviews h2 { font-size: clamp(2.6rem, 1.2rem + 4vw, 5.4rem); }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 34px); margin-top: clamp(28px, 4vw, 52px); }
+.rq { background: #F5F6F3; padding: 24px; margin: 0; }
+.rq blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+.rq.big blockquote { font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(1.4rem, 1.05rem + .9vw, 1.9rem); line-height: 1.22; }
+.photo-slot { background: #CDD3CA; padding: 24px; display: flex; flex-direction: column; justify-content: end; min-height: 14rem; }
+.photo-slot strong { font-family: var(--sc-font-display); font-weight: 600; font-size: 1.75rem; }
+
+/* ---------- 6 · questions ---------- */
+.faq { background: var(--bone); }
+.faq .wrap { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(24px, 4vw, 64px); padding-block: clamp(80px, 10vw, 140px); }
+.faq h2 { font-size: clamp(2.6rem, 1.2rem + 4vw, 5rem); }
+.faq dl { margin: 0; display: grid; gap: 30px; }
+.faq dt { font-family: var(--sc-font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.15; }
+.faq dd { margin: 8px 0 0; max-width: 62ch; }
+
+/* ---------- 7 · close: the stained fence, the sample card ---------- */
+.close { background: var(--walnut); color: var(--bone); position: relative; overflow: hidden; }
+.close .wall { position: relative; height: min(100svh, 980px); min-height: 640px; }
+.close .wall .sky { position: absolute; inset: 0 0 auto 0; height: 22%; background: url(assets/sky.svg) 50% 60% / cover; }
+.close .wall .fence { position: absolute; inset: 14% 0 0 0; }
+.close .wall .board { flex: 0 0 clamp(58px, 6.6vw, 104px); clip-path: polygon(0 22px, 50% 0, 100% 22px, 100% 100%, 0 100%); }
+.close .wall .grass { position: absolute; left: 0; bottom: -4px; width: 100%; height: 60px; }
+.card-pos { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); width: min(36rem, calc(100% - 40px)); }
+.card { position: relative; transform: rotate(-1.2deg); width: 100%; background: #F5F6F3; color: var(--sc-ink); padding: clamp(26px, 3.4vw, 44px); box-sizing: border-box; }
+.card .staple { position: absolute; top: 12px; left: 50%; width: 46px; height: 6px; margin-left: -23px; background: var(--metal); border-radius: 2px; }
+.card .chip { display: flex; gap: 0; height: 22px; margin: 6px 0 20px; }
+.card .chip span { flex: 1; }
+.card h2 { font-size: clamp(2.4rem, 1.4rem + 3vw, 4rem); }
+.card p { margin: 14px 0 0; }
+.card .num { display: block; font-family: var(--sc-font-display); font-weight: 600; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin: 14px 0 18px; text-decoration: none; }
+.close footer { padding-block: 26px 30px; font-size: 0.9375rem; color: #D7CBBB; }
+.close footer p { margin: 4px 0 0; }
+
+/* floating call */
+.float-call { position: fixed; right: clamp(16px, 3vw, 32px); bottom: 18px; z-index: 60; opacity: 0; visibility: hidden; transform: translateY(14px); pointer-events: none; transition: opacity 200ms, transform 200ms var(--ease), visibility 0s linear 200ms; }
+.float-call.on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+
+@media (max-width: 960px) {
+  .washed .wrap, .peak .stage, .faq .wrap { grid-template-columns: 1fr; }
+  .grid, .cols { grid-template-columns: 1fr; }
+  .p-fence { height: 40%; }
+  .p-trees { bottom: 28%; height: 26%; }
+  .peak .btn, .peak :focus-visible { outline-color: #9CC3E6; }
+.peak .stage { grid-template-rows: auto auto; align-content: center; gap: 14px; }
+  .peak .art { height: 38svh; }
+  .peak h2 { font-size: 1.9rem; }
+  .swatches { margin-top: 12px; }
+  .swatches button { padding: 8px 12px 8px 8px; font-size: 0.875rem; }
+  .note { font-size: 0.8125rem; margin-top: 6px; }
+  .slot { min-height: 11.5rem; margin-top: 12px; }
+  .slot blockquote { font-size: 1.2rem; }
+  .slot .cite { font-size: 0.8125rem; margin-top: 6px; }
+  .float-call { left: 16px; right: 16px; }
+  .float-call .btn { width: 100%; box-sizing: border-box; }
+  .card-pos { top: 50%; }
+}
+@media (max-width: 560px) {
+  .hero__type { top: 26px; bottom: auto; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero__card { padding: 18px; top: 148px; bottom: auto; }
+  .p-fence { height: 42%; }
+  .p-fence .board:nth-child(n+4):nth-child(-n+9) { --f: 0 !important; --wet: 0 !important; }
+  .p-fence .board:nth-child(3) { --f: .5 !important; --wet: 1 !important; }
+  .actions { margin-top: 16px; gap: 12px 20px; }
+  .can { width: 92px; bottom: 30px; }
+  .hero .brush { width: 64px; left: calc(2 * 62px + 6px); top: calc(50% - 141px); }
+  .p-fore { height: 18%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motes span { animation: none; }
+  .plane > .pd { transition: none; }
+  .peak.sc-act--pinned { height: auto !important; }
+  .peak .btn, .peak :focus-visible { outline-color: #9CC3E6; }
+.peak .stage { position: static !important; height: auto !important; padding-block: 80px; }
+  .peak .brush { display: none; }
+  .slot { min-height: 0; }
+  .slot .q { position: static; opacity: 1 !important; margin-bottom: 22px; }
+}
+</style>
+</head>
+<body>
+<span data-sc-progress></span>
+
+<div class="banner"><div class="wrap">Homepage preview for TOP-TIER WOOD STAINING, made by Ladder Leads. Not live.</div></div>
+
+<main id="top">
+
+  <!-- 1 · one afternoon, one fence -->
+  <section class="hero" id="hero" data-sc-act="flow" data-sc-drift="#CFDCE6" aria-labelledby="h1">
+    <div class="plane p-sky" data-sc-parallax="-1.4" aria-hidden="true"><div class="pd" style="--d:-6"><img src="assets/sky.svg" width="1800" height="945" alt="" fetchpriority="high"></div></div>
+    <div class="plane p-haze" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><radialGradient id="sun" cx="82%" cy="8%" r="60%"><stop offset="0" stop-color="#FFD696" stop-opacity=".55"/><stop offset=".7" stop-color="#FFD696" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#sun)"/></svg><div class="motes"><span style="left:62%;top:22%"></span><span style="left:74%;top:34%;animation-delay:-3s"></span><span style="left:86%;top:16%;animation-delay:-5s"></span><span style="left:55%;top:44%;animation-delay:-7s"></span></div></div>
+    <div class="plane p-trees" data-sc-parallax="-0.7" aria-hidden="true"><div class="pd" style="--d:-10">
+      <svg viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice">
+        <g fill="#5E6B47">
+          <circle cx="60" cy="210" r="90"/><circle cx="170" cy="170" r="110"/><circle cx="290" cy="220" r="90"/>
+          <circle cx="1180" cy="190" r="100"/><circle cx="1300" cy="150" r="120"/><circle cx="1430" cy="200" r="100"/><circle cx="1540" cy="170" r="110"/>
+        </g>
+        <g fill="#4A5638">
+          <circle cx="110" cy="250" r="80"/><circle cx="230" cy="240" r="90"/><circle cx="1240" cy="240" r="90"/><circle cx="1370" cy="230" r="100"/><circle cx="1500" cy="250" r="90"/>
+        </g>
+        <path d="M420 360 V230 L600 120 L780 230 V360Z" fill="#8C8F92"/>
+        <path d="M400 238 L600 108 L800 238 L786 250 L600 130 L414 250Z" fill="#5C5F63"/>
+        <path d="M760 360 V250 L900 170 L1040 250 V360Z" fill="#9A9C9E"/>
+        <path d="M744 258 L900 158 L1056 258 L1044 268 L900 178 L756 268Z" fill="#66696D"/>
+        <g fill="#3F4A30"><circle cx="980" cy="270" r="70"/><circle cx="1070" cy="250" r="80"/><circle cx="350" cy="280" r="70"/></g>
+        <rect x="0" y="300" width="1600" height="60" fill="#3F4A30"/>
+      </svg>
+    </div></div>
+
+    <div class="hero__type"><div class="wrap">
+      <h1 id="h1"><span>Top-Tier</span><span>Wood Staining</span></h1>
+    </div></div>
+    <div class="hero__card" data-sc-cue="0 1 0 0">
+      <p class="lede">Homeowners hire Espi to power wash and stain their fences.</p>
+      <p class="rating">5.0 from 40 Google reviews</p>
+      <div class="actions">
+        <a class="btn" href="tel:+16822067177">Call (682) 206-7177</a>
+        <a class="textlink" href="#reviews">Read homeowner reviews</a>
+      </div>
+    </div>
+
+    <div class="plane p-fence" data-sc-parallax="-0.25" aria-hidden="true"><div class="pd" style="--d:-3">
+      <div class="fence">
+        <div class="board" style="--f:1"><div class="coat"></div></div>
+        <div class="board" style="--f:1"><div class="coat"></div></div>
+        <div class="board" style="--f:1"><div class="coat"></div></div>
+        <div class="board" style="--f:1"><div class="coat"></div></div>
+        <div class="board" style="--f:1"><div class="coat"></div></div>
+        <div class="board" style="--f:1"><div class="coat"></div></div>
+        <div class="board" style="--f:1"><div class="coat"></div></div>
+        <div class="board" style="--f:1"><div class="coat"></div></div>
+        <div class="board" style="--f:.56;--wet:1"><div class="coat"></div><div class="sheen"></div></div>
+        <div class="board"><div class="coat"></div></div>
+        <div class="board"><div class="coat"></div></div>
+        <div class="board"><div class="coat"></div></div>
+        <div class="board"><div class="coat"></div></div>
+        <div class="board"><div class="coat"></div></div>
+        <div class="board"><div class="coat"></div></div>
+        <div class="board"><div class="coat"></div></div>
+        <div class="board"><div class="coat"></div></div>
+        <div class="board"><div class="coat"></div></div>
+        <div class="board"><div class="coat"></div></div>
+        <div class="board"><div class="coat"></div></div>
+      </div>
+      <svg class="brush" viewBox="0 0 120 300" aria-hidden="true"><use href="#brush-art"/></svg>
+    </div></div>
+
+    <div class="plane p-fore" data-sc-parallax="0.7" aria-hidden="true"><div class="pd" style="--d:8">
+      <svg class="can" viewBox="0 0 200 190">
+        <ellipse cx="100" cy="178" rx="92" ry="10" fill="rgba(30,20,12,.35)"/>
+        <path d="M22 40 V160 C22 176 178 176 178 160 V40Z" fill="#A9AEB2"/>
+        <path d="M22 40 V160 C22 176 178 176 178 160 V40Z" fill="url(#canshade)"/>
+        <rect x="22" y="70" width="156" height="62" fill="#E9E1D3"/>
+        <rect x="22" y="70" width="156" height="62" fill="url(#canshade)" opacity=".6"/>
+        <rect x="34" y="86" width="56" height="30" fill="var(--tobacco)"/>
+        <rect x="98" y="88" width="66" height="6" fill="#8C7F70"/><rect x="98" y="102" width="48" height="6" fill="#8C7F70"/>
+        <ellipse cx="100" cy="40" rx="78" ry="16" fill="#8A9096"/>
+        <ellipse cx="100" cy="41" rx="70" ry="12" fill="#6E4428"/>
+        <path d="M60 50 C58 70 62 78 60 92 C64 80 66 66 66 50Z" fill="#6E4428"/>
+        <path d="M22 40 C10 10 190 10 178 40" fill="none" stroke="#7C8388" stroke-width="4"/>
+      </svg>
+      <svg class="grass" viewBox="0 0 1200 70" preserveAspectRatio="none">
+        <path d="M0 70 V40 L8 18 L14 44 L22 8 L28 46 L38 20 L44 48 L54 14 L60 50 L70 24 L76 48 L88 10 L94 52 L104 22 L110 50 L120 16 L128 52 L138 26 L144 50 L156 12 L162 52 L172 28 L178 50 L190 18 L196 54 L206 24 L212 50 L224 10 L230 52 L240 26 L246 50 L258 16 L264 54 L274 30 L280 52 L292 14 L298 54 L308 28 L314 52 L326 12 L332 54 L342 24 L348 52 L360 18 L366 54 L376 26 L382 52 L394 10 L400 54 L410 30 L416 52 L428 16 L434 56 L444 24 L450 52 L462 12 L468 54 L478 28 L484 52 L496 18 L502 56 L512 26 L518 52 L530 14 L536 54 L546 30 L552 52 L564 12 L570 56 L580 26 L586 52 L598 18 L604 54 L614 28 L620 52 L632 10 L638 56 L648 26 L654 52 L666 16 L672 54 L682 30 L688 52 L700 12 L706 56 L716 24 L722 52 L734 18 L740 54 L750 28 L756 52 L768 14 L774 56 L784 26 L790 52 L802 10 L808 54 L818 30 L824 52 L836 16 L842 56 L852 24 L858 52 L870 12 L876 54 L886 28 L892 52 L904 18 L910 56 L920 26 L926 52 L938 14 L944 54 L954 30 L960 52 L972 12 L978 56 L988 26 L994 52 L1006 18 L1012 54 L1022 28 L1028 52 L1040 10 L1046 56 L1056 24 L1062 52 L1074 16 L1080 54 L1090 30 L1096 52 L1108 12 L1114 56 L1124 26 L1130 52 L1142 18 L1148 54 L1158 28 L1164 52 L1176 14 L1182 56 L1192 26 L1200 44 V70Z" fill="#55622F"/>
+      </svg>
+    </div></div>
+  </section>
+
+  <!-- 2 · washed first -->
+  <section id="washed" class="washed" data-sc-act="flow" data-sc-drift="#CFCBC2" aria-labelledby="h-washed">
+    <div class="wrap">
+      <figure class="strip" id="wash-strip" data-sc-in style="margin:0">
+        <div class="dirty"></div><div class="line"></div>
+      </figure>
+      <div>
+        <h2 id="h-washed" data-sc-cue="0.08 1 0.25 0" data-sc-kinetic="lines">Washed first, then stained.</h2>
+        <blockquote data-sc-cue="0.2 1 0.2 0">Dan F wrote that they were “very thorough in their process from power washing to performing the actual staining.”<span class="cite">Dan F · Google review, excerpt</span></blockquote>
+        <blockquote data-sc-cue="0.3 1 0.2 0">“It was completely stripped (power washed) and stained. It looks new.”<span class="cite">B J · Google review, excerpt</span></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · PEAK: the coat, one board at a time -->
+  <section id="coat" class="peak" data-sc-act="pin" data-sc-span="3.6" data-sc-drift="#2A1C13" aria-labelledby="h-coat">
+    <div data-sc-stage class="stage wrap">
+      <div class="art" id="coat-art">
+        <div class="fence" id="coat-fence" role="img" aria-label="Illustration: stain going onto a grey fence one board at a time, around the metal hinges">
+          <div class="board"><div class="coat"></div><div class="sheen"></div></div>
+          <div class="board"><div class="coat"></div><div class="sheen"></div></div>
+          <div class="board"><div class="coat"></div><div class="sheen"></div></div>
+          <div class="board"><div class="coat"></div><div class="sheen"></div></div>
+          <div class="board"><div class="coat"></div><div class="sheen"></div></div>
+          <div class="board"><div class="coat"></div><div class="sheen"></div></div>
+          <div class="board"><div class="coat"></div><div class="sheen"></div></div>
+          <div class="board"><div class="coat"></div><div class="sheen"></div></div>
+          <div class="board"><div class="coat"></div><div class="sheen"></div></div>
+        </div>
+        <div class="hw h1" id="hinge-a" aria-hidden="true">
+          <svg viewBox="0 0 300 40"><path d="M0 12 H230 L300 20 L230 28 H0Z" fill="var(--metal)"/><path d="M0 24 H230 L300 20 L230 28 H0Z" fill="var(--metal-d)" opacity=".6"/><g fill="#5F666B"><circle cx="20" cy="20" r="4"/><circle cx="90" cy="20" r="4"/><circle cx="160" cy="20" r="4"/><circle cx="230" cy="20" r="4"/></g></svg>
+        </div>
+        <div class="hw h2" id="hinge-b" aria-hidden="true">
+          <svg viewBox="0 0 300 40"><path d="M0 12 H230 L300 20 L230 28 H0Z" fill="var(--metal)"/><path d="M0 24 H230 L300 20 L230 28 H0Z" fill="var(--metal-d)" opacity=".6"/><g fill="#5F666B"><circle cx="20" cy="20" r="4"/><circle cx="90" cy="20" r="4"/><circle cx="160" cy="20" r="4"/><circle cx="230" cy="20" r="4"/></g></svg>
+        </div>
+        <svg class="brush" id="coat-brush" viewBox="0 0 120 300" aria-hidden="true"><use href="#brush-art"/></svg>
+      </div>
+      <div>
+        <h2 id="h-coat">The color, then the coat.</h2>
+        <div class="swatches" role="group" aria-label="Show the fence in a shade homeowners mention">
+          <button type="button" aria-pressed="true" data-stain="tobacco"><i style="background:#8A5A36"></i>Semi-solid tobacco</button>
+          <button type="button" aria-pressed="false" data-stain="walnut"><i style="background:#4E3324"></i>Dark walnut</button>
+        </div>
+        <p class="note">Drawn wood grain. Shades are approximate, not stain samples.</p>
+        <div class="slot">
+          <div class="q" data-sc-cue="0 0.22 0 0.2">
+            <blockquote>“he  provided us with samples of varying stains and patiently worked with us before we settled on a semi-solid tobacco and the fence looks amazing!”</blockquote>
+            <span class="cite">Julianna Robinson · Google review, excerpt</span>
+          </div>
+          <div class="q" data-sc-cue="0.22 0.4 0.15 0.2">
+            <blockquote>Paul Bernardini said Espi “gave us excellent advice on the color to use for the age of our fence.”</blockquote>
+            <span class="cite">Paul Bernardini · Google review, excerpt</span>
+          </div>
+          <div class="q" data-sc-cue="0.4 0.72 0.12 0.15">
+            <blockquote>“Very detailed on not having stain on metal parts.”</blockquote>
+            <span class="cite">Thomas Mahoney · Google review, excerpt</span>
+          </div>
+          <div class="q" data-sc-cue="0.72 1 0.15 0">
+            <blockquote>In a reply to Nicole F., the owner wrote: “excellent choice with the Dark Walnut.”</blockquote>
+            <span class="cite">Owner reply on Google</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="vstop" id="coat-metal" style="position:absolute;left:0;width:1px;height:1px;top:calc(0.5 * (100% - 100svh) + 24px)" aria-hidden="true"></span>
+  </section>
+
+  <!-- 4 · more than fences -->
+  <section id="more" class="range" data-sc-act="flow" data-sc-drift="#ECEEEA" aria-labelledby="h-more">
+    <div class="wrap">
+      <h2 id="h-more">More than fences.</h2>
+      <p class="lead">Other wood that homeowners mention in their reviews.</p>
+      <div class="grid">
+        <article class="job">
+          <div class="draw" data-sc-reveal="left" data-sc-reveal-at="0.05 0.35"><svg viewBox="0 0 240 180" role="img" aria-label="Drawing of a pergola">
+            <rect x="0" y="160" width="240" height="20" fill="#CFC6B6"/>
+            <g fill="var(--tobacco)"><rect x="40" y="50" width="14" height="112"/><rect x="186" y="50" width="14" height="112"/></g>
+            <rect x="20" y="40" width="200" height="14" fill="#9C6A43"/>
+            <g fill="#B98052"><rect x="24" y="22" width="8" height="22"/><rect x="52" y="22" width="8" height="22"/><rect x="80" y="22" width="8" height="22"/><rect x="108" y="22" width="8" height="22"/><rect x="136" y="22" width="8" height="22"/><rect x="164" y="22" width="8" height="22"/><rect x="192" y="22" width="8" height="22"/></g>
+            <rect x="14" y="18" width="212" height="8" fill="#8A5A36"/>
+          </svg></div>
+          <h3>Pergola</h3>
+          <blockquote>“Our fence and pergola look awesome.”<span class="cite">Meg Tweed · Google review, excerpt</span></blockquote>
+        </article>
+        <article class="job">
+          <div class="draw" data-sc-reveal="left" data-sc-reveal-at="0.1 0.4"><svg viewBox="0 0 240 180" role="img" aria-label="Drawing of a patio cover against a house wall">
+            <rect x="0" y="0" width="60" height="180" fill="#D8CFC0"/><rect x="14" y="40" width="30" height="50" fill="#AFC3CF"/>
+            <path d="M60 30 L236 64 L236 76 L60 44Z" fill="#8A5A36"/>
+            <g fill="#B98052"><rect x="120" y="50" width="12" height="114"/><rect x="210" y="64" width="12" height="100"/></g>
+            <rect x="60" y="56" width="176" height="10" fill="#9C6A43"/>
+            <rect x="0" y="162" width="240" height="18" fill="#CFC6B6"/>
+          </svg></div>
+          <h3>Patio cover</h3>
+          <blockquote>“I also hired him to stain my patio cover.”<span class="cite">Stephanie B · Google review, excerpt</span></blockquote>
+        </article>
+        <article class="job">
+          <div class="draw" data-sc-reveal="left" data-sc-reveal-at="0.15 0.45"><svg viewBox="0 0 240 180" role="img" aria-label="Drawing of a pavilion beside a garage door">
+            <path d="M10 70 L70 30 L130 70Z" fill="#8A5A36"/>
+            <g fill="#B98052"><rect x="22" y="70" width="10" height="92"/><rect x="108" y="70" width="10" height="92"/></g>
+            <rect x="140" y="60" width="96" height="102" fill="#D8CFC0"/>
+            <rect x="150" y="76" width="76" height="86" fill="#9C6A43"/>
+            <g stroke="#7A4E2F" stroke-width="3"><path d="M150 97 H226 M150 118 H226 M150 139 H226"/></g>
+            <rect x="0" y="162" width="240" height="18" fill="#CFC6B6"/>
+          </svg></div>
+          <h3>Pavilion and garage doors</h3>
+          <blockquote>David Kaiser had a “staining project on fence, pavilion and garage doors”.<span class="cite">David Kaiser · Google review, excerpt</span></blockquote>
+        </article>
+        <article class="job">
+          <div class="draw" data-sc-reveal="left" data-sc-reveal-at="0.05 0.35"><svg viewBox="0 0 240 180" role="img" aria-label="Drawing of a wooden bench in front of a house">
+            <rect x="20" y="20" width="200" height="120" fill="#D8CFC0"/>
+            <rect x="96" y="60" width="48" height="80" fill="#8A5A36"/><circle cx="134" cy="102" r="3" fill="#E9E1D3"/>
+            <g fill="#B98052"><rect x="40" y="70" width="44" height="40"/><rect x="156" y="70" width="44" height="40"/></g>
+            <rect x="30" y="140" width="180" height="10" fill="#9C6A43"/><rect x="40" y="150" width="8" height="14" fill="#7A4E2F"/><rect x="192" y="150" width="8" height="14" fill="#7A4E2F"/>
+            <rect x="0" y="162" width="240" height="18" fill="#CFC6B6"/>
+          </svg></div>
+          <h3>Bench and front of house</h3>
+          <blockquote>“I had him stain my fence,wooden bench, and front of house all turned out great!”<span class="cite">Juanita Vidal · Google review, excerpt</span></blockquote>
+        </article>
+        <article class="job">
+          <div class="draw" data-sc-reveal="left" data-sc-reveal-at="0.1 0.4"><svg viewBox="0 0 240 180" role="img" aria-label="Drawing of a backyard deck">
+            <path d="M10 110 L120 70 L230 110 L120 150Z" fill="#B98052"/>
+            <g stroke="#8A5A36" stroke-width="2"><path d="M32 102 L142 142 M54 94 L164 134 M76 86 L186 126 M98 78 L208 118"/></g>
+            <path d="M10 110 L120 150 V166 L10 126Z" fill="#7A4E2F"/><path d="M230 110 L120 150 V166 L230 126Z" fill="#8A5A36"/>
+          </svg></div>
+          <h3>Deck</h3>
+          <blockquote>“I now have him coming back to do our deck.”<span class="cite">Paul Bernardini · Google review, excerpt</span></blockquote>
+        </article>
+        <article class="job">
+          <div class="draw" data-sc-reveal="left" data-sc-reveal-at="0.15 0.45"><svg viewBox="0 0 240 180" role="img" aria-label="Drawing of an indoor wooden stairwell">
+            <rect x="0" y="0" width="240" height="180" fill="#E0D8CA"/>
+            <path d="M20 170 H70 V140 H110 V110 H150 V80 H190 V50 H230 V170Z" fill="#B98052"/>
+            <path d="M20 170 H70 V140 H110 V110 H150 V80 H190 V50 H230" fill="none" stroke="#7A4E2F" stroke-width="4"/>
+            <path d="M40 120 L210 20" stroke="#8A5A36" stroke-width="8" stroke-linecap="round"/>
+            <g stroke="#8A5A36" stroke-width="4"><path d="M80 98 V140 M120 74 V110 M160 51 V80 M200 28 V50"/></g>
+          </svg></div>
+          <h3>Patio and stairwell</h3>
+          <p>Rafael Martinez wrote about a “sun-bleached wood patio and indoor stairwell”.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · reviews -->
+  <section id="reviews" class="reviews" data-sc-act="flow" data-sc-drift="#DFE3DC" aria-labelledby="h-reviews">
+    <div class="wrap">
+      <div class="top">
+        <h2 id="h-reviews">Homeowner reviews</h2>
+        <p>5.0 from 40 Google reviews. <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=TOP-TIER+WOOD+STAINING+%28682%29+206-7177" target="_blank" rel="noopener">Read reviews on Google</a></p>
+      </div>
+      <div class="cols" data-sc-in data-sc-stagger="80">
+        <figure class="rq"><blockquote>“The most detailed work I've ever had done on my fence. It was completely stripped (power washed) and stained. It looks new.”</blockquote><span class="cite">B J · Google review, excerpt</span></figure>
+        <figure class="rq"><blockquote>“Thoroughly cleaned fence ahead of time and re-stained fully in deep rich color.”</blockquote><span class="cite">Cynthia Tyree · Google review, excerpt</span></figure>
+        <figure class="rq"><blockquote>“when he gave me the estimate you could tell he was on the up and up and not trying to up sell me”</blockquote><span class="cite">Juanita Vidal · Google review, excerpt</span></figure>
+        <figure class="rq"><blockquote>“Fence was great, and he cleaned up nicely. After seeing his work, my neighbor contracted with him.”</blockquote><span class="cite">Wayne Williams · Google review, excerpt</span></figure>
+        <figure class="rq big"><blockquote>“My fence is happier than ever, I’d definitely hire him again.”</blockquote><span class="cite">Mentesnot Bezuneh · Google review, excerpt</span></figure>
+        <div class="photo-slot" role="img" aria-label="Placeholder for a job photo"><strong>Your job photo</strong><span>A fence Espi stained goes here.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · questions -->
+  <section id="faq" class="faq" data-sc-act="flow" data-sc-drift="#ECEEEA" aria-labelledby="h-faq">
+    <div class="wrap">
+      <h2 id="h-faq">Questions</h2>
+      <dl>
+        <div><dt>What work do homeowners mention?</dt><dd>Mostly fence staining, often with power washing first. Reviewers also mention a pergola (Meg, Jaime), patio covers (Stephanie, Sintia), a pavilion and garage doors (David), and a wooden bench and the front of a house (Juanita).</dd></div>
+        <div><dt>Can I get help choosing a stain color?</dt><dd>Reviewers say so. Julianna wrote that Mr. Martinez brought samples of varying stains, and Dan F said they “advised me on the perfect color”.</dd></div>
+        <div><dt>How do I talk through my job?</dt><dd><a class="textlink" href="tel:+16822067177">Call Espi at (682) 206-7177</a>. Stephanie B wrote that he “provides free estimates”.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 7 · close: the whole fence stained, the sample card is the call -->
+  <section id="call" class="close" data-sc-act="flow" data-sc-drift="#2A1C13" aria-labelledby="h-close">
+    <div class="wall">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="fence" aria-hidden="true">
+        <div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div><div class="board" style="--f:1"><div class="coat"></div></div>
+      </div>
+      <svg class="grass" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><use href="#grass-art"/></svg>
+      <div class="card-pos"><div class="card" data-sc-in>
+        <span class="staple" aria-hidden="true"></span>
+        <div class="chip" aria-hidden="true"><span style="background:#C9C5BC"></span><span style="background:#8A5A36"></span><span style="background:#4E3324"></span></div>
+        <h2 id="h-close">Your fence, stained again.</h2>
+        <p>Call Espi, talk through the fence, and ask about the color.</p>
+        <a class="num" href="tel:+16822067177">(682) 206-7177</a>
+        <div class="actions">
+          <a class="btn" href="tel:+16822067177">Call Espi</a>
+          <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=TOP-TIER+WOOD+STAINING+%28682%29+206-7177" target="_blank" rel="noopener">Read reviews on Google</a>
+        </div>
+      </div>
+    </div>
+    </div>
+    <footer class="wrap">
+      <p>TOP-TIER WOOD STAINING · (682) 206-7177 · 5.0 from 40 Google reviews</p>
+      <p>Homepage preview made by Ladder Leads. Not live. Quotes are from Google reviews. The fence, brush and buildings are illustrations, not photos of Top-Tier’s work.</p>
+    </footer>
+  </section>
+
+</main>
+
+<div class="float-call" id="float-call"><a class="btn" href="tel:+16822067177">Call Espi · (682) 206-7177</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="canshade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="handle" x1="0" x2="1"><stop offset="0" stop-color="#9C6A43"/><stop offset=".5" stop-color="#C99A6E"/><stop offset="1" stop-color="#7A4E2F"/></linearGradient>
+    <g id="brush-art">
+      <rect x="44" y="0" width="32" height="150" rx="14" fill="url(#handle)"/>
+      <rect x="22" y="140" width="76" height="46" rx="4" fill="#B9BEC2"/>
+      <rect x="22" y="152" width="76" height="6" fill="#7C8388"/><rect x="22" y="168" width="76" height="6" fill="#7C8388"/>
+      <path d="M22 186 H98 L102 262 C90 274 30 274 18 262Z" fill="#3B2A1E"/>
+      <path d="M20 232 H100 L102 262 C90 274 30 274 18 262Z" fill="var(--stain)"/>
+      <path d="M20 232 H100 L102 262 C90 274 30 274 18 262Z" fill="#000" opacity=".22"/>
+      <g stroke="#1E140D" stroke-width="1.5" opacity=".45"><path d="M34 190 V266 M48 190 V270 M62 190 V271 M76 190 V270 M90 190 V266"/></g>
+    </g>
+    <path id="grass-art" d="M0 70 V40 L10 16 L18 46 L28 10 L36 48 L48 20 L56 50 L68 12 L76 52 L88 24 L96 50 L110 10 L118 54 L130 22 L138 52 L150 14 L160 54 L172 28 L180 52 L194 12 L202 56 L214 24 L222 52 L236 16 L244 56 L256 28 L264 52 L278 10 L286 56 L298 26 L306 52 L320 14 L328 56 L340 28 L348 52 L362 12 L370 56 L382 24 L390 52 L404 16 L412 56 L424 28 L432 52 L446 10 L454 56 L466 26 L474 52 L488 14 L496 56 L508 28 L516 52 L530 12 L538 56 L550 24 L558 52 L572 16 L580 56 L592 28 L600 52 L614 10 L622 56 L634 26 L642 52 L656 14 L664 56 L676 28 L684 52 L698 12 L706 56 L718 24 L726 52 L740 16 L748 56 L760 28 L768 52 L782 10 L790 56 L802 26 L810 52 L824 14 L832 56 L844 28 L852 52 L866 12 L874 56 L886 24 L894 52 L908 16 L916 56 L928 28 L936 52 L950 10 L958 56 L970 26 L978 52 L992 14 L1000 56 L1012 28 L1020 52 L1034 12 L1042 56 L1054 24 L1062 52 L1076 16 L1084 56 L1096 28 L1104 52 L1118 10 L1126 56 L1138 26 L1146 52 L1160 14 L1168 56 L1180 28 L1200 40 V70Z" fill="#55622F"/>
+  </defs>
+</svg>
+
+<script src="scrollcraft.js"></script>
+<script>
+  ScrollCraft.mount(document.body);
+  (function () {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var root = document.documentElement;
+    var STAINS = { tobacco: '#B98052', walnut: '#7A5238' };
+
+    // swatches: the coat on the peak fence (and the brush) takes the chosen shade
+    var peak = document.getElementById('coat');
+    var btns = peak.querySelectorAll('.swatches button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        peak.style.setProperty('--stain', STAINS[b.getAttribute('data-stain')]);
+        btns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      });
+    });
+
+    // pointer depth on the hero planes
+    var hero = document.getElementById('hero');
+    if (!reduce && matchMedia('(pointer: fine)').matches) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+      hero.addEventListener('pointerleave', function () { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
+    }
+
+    // the coat: scroll is the brush. Board by board, top to bottom, wet then dry,
+    // lifting around the metal hinges.
+    var boards = Array.prototype.slice.call(document.querySelectorAll('#coat-fence .board'));
+    var art = document.getElementById('coat-art');
+    var brush = document.getElementById('coat-brush');
+    var hinges = [document.getElementById('hinge-a'), document.getElementById('hinge-b')];
+    var N = boards.length, HA = 4, HB = 7; // hinges span boards 5 to 8
+    function placeHinges() {
+      var b0 = boards[HA].offsetLeft, b1 = boards[HB].offsetLeft + boards[HB].offsetWidth;
+      hinges.forEach(function (h) { h.style.left = b0 + 'px'; h.style.width = (b1 - b0) + 'px'; });
+    }
+    function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    var qs = reduce ? [] : document.querySelectorAll('#coat .slot .q');
+    var wash = document.getElementById('wash-strip'), washSec = document.getElementById('washed');
+    function frame() {
+      var p = parseFloat(peak.style.getPropertyValue('--sc-p')) || 0;
+      if (reduce) p = 1;
+      var t = clamp(p / 0.8);
+      var s = t * N, cur = Math.min(Math.floor(s), N - 1);
+      for (var i = 0; i < N; i++) {
+        var f = clamp(s - i);
+        var wet = f <= 0 ? 0 : clamp(1 - (s - i - 1) / 1.4);
+        boards[i].style.setProperty('--f', f.toFixed(4));
+        boards[i].style.setProperty('--wet', (reduce ? 0 : wet).toFixed(3));
+      }
+      // brush rides the wet edge of the current board
+      var b = boards[cur], fc = clamp(s - cur);
+      var w = art.clientWidth, h = art.clientHeight;
+      var x = b.offsetLeft + b.offsetWidth * 0.5 - brush.clientWidth * 0.42;
+      var y = fc * h - brush.clientHeight * 0.86;
+      var onMetal = (cur >= HA && cur <= HB) && hinges.some(function (hg) { var top = hg.offsetTop, bot = top + hg.offsetHeight; return fc * h > top - 30 && fc * h < bot + 30; });
+      var lift = onMetal ? -26 : 0, tilt = onMetal ? -34 : -18 + Math.sin(s * 6.2832) * 6;
+      brush.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (y + lift).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(1) + 'deg)';
+      brush.classList.toggle('is-off', reduce || t >= 1 || p <= 0);
+      // washed strip: the clean band follows the scroll through the section
+      var r = washSec.getBoundingClientRect();
+      var wp = clamp((innerHeight - r.top) / (innerHeight + r.height * 0.5));
+      wash.style.setProperty('--w', (reduce ? 1 : wp).toFixed(3));
+      for (var qi = 0; qi < qs.length; qi++) { qs[qi].style.visibility = parseFloat(getComputedStyle(qs[qi]).opacity) < 0.03 ? 'hidden' : 'visible'; }
+      requestAnimationFrame(frame);
+    }
+    placeHinges(); addEventListener('resize', placeHinges);
+    requestAnimationFrame(frame);
+
+    // floating call: after the hero, never over a heading, off during the close
+    var fc = document.getElementById('float-call');
+    var close = document.getElementById('call');
+    var heads = document.querySelectorAll('main h2');
+    function onScroll() {
+      var past = hero.getBoundingClientRect().bottom < 0;
+      var atClose = close.getBoundingClientRect().top < innerHeight * 0.7;
+      var pr = peak.getBoundingClientRect();
+      var inPeakPhone = innerWidth < 961 && pr.top < innerHeight * 0.5 && pr.bottom > innerHeight * 0.5;
+      var show = past && !atClose && !inPeakPhone;
+      if (show) {
+        var band = innerHeight - 96;
+        for (var k = 0; k < heads.length; k++) {
+          var hr = heads[k].getBoundingClientRect();
+          if (hr.bottom > band && hr.top < innerHeight) { show = false; break; }
+        }
+      }
+      fc.classList.toggle('on', show);
+    }
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  })();
+</script>
+</body>
+</html>

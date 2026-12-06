@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Texla HVAC | Home heating and air conditioning</title>
+<meta name="description" content="Texla HVAC installs and repairs home heating and air conditioning. 5.0 from 25 Google reviews. Call (972) 514-5618.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23120E24'/><rect x='4' y='12' width='24' height='8' rx='3' fill='%23FF7A45'/><rect x='4' y='22' width='24' height='3' fill='%233A7AD8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  "name": "Texla HVAC",
+  "telephone": "+1-972-514-5618",
+  "description": "Texla HVAC installs and repairs home heating and air conditioning.",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "HVAC services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "HVAC installation"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "HVAC repair"
+        }
+      }
+    ]
+  }
+}
+</script>
+<style>
+:root {
+  --sc-canvas:     #120E24;
+  --sc-surface:    #1C1736;
+  --sc-ink:        #F5F1FF;
+  --sc-ink-soft:   #C3BCDA;
+  --sc-accent:     #FF7A45;
+  --sc-accent-ink: #1A0A04;
+  --sc-font-display: "Red Hat Display", system-ui, sans-serif;
+  --sc-font-text:    "Red Hat Text", system-ui, sans-serif;
+  --night: #0B0819;
+  --key: linear-gradient(90deg, #FFF0B3 0%, #FFC23D 14%, #FF7A2E 28%, #E23A5C 42%, #9B2A84 56%, #4B3AA8 70%, #3A7AD8 85%, #9AD8FF 100%);
+}
+html { background: var(--sc-canvas); }
+body { font-size: 1.0625rem; color: var(--sc-ink); }
+.sc-display { font-family: var(--sc-font-display); font-weight: 900; letter-spacing: -0.025em; line-height: 1; margin: 0; text-wrap: balance; }
+.mono { font-weight: 600; font-size: 0.9375rem; }
+a { color: inherit; }
+
+/* ---------------------------------------------------------- banner + colour key */
+.banner { background: #E9E4F7; color: #120E24; font-size: 0.9375rem; padding: 0.65rem var(--sc-gutter); position: relative; z-index: 40; }
+.banner p { margin: 0; }
+.bar { position: sticky; top: 0; z-index: 40; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1rem, 3vw, 3rem); padding: 0.7rem var(--sc-gutter); background: var(--night); }
+.bar__mark { font-family: var(--sc-font-display); font-weight: 900; font-size: 1.3rem; letter-spacing: -0.02em; text-decoration: none; }
+.key { position: relative; min-width: 0; }
+.key__links { display: flex; justify-content: space-between; margin: 0 0 0.35rem; padding: 0; list-style: none; }
+.key__links a { font-size: 0.875rem; font-weight: 500; text-decoration: none; color: var(--sc-ink-soft); padding: 0.2rem 0; display: inline-block; transition: color 160ms var(--sc-ease-out); }
+.key__links a:hover { color: var(--sc-ink); }
+.key__strip { position: relative; height: 8px; background: var(--key); border-radius: 4px; }
+.key__ends { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--sc-ink-soft); margin-top: 0.25rem; }
+.key__mark { position: absolute; top: -5px; left: 0; width: 4px; height: 18px; margin-left: -2px; background: #FFFFFF; border-radius: 2px; box-shadow: 0 1px 4px rgba(0,0,0,.6); will-change: transform; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.6rem; background: var(--sc-accent); color: var(--sc-accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; border-radius: 999px; transition: transform 140ms var(--sc-ease-out), background-color 160ms var(--sc-ease-out); }
+.btn:hover { background: #FF8F60; }
+.btn:active { transform: scale(0.97); }
+.btn--small { min-height: 2.75rem; padding: 0 1.2rem; }
+.link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; transition: color 160ms var(--sc-ease-out); }
+.link:hover { color: #FFC23D; }
+.cite { display: block; margin-top: 0.7rem; font-size: 0.9375rem; color: var(--sc-ink-soft); font-style: normal; }
+
+/* ---------------------------------------------------------- hero */
+.hero .sc-stage { background: #0E0A1F; overflow: hidden; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.layer--sky { object-fit: cover; object-position: 50% 30%; top: -10%; height: 120%; }
+.hero__shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero__shade .s-n { display: none; }
+.hero__house { transform: scale(calc(1 + var(--sc-p, 0) * 0.06)); transform-origin: 72% 100%; }
+.hero__copy { position: absolute; z-index: 6; left: var(--sc-gutter); top: calc(var(--barH, 72px) + clamp(1.2rem, 5vh, 3.5rem)); width: min(36rem, 44vw); }
+.hero h1 { font-size: clamp(3rem, 2rem + 4vw, 6rem); }
+.hero__lede { font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem); line-height: 1.35; margin: 1.1rem 0 0; max-width: 28ch; }
+.hero__rate { margin: 0.8rem 0 0; font-weight: 600; }
+.hero__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 1.6rem; }
+.hero__note { position: absolute; z-index: 6; right: var(--sc-gutter); bottom: 1rem; margin: 0; color: #D9D3EC; font-size: 0.8125rem; }
+
+/* ---------------------------------------------------------- how it works */
+.how { padding-block: clamp(4rem, 8vw, 8rem); background: var(--sc-canvas); }
+.how__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.how h2 { font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.8rem); }
+.how p { margin: 1.2rem 0 0; max-width: 40ch; color: var(--sc-ink); line-height: 1.6; }
+.how figure { margin: 0; position: relative; }
+.how__svg { width: 100%; height: auto; display: block; }
+.how__labels { position: absolute; inset: 0; pointer-events: none; }
+.how__labels span { position: absolute; font-weight: 500; font-size: 0.875rem; line-height: 1.3; background: rgba(11,8,25,.85); padding: 0.3rem 0.5rem; max-width: 15rem; }
+.how figcaption { margin-top: 0.7rem; font-size: 0.9375rem; color: var(--sc-ink-soft); }
+.lead__l { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--sc-ease-out); }
+.how.is-in .lead__l { stroke-dashoffset: 0; }
+
+/* ---------------------------------------------------------- peak: room by room */
+.rooms .sc-stage { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); background: var(--night); overflow: hidden; }
+.rooms__side { position: relative; z-index: 2; padding: calc(var(--barH, 72px) + clamp(1rem, 3vh, 2rem)) 0 clamp(1.5rem, 4vh, 3rem) var(--sc-gutter); display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; }
+.rooms h2 { font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.8rem); }
+.rooms__intro { margin: 0; color: var(--sc-ink-soft); max-width: 36ch; line-height: 1.55; }
+.status { margin: 0; color: #9AD8FF; }
+.notes { position: relative; min-height: 15rem; }
+.note { position: absolute; inset: 0 0 auto 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 260ms var(--sc-ease-out), transform 260ms var(--sc-ease-out), visibility 0s linear 260ms; }
+.note.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.note__k { margin: 0 0 0.6rem; font-weight: 600; font-size: 0.9375rem; color: #FFC23D; }
+.note blockquote { margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); line-height: 1.32; font-weight: 500; max-width: 30ch; }
+.reduced-list { display: none; margin: 0; padding: 0; list-style: none; }
+.reduced-list li { margin-top: 0.8rem; line-height: 1.45; }
+.cite-inline { color: var(--sc-ink-soft); font-size: 0.9375rem; }
+.rooms__draw { position: relative; min-width: 0; margin-top: var(--barH, 72px); }
+.rooms__draw svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rooms__tag { position: absolute; left: 0; bottom: 1rem; margin: 0; font-size: 0.8125rem; color: var(--sc-ink-soft); }
+.rlabel { font-family: "Red Hat Text", sans-serif; font-weight: 600; font-size: 21px; fill: #120E24; opacity: .8; }
+.unit { opacity: 0; }
+.unit.on { opacity: 1; }
+.unit.on .led { opacity: 1; }
+.led { opacity: 0; }
+.louver { transform-box: fill-box; transform-origin: 50% 0; }
+.unit.on .louver { transform: rotate(18deg); }
+.air path { stroke-dasharray: 10 14; }
+.air { opacity: 0; }
+.unit.on .air { opacity: .85; }
+.fan { transform-box: fill-box; transform-origin: center; }
+.cool { opacity: 0; }
+
+/* ---------------------------------------------------------- range rail */
+.range .sc-stage { background: #17122E; display: flex; align-items: center; overflow: hidden; }
+.rail { display: flex; gap: clamp(1rem, 2vw, 1.8rem); padding-inline: var(--sc-gutter); width: max-content; align-items: stretch; }
+.rail > * { flex: 0 0 auto; }
+.rail__lead, .rail__end { width: clamp(18rem, 28vw, 26rem); display: flex; flex-direction: column; justify-content: center; }
+.rail__lead h2, .rail__end h2 { font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.8rem); }
+.rail__lead p, .rail__end p { margin: 1rem 0 0; color: var(--sc-ink-soft); line-height: 1.55; max-width: 30ch; }
+.rail__end .btn { margin-top: 1.4rem; align-self: flex-start; }
+.card { width: clamp(17rem, 26vw, 23rem); background: var(--sc-surface); padding: 1.1rem 1.1rem 1.4rem; }
+.rail > * { transition: opacity 240ms linear; }
+.card__fig svg { width: 100%; height: auto; display: block; }
+.card h3 { font-family: var(--sc-font-display); font-weight: 900; font-size: 1.75rem; letter-spacing: -0.02em; margin: 1rem 0 0; }
+.card blockquote { margin: 0.6rem 0 0; line-height: 1.45; }
+
+/* ---------------------------------------------------------- reviews */
+.revs { padding-block: clamp(4.5rem, 9vw, 8rem); background: var(--sc-canvas); }
+.revs__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; }
+.revs h2 { font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.8rem); }
+.revs__count { margin: 0; font-size: 1.125rem; }
+.revs__count strong { font-family: var(--sc-font-display); font-weight: 900; font-size: 1.75rem; }
+.revs__grid { margin-top: clamp(2.2rem, 4vw, 3.5rem); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+.big { margin: 0; padding: clamp(1.8rem, 3.5vw, 3rem); background: #2B3E9E; }
+.big blockquote { margin: 0; font-family: var(--sc-font-display); font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.25; letter-spacing: -0.01em; }
+.big .cite { color: #DDE8FF; }
+.smalls { display: grid; gap: 1.2rem; }
+.smalls figure { margin: 0; padding: 1.1rem 1.3rem; background: var(--sc-surface); border-left: 4px solid #FF7A45; }
+.smalls blockquote { margin: 0; line-height: 1.45; }
+.revs__more { margin: 2.2rem 0 0; }
+
+/* ---------------------------------------------------------- questions */
+.faq { padding-block: clamp(4rem, 8vw, 7rem); background: #17122E; }
+.faq__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); }
+.faq h2 { font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.8rem); }
+.faq dl { margin: 0; display: grid; gap: 2rem; }
+.faq dt { font-family: var(--sc-font-display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; }
+.faq dd { margin: 0.6rem 0 0; max-width: 58ch; line-height: 1.6; color: var(--sc-ink); }
+
+/* ---------------------------------------------------------- close */
+.close .sc-stage { background: #0A0A26; overflow: hidden; }
+.close .layer--sky { filter: hue-rotate(28deg) saturate(.8) brightness(.55); object-position: 50% 80%; }
+.close__night { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plate { position: absolute; z-index: 5; left: var(--sc-gutter); top: calc(var(--barH, 72px) + clamp(1.2rem, 6vh, 4rem)); width: min(32rem, calc(100% - 2 * var(--sc-gutter))); background: #15112D; padding: clamp(1.6rem, 3vw, 2.6rem); }
+.plate h2 { font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.8rem); }
+.plate p { margin: 1rem 0 0; line-height: 1.5; }
+.plate__num { font-family: var(--sc-font-display); font-weight: 900; font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem); letter-spacing: -0.02em; }
+.plate__acts { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; margin-top: 1.4rem; }
+.plate__key { height: 6px; margin-top: 1.4rem; background: var(--key); border-radius: 3px; position: relative; }
+.plate__key::after { content: ""; position: absolute; right: 0; top: -5px; width: 4px; height: 16px; background: #fff; border-radius: 2px; }
+.foot { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; padding: 0.8rem var(--sc-gutter) 1rem; background: rgba(8,6,20,.94); color: #D6D0EA; font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; justify-content: space-between; }
+.foot p { margin: 0; }
+
+.float-call { position: fixed; z-index: 70; right: var(--sc-gutter); bottom: 1.25rem; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 220ms var(--sc-ease-out), transform 220ms var(--sc-ease-out), background-color 160ms var(--sc-ease-out); }
+.float-call.is-on { opacity: 1; transform: none; pointer-events: auto; }
+@media (min-width: 561px) and (max-width: 1100px) { .float-call { display: none; } } /* the header keeps its Call button at these widths */
+:focus-visible { outline: 3px solid #FFC23D; outline-offset: 3px; }
+
+/* ---------------------------------------------------------- phone */
+@media (max-width: 860px) {
+  .bar { grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem 1rem; }
+  .key { grid-column: 1 / -1; grid-row: 2; }
+  .key__links, .key__ends { display: none; }
+  .key__strip { height: 5px; }
+  .key__mark { top: -4px; height: 13px; }
+  .hero__copy { width: auto; right: var(--sc-gutter); top: calc(var(--barH, 82px) + 0.9rem); }
+  .hero .layer--sky { object-position: 50% 12%; }
+  .hero h1 { font-size: 3rem; }
+  .hero__lede { font-size: 1.1875rem; margin-top: 0.7rem; }
+  .hero__acts { margin-top: 1.1rem; gap: 0.9rem 1.4rem; }
+  .hero__shade .s-w { display: none; }
+  .hero__shade .s-n { display: block; }
+  .rlabel { display: none; }
+  .how__labels span { font-size: 0.8125rem; }
+  .hero__note { left: var(--sc-gutter); right: auto; }
+  .how__grid, .revs__grid, .faq__grid { grid-template-columns: minmax(0, 1fr); }
+  .how__labels span { max-width: 9rem; padding: 0.2rem 0.35rem; }
+  .rooms .sc-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: calc(42svh + var(--barH, 82px)) minmax(0, 1fr); }
+  .rooms__draw { grid-row: 1; }
+  .rooms__side { grid-row: 2; padding: 0.8rem var(--sc-gutter) 1.2rem; justify-content: flex-start; gap: 0.7rem; }
+  .rooms h2 { font-size: 2rem; }
+  .rooms__intro { font-size: 0.9375rem; }
+  .note blockquote { font-size: 1.1875rem; }
+  .notes { min-height: 11rem; }
+  .rooms__tag { bottom: 0.4rem; left: var(--sc-gutter); }
+  .card { width: 80vw; }
+  .rail__lead, .rail__end { width: 78vw; }
+  .plate { top: calc(var(--barH, 82px) + 0.8rem); }
+  .foot { font-size: 0.8125rem; }
+  .float-call { left: var(--sc-gutter); right: var(--sc-gutter); bottom: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__house { transform: none; }
+  .notes { display: none; }
+  .reduced-list { display: block; }
+  .lead__l { stroke-dashoffset: 0; transition: none; }
+  .note { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <radialGradient id="hotL" cx="0.18" cy="0.55" r="0.95"><stop offset="0" stop-color="#FFF6C9"/><stop offset=".22" stop-color="#FFD54F"/><stop offset=".5" stop-color="#FF8F2E"/><stop offset=".78" stop-color="#E33B5E"/><stop offset="1" stop-color="#7E1F78"/></radialGradient>
+  <radialGradient id="hotM" cx="0.7" cy="0.35" r="0.9"><stop offset="0" stop-color="#FFE98F"/><stop offset=".3" stop-color="#FFB33D"/><stop offset=".6" stop-color="#F7652F"/><stop offset=".85" stop-color="#C92D68"/><stop offset="1" stop-color="#6A1B73"/></radialGradient>
+  <radialGradient id="hotR" cx="0.8" cy="0.3" r="1"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".2" stop-color="#FFE06A"/><stop offset=".48" stop-color="#FFA33A"/><stop offset=".75" stop-color="#EE4B4F"/><stop offset="1" stop-color="#8E2476"/></radialGradient>
+  <radialGradient id="coolG" cx="0.5" cy="0.08" r="1.05"><stop offset="0" stop-color="#B9E6FF"/><stop offset=".22" stop-color="#6FB3F2"/><stop offset=".5" stop-color="#3A68C9"/><stop offset=".78" stop-color="#2A3593"/><stop offset="1" stop-color="#1D1A5E"/></radialGradient>
+  <linearGradient id="atticG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B8"/><stop offset=".45" stop-color="#FFC94A"/><stop offset="1" stop-color="#FF8A33"/></linearGradient>
+  <linearGradient id="atticCool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#C9406A"/></linearGradient>
+  <linearGradient id="roofG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B2A55"/><stop offset="1" stop-color="#2A1E44"/></linearGradient>
+  <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#0B0818"/><rect width="2" height="10" fill="#2B2445"/></pattern>
+  <pattern id="earth" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#0C0919"/><circle cx="5" cy="6" r="1.4" fill="#231C3A"/><circle cx="15" cy="15" r="1.1" fill="#1D1733"/><circle cx="17" cy="4" r=".9" fill="#2A2245"/></pattern>
+  <pattern id="shing" width="40" height="14" patternUnits="userSpaceOnUse"><rect width="40" height="14" fill="#2C2048"/><rect x="1" y="0" width="18" height="12" fill="#3A2B5C"/><rect x="21" y="0" width="18" height="12" fill="#33264F"/></pattern>
+  <pattern id="insul" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 10 Q6.5 0 13 10 T26 10" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2"/></pattern>
+  <radialGradient id="haze" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF9A4A" stop-opacity=".55"/><stop offset=".6" stop-color="#FF6A3A" stop-opacity=".18"/><stop offset="1" stop-color="#FF6A3A" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<header>
+  <div class="banner"><p>Homepage preview for Texla HVAC, made by Ladder Leads. Not live.</p></div>
+</header>
+<nav class="bar" aria-label="Sections, from hot to cool">
+  <a class="bar__mark" href="#top">Texla HVAC</a>
+  <div class="key">
+    <ul class="key__links">
+      <li><a href="#top">Heat</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#rooms">Room by room</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#questions">Questions</a></li>
+    </ul>
+    <div class="key__strip" aria-hidden="true"><span class="key__mark"></span></div>
+    <div class="key__ends" aria-hidden="true"><span>Warmer</span><span>Cooler</span></div>
+  </div>
+  <a class="btn btn--small" href="tel:+19725145618">Call Texla HVAC</a>
+</nav>
+
+<main id="top">
+
+  <!-- 1 HERO: the hot house, five planes -->
+  <section class="hero" data-sc-act="pin" data-sc-span="1.5" data-sc-drift="#120E24" aria-labelledby="h-hero">
+    <div data-sc-stage>
+      <img class="layer layer--sky" data-sc-parallax="-1.4" src="assets/sun-sky.svg" width="1920" height="1280" alt="Evening sky with streaks of cloud and a low sun.">
+      <svg class="layer js-vb" data-vb-wide="-700 80 2300 840" data-vb-narrow="330 80 1240 860" viewBox="-700 80 2300 840" preserveAspectRatio="xMaxYMax meet" data-sc-parallax="-0.7" aria-hidden="true"><g fill="#140F2B"><circle cx="-120" cy="700" r="90"/><circle cx="-20" cy="680" r="110"/><circle cx="90" cy="710" r="80"/><circle cx="180" cy="690" r="70"/><circle cx="1500" cy="700" r="90"/><circle cx="1620" cy="670" r="120"/><circle cx="1760" cy="700" r="100"/><circle cx="1880" cy="680" r="110"/><circle cx="2000" cy="700" r="90"/><circle cx="-260" cy="690" r="100"/></g><g fill="#0F0B22"><polygon points="-420,780 -420,690 -300,630 -160,690 -160,780"/><polygon points="1560,780 1560,700 1700,640 1840,700 1840,780"/><polygon points="1880,780 1880,712 1990,660 2120,712 2120,780"/></g></svg>
+      <div class="layer hero__house">
+        <svg class="layer js-vb" data-vb-wide="-700 80 2300 840" data-vb-narrow="330 80 1240 860" viewBox="-700 80 2300 840" preserveAspectRatio="xMaxYMax meet" data-sc-parallax="-0.25" role="img" aria-label="Illustration of a two-storey house cut open, every room glowing yellow, orange and magenta like a thermal camera picture of a hot house"><rect x="-1400" y="780" width="4400" height="400" fill="url(#earth)"/><rect x="-1400" y="778" width="4400" height="4" fill="#3A2F5A"/><polygon points="400,316 840,126 1262,316" fill="url(#atticG)"/><polygon points="400,316 840,126 1262,316" fill="url(#insul)" opacity=".8"/><polygon points="1262,596 1508,631 1508,780 1262,780" fill="url(#hotR)"/><g fill="#10061F" opacity=".3"><rect x="1300" y="728" width="70" height="40" rx="8"/><rect x="1300" y="700" width="14" height="36" rx="5"/><rect x="1396" y="744" width="40" height="24" rx="4"/><path d="M1460 780 v-46 q-20 -30 6 -58 q4 26 18 36 q14 -22 10 -48 q22 24 8 70 v46z"/></g><polygon points="420,545 835,545 835,780 420,780" fill="url(#hotL)"/><g fill="#10061F" opacity=".3"><rect x="470" y="712" width="210" height="56" rx="12"/><rect x="470" y="690" width="30" height="78" rx="10"/><rect x="650" y="690" width="30" height="78" rx="10"/><rect x="720" y="736" width="70" height="32" rx="4"/><rect x="470" y="620" width="96" height="62" rx="3" opacity=".7"/></g><polygon points="850,545 1240,545 1240,780 850,780" fill="url(#hotM)"/><g fill="#10061F" opacity=".3"><rect x="900" y="700" width="150" height="10"/><rect x="910" y="710" width="10" height="58"/><rect x="1030" y="710" width="10" height="58"/><rect x="1070" y="712" width="44" height="56" rx="8"/><rect x="940" y="650" width="70" height="48" rx="3"/><rect x="1150" y="600" width="60" height="168" rx="3" opacity=".8"/></g><polygon points="420,322 830,322 830,530 420,530" fill="url(#hotL)"/><g fill="#10061F" opacity=".3"><rect x="470" y="460" width="250" height="56" rx="10"/><rect x="470" y="430" width="22" height="86" rx="6"/><rect x="740" y="470" width="50" height="46" rx="4"/></g><polygon points="840,322 1240,322 1240,530 840,530" fill="url(#hotM)"/><g fill="#10061F" opacity=".3"><rect x="880" y="460" width="230" height="56" rx="10"/><rect x="1088" y="430" width="22" height="86" rx="6"/><rect x="1140" y="404" width="70" height="112" rx="4"/></g><g fill="url(#hatch)"><rect x="398" y="316" width="22" height="472"/><rect x="1240" y="316" width="22" height="472"/><rect x="398" y="530" width="864" height="15"/><rect x="398" y="780" width="1126" height="18"/><rect x="830" y="322" width="10" height="208"/><rect x="835" y="545" width="15" height="235"/><rect x="398" y="312" width="864" height="10"/></g><g><rect x="398" y="380" width="22" height="96" fill="#FFE98A"/><rect x="407" y="380" width="4" height="96" fill="#FFFFFF" opacity=".7"/><rect x="398" y="606" width="22" height="110" fill="#FFE98A"/><rect x="407" y="606" width="4" height="110" fill="#FFFFFF" opacity=".7"/></g><g><rect x="1504" y="626" width="10" height="154" fill="#FFF0A6"/><g fill="#2B2445"><rect x="1502" y="626" width="14" height="6"/><rect x="1502" y="700" width="14" height="5"/><rect x="1502" y="774" width="14" height="6"/></g><polygon points="1250,586 1536,628 1536,640 1250,598" fill="#2B2445"/><polygon points="1250,586 1536,628 1536,632 1250,590" fill="#5A4C80"/></g><polygon points="364,330 840,112 1300,330 1282,334 840,132 382,334" fill="url(#shing)"/><polygon points="364,330 840,112 1300,330 1296,322 840,104 368,322" fill="#4C3B74"/><rect x="826" y="96" width="28" height="14" fill="#2C2048"/></svg>
+      </div>
+      <svg class="layer js-vb" data-vb-wide="-700 80 2300 840" data-vb-narrow="330 80 1240 860" viewBox="-700 80 2300 840" preserveAspectRatio="xMaxYMax meet" data-sc-parallax="0.8" aria-hidden="true"><ellipse cx="900" cy="700" rx="900" ry="140" fill="url(#haze)"/><g fill="#07050F"><circle cx="-300" cy="800" r="120"/><circle cx="-180" cy="820" r="100"/><circle cx="-60" cy="830" r="80"/><circle cx="1560" cy="810" r="110"/><circle cx="1680" cy="800" r="130"/><circle cx="1820" cy="820" r="120"/><circle cx="1960" cy="810" r="120"/><rect x="-560" y="736" width="12" height="70"/><rect x="-514" y="736" width="12" height="70"/><rect x="-468" y="736" width="12" height="70"/><rect x="-422" y="736" width="12" height="70"/><rect x="-376" y="736" width="12" height="70"/><rect x="-330" y="736" width="12" height="70"/><rect x="-284" y="736" width="12" height="70"/><rect x="-238" y="736" width="12" height="70"/><rect x="-192" y="736" width="12" height="70"/><rect x="-146" y="736" width="12" height="70"/><rect x="-560" y="742" width="470" height="8"/><rect x="-1400" y="812" width="4400" height="400"/></g></svg>
+      <svg class="hero__shade" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="shW" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0A0716" stop-opacity=".86"/><stop offset=".38" stop-color="#0A0716" stop-opacity=".55"/><stop offset=".62" stop-color="#0A0716" stop-opacity="0"/></linearGradient><linearGradient id="shN" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0A0716" stop-opacity=".94"/><stop offset=".52" stop-color="#0A0716" stop-opacity=".9"/><stop offset=".66" stop-color="#0A0716" stop-opacity=".35"/><stop offset=".76" stop-color="#0A0716" stop-opacity="0"/></linearGradient></defs><rect class="s-w" width="100" height="100" fill="url(#shW)"/><rect class="s-n" width="100" height="100" fill="url(#shN)"/></svg>
+      <div class="hero__copy" data-sc-cue="0 0.92 0">
+        <h1 id="h-hero" class="sc-display">Texla HVAC</h1>
+        <p class="hero__lede">Texla HVAC installs and repairs home heating and air conditioning.</p>
+        <p class="hero__rate">5.0 from 25 Google reviews</p>
+        <div class="hero__acts">
+          <a class="btn" href="tel:+19725145618">Call Texla HVAC</a>
+          <a class="link" href="#reviews">Read homeowner reviews</a>
+        </div>
+      </div>
+      <p class="hero__note">Illustration in thermal-camera colours.</p>
+    </div>
+  </section>
+
+  <!-- 2 HOW IT WORKS: flow + reveal -->
+  <section id="how" class="how sc-section" data-sc-act="flow" data-sc-drift="#120E24" aria-labelledby="h-how">
+    <div class="sc-wrap how__grid">
+      <div class="sc-stack" data-sc-in data-sc-stagger="70">
+        <h2 id="h-how" class="sc-display">How it works, drawn out.</h2>
+        <p>Hashim Mohd said Daniel “took the time to explain how the system works.” Most installs in these reviews are ductless mini-splits, so here is that system in one picture.</p>
+        <p>“Daniel was our technician.” <span class="cite-inline">bubba k · Google review, excerpt</span></p>
+      </div>
+      <figure data-sc-reveal="left" data-sc-reveal-at="0.1 0.55">
+        
+<svg class="how__svg" viewBox="0 0 820 470" role="img" aria-label="Drawing of a ductless mini-split: an outdoor unit, copper lines through a small hole in the wall, and an indoor unit high on the wall of the room">
+  <rect width="820" height="470" fill="#17122E"/>
+  <rect x="0" y="0" width="330" height="410" fill="#221A3F"/>
+  <rect x="380" y="0" width="440" height="410" fill="url(#coolG)"/>
+  <rect x="0" y="410" width="820" height="60" fill="url(#earth)"/>
+  <rect x="330" y="0" width="50" height="420" fill="url(#hatch)"/>
+  <rect x="330" y="150" width="50" height="16" fill="#E7965C" opacity=".35"/>
+  <rect x="70" y="400" width="190" height="12" fill="#3A3157"/>
+  <rect x="86" y="282" width="160" height="118" rx="6" fill="#DCD8E8"/>
+  <circle cx="156" cy="342" r="44" fill="#2A2342"/><circle cx="156" cy="342" r="44" fill="none" stroke="#B9B3CC" stroke-width="3"/>
+  <path d="M156 342 L156 304 Q172 322 156 342 Z M156 342 L194 342 Q176 358 156 342 Z M156 342 L156 380 Q140 362 156 342 Z M156 342 L118 342 Q136 326 156 342 Z" fill="#8C86A6"/>
+  <path d="M220 282 V158 H560 V134" fill="none" stroke="#1B1530" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M220 282 V158 H560 V134" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="476" y="96" width="196" height="46" rx="14" fill="#EEEAF7"/><rect x="476" y="126" width="196" height="6" fill="#C9C3DB"/><rect x="490" y="136" width="168" height="7" rx="3" fill="#A39DB8"/>
+  <g fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M520 152 q-14 50 -56 92"/><path d="M574 156 q0 56 -12 100"/><path d="M628 152 q16 50 56 92"/></g>
+  <g fill="#10061F" opacity=".3"><rect x="430" y="330" width="250" height="60" rx="12"/><rect x="430" y="304" width="30" height="86" rx="10"/><rect x="700" y="352" width="70" height="38" rx="4"/></g>
+  <g class="lead" fill="none" stroke="#F5F1FF" stroke-width="1.5">
+    <path class="lead__l" pathLength="1" d="M156 282 V236 H40"/>
+    <path class="lead__l" pathLength="1" d="M355 158 V60 H250"/>
+    <path class="lead__l" pathLength="1" d="M672 110 H760 V40"/>
+    <path class="lead__l" pathLength="1" d="M684 244 H770 V300"/>
+  </g>
+</svg>
+        <div class="how__labels" aria-hidden="true">
+          <span style="left:1%;top:44%">Outdoor unit</span>
+          <span style="left:22%;top:5%">Copper lines through a small hole in the wall</span>
+          <span style="right:1%;top:1%">Indoor unit, high on the wall</span>
+          <span style="right:1%;top:66%">Each indoor unit heats or cools its own room</span>
+        </div>
+        <figcaption>Illustration of a ductless mini-split, not a photo of a Texla HVAC job.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 PEAK: room by room -->
+  <section id="rooms" class="rooms" data-sc-act="pin" data-sc-span="4.2" data-sc-drift="#0B0819" aria-labelledby="h-rooms">
+    <div data-sc-stage>
+      <div class="rooms__side">
+        <h2 id="h-rooms" class="sc-display">Room by room.</h2>
+        <p class="rooms__intro">Erica Santibanez had five units installed. This drawing shows a house with five, each room cooling once its lines arrive. Each note below is from a different reviewer.</p>
+        <p class="status mono" aria-live="off">Running the lines</p>
+        <div class="notes"><div class="note" data-i="0"><p class="note__k">A tricky sunroom</p><blockquote>“He worked with me on finding the best units and install methods, especially with a tricky sunroom installation.”</blockquote><cite class="cite">Matt Montes · Google review, excerpt</cite></div>
+<div class="note" data-i="1"><p class="note__k">Heat and air in one</p><blockquote>“Daniel did an outstanding job installing my AC/heater mini split system.”</blockquote><cite class="cite">Marshall Harry · Google review, excerpt</cite></div>
+<div class="note" data-i="2"><p class="note__k">Same-day install</p><blockquote>“even got installation the very same day”</blockquote><cite class="cite">gabriela · Google review, excerpt</cite></div>
+<div class="note" data-i="3"><p class="note__k">Easy to work with</p><blockquote>“Guys did a great job and were easy to work with.”</blockquote><cite class="cite">jeff Faust · Google review, excerpt</cite></div>
+<div class="note" data-i="4"><p class="note__k">Small units</p><blockquote>“These little split units are so nice and so efficient And very economical!!”</blockquote><cite class="cite">bubba k · Google review, excerpt</cite></div></div>
+        <ul class="reduced-list"><li><strong>A tricky sunroom.</strong> “He worked with me on finding the best units and install methods, especially with a tricky sunroom installation.” <span class="cite-inline">Matt Montes · Google review, excerpt</span></li>
+<li><strong>Heat and air in one.</strong> “Daniel did an outstanding job installing my AC/heater mini split system.” <span class="cite-inline">Marshall Harry · Google review, excerpt</span></li>
+<li><strong>Same-day install.</strong> “even got installation the very same day” <span class="cite-inline">gabriela · Google review, excerpt</span></li>
+<li><strong>Easy to work with.</strong> “Guys did a great job and were easy to work with.” <span class="cite-inline">jeff Faust · Google review, excerpt</span></li>
+<li><strong>Small units.</strong> “These little split units are so nice and so efficient And very economical!!” <span class="cite-inline">bubba k · Google review, excerpt</span></li></ul>
+      </div>
+      <div class="rooms__draw">
+        <svg id="peak-svg" viewBox="150 90 1420 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustration: copper lines run from an outdoor unit to five indoor units, and each room turns from hot yellow to cool blue as its unit starts"><rect x="-1400" y="780" width="4400" height="400" fill="url(#earth)"/><rect x="-1400" y="778" width="4400" height="4" fill="#3A2F5A"/><polygon points="400,316 840,126 1262,316" fill="url(#atticG)"/><polygon points="400,316 840,126 1262,316" fill="url(#insul)" opacity=".8"/><polygon class="cool" data-a=".80" data-b=".95" points="400,316 840,126 1262,316" fill="url(#atticCool)" opacity="1"/><polygon points="1262,596 1508,631 1508,780 1262,780" fill="url(#hotR)"/><polygon class="cool" data-a="0.22" data-b="0.32" points="1262,596 1508,631 1508,780 1262,780" fill="url(#coolG)"/><g fill="#10061F" opacity=".3"><rect x="1300" y="728" width="70" height="40" rx="8"/><rect x="1300" y="700" width="14" height="36" rx="5"/><rect x="1396" y="744" width="40" height="24" rx="4"/><path d="M1460 780 v-46 q-20 -30 6 -58 q4 26 18 36 q14 -22 10 -48 q22 24 8 70 v46z"/></g><polygon points="420,545 835,545 835,780 420,780" fill="url(#hotL)"/><polygon class="cool" data-a="0.37" data-b="0.47" points="420,545 835,545 835,780 420,780" fill="url(#coolG)"/><g fill="#10061F" opacity=".3"><rect x="470" y="712" width="210" height="56" rx="12"/><rect x="470" y="690" width="30" height="78" rx="10"/><rect x="650" y="690" width="30" height="78" rx="10"/><rect x="720" y="736" width="70" height="32" rx="4"/><rect x="470" y="620" width="96" height="62" rx="3" opacity=".7"/></g><polygon points="850,545 1240,545 1240,780 850,780" fill="url(#hotM)"/><polygon class="cool" data-a="0.52" data-b="0.62" points="850,545 1240,545 1240,780 850,780" fill="url(#coolG)"/><g fill="#10061F" opacity=".3"><rect x="900" y="700" width="150" height="10"/><rect x="910" y="710" width="10" height="58"/><rect x="1030" y="710" width="10" height="58"/><rect x="1070" y="712" width="44" height="56" rx="8"/><rect x="940" y="650" width="70" height="48" rx="3"/><rect x="1150" y="600" width="60" height="168" rx="3" opacity=".8"/></g><polygon points="420,322 830,322 830,530 420,530" fill="url(#hotL)"/><polygon class="cool" data-a="0.66" data-b="0.76" points="420,322 830,322 830,530 420,530" fill="url(#coolG)"/><g fill="#10061F" opacity=".3"><rect x="470" y="460" width="250" height="56" rx="10"/><rect x="470" y="430" width="22" height="86" rx="6"/><rect x="740" y="470" width="50" height="46" rx="4"/></g><polygon points="840,322 1240,322 1240,530 840,530" fill="url(#hotM)"/><polygon class="cool" data-a="0.8" data-b="0.9" points="840,322 1240,322 1240,530 840,530" fill="url(#coolG)"/><g fill="#10061F" opacity=".3"><rect x="880" y="460" width="230" height="56" rx="10"/><rect x="1088" y="430" width="22" height="86" rx="6"/><rect x="1140" y="404" width="70" height="112" rx="4"/></g><g fill="url(#hatch)"><rect x="398" y="316" width="22" height="472"/><rect x="1240" y="316" width="22" height="472"/><rect x="398" y="530" width="864" height="15"/><rect x="398" y="780" width="1126" height="18"/><rect x="830" y="322" width="10" height="208"/><rect x="835" y="545" width="15" height="235"/><rect x="398" y="312" width="864" height="10"/></g><g><rect x="398" y="380" width="22" height="96" fill="#FFE98A"/><rect x="407" y="380" width="4" height="96" fill="#FFFFFF" opacity=".7"/><rect x="398" y="606" width="22" height="110" fill="#FFE98A"/><rect x="407" y="606" width="4" height="110" fill="#FFFFFF" opacity=".7"/></g><g><rect x="1504" y="626" width="10" height="154" fill="#FFF0A6"/><g fill="#2B2445"><rect x="1502" y="626" width="14" height="6"/><rect x="1502" y="700" width="14" height="5"/><rect x="1502" y="774" width="14" height="6"/></g><polygon points="1250,586 1536,628 1536,640 1250,598" fill="#2B2445"/><polygon points="1250,586 1536,628 1536,632 1250,590" fill="#5A4C80"/></g><polygon points="364,330 840,112 1300,330 1282,334 840,132 382,334" fill="url(#shing)"/><polygon points="364,330 840,112 1300,330 1296,322 840,104 368,322" fill="#4C3B74"/><rect x="826" y="96" width="28" height="14" fill="#2C2048"/><text class="rlabel" x="1400" y="680">Sunroom</text><text class="rlabel" x="434" y="575">Living room</text><text class="rlabel" x="864" y="575">Den</text><text class="rlabel" x="434" y="352">Bedroom</text><text class="rlabel" x="854" y="352">Bedroom</text><g class="cond"><rect x="196" y="770" width="190" height="12" fill="#3A3157"/><rect x="212" y="650" width="160" height="120" rx="6" fill="#DCD8E8"/><rect x="212" y="650" width="160" height="10" fill="#F2EFF9"/><circle cx="282" cy="712" r="46" fill="#2A2342"/><g class="fan"><path d="M282 712 L282 672 Q300 690 282 712 Z M282 712 L322 712 Q304 730 282 712 Z M282 712 L282 752 Q264 734 282 712 Z M282 712 L242 712 Q260 694 282 712 Z" fill="#8C86A6"/><circle cx="282" cy="712" r="7" fill="#BDB7D2"/></g><g stroke="#B9B3CC" stroke-width="2"><line x1="236" y1="712" x2="328" y2="712"/><line x1="282" y1="666" x2="282" y2="758"/></g><circle cx="282" cy="712" r="46" fill="none" stroke="#B9B3CC" stroke-width="3"/><g fill="#BDB7D2"><rect x="340" y="672" width="20" height="4"/><rect x="340" y="682" width="20" height="4"/><rect x="340" y="692" width="20" height="4"/><rect x="340" y="702" width="20" height="4"/></g></g><path class="lk" data-a="0.05" data-b="0.16" d="M300 650 V612 H392 V338 L418 314 H1250" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.05" data-b="0.16" d="M300 650 V612 H392 V338 L418 314 H1250" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.16" data-b="0.22" d="M1250 314 V628 H1284" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.16" data-b="0.22" d="M1250 314 V628 H1284" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.32" data-b="0.37" d="M835 314 V572 H742" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.32" data-b="0.37" d="M835 314 V572 H742" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.47" data-b="0.52" d="M845 314 V572 H993" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.47" data-b="0.52" d="M845 314 V572 H993" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.62" data-b="0.66" d="M615 314 V338" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.62" data-b="0.66" d="M615 314 V338" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.76" data-b="0.8" d="M1040 314 V338" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="lk" data-a="0.76" data-b="0.8" d="M1040 314 V338" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="unit" data-a="0.16" data-b="0.24" data-c="0.22" data-d="0.32"><g class="air" fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round"><path d="M1296 646 q -10 40 -40 70 q -20 22 -24 52"/><path d="M1336 650 q 0 44 -12 84 q -6 24 0 50"/><path d="M1376 646 q 12 40 40 70 q 20 22 24 52"/></g><g class="head "><rect x="1284" y="614" width="104" height="28" rx="9" fill="#EEEAF7"/><rect x="1284" y="632" width="104" height="4" fill="#C9C3DB"/><rect class="louver" x="1292" y="638" width="88" height="5" rx="2" fill="#A39DB8"/><circle cx="1376" cy="623" r="2.6" fill="#5B5574"/><circle class="led" cx="1376" cy="623" r="2.6" fill="#7FE0FF"/></g></g><g class="unit" data-a="0.32" data-b="0.39" data-c="0.37" data-d="0.47"><g class="air" fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round"><path d="M650 590 q -10 40 -40 70 q -20 22 -24 52"/><path d="M690 594 q 0 44 -12 84 q -6 24 0 50"/><path d="M730 590 q 12 40 40 70 q 20 22 24 52"/></g><g class="head "><rect x="638" y="558" width="104" height="28" rx="9" fill="#EEEAF7"/><rect x="638" y="576" width="104" height="4" fill="#C9C3DB"/><rect class="louver" x="646" y="582" width="88" height="5" rx="2" fill="#A39DB8"/><circle cx="730" cy="567" r="2.6" fill="#5B5574"/><circle class="led" cx="730" cy="567" r="2.6" fill="#7FE0FF"/></g></g><g class="unit" data-a="0.47" data-b="0.54" data-c="0.52" data-d="0.62"><g class="air" fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round"><path d="M1005 590 q -10 40 -40 70 q -20 22 -24 52"/><path d="M1045 594 q 0 44 -12 84 q -6 24 0 50"/><path d="M1085 590 q 12 40 40 70 q 20 22 24 52"/></g><g class="head "><rect x="993" y="558" width="104" height="28" rx="9" fill="#EEEAF7"/><rect x="993" y="576" width="104" height="4" fill="#C9C3DB"/><rect class="louver" x="1001" y="582" width="88" height="5" rx="2" fill="#A39DB8"/><circle cx="1085" cy="567" r="2.6" fill="#5B5574"/><circle class="led" cx="1085" cy="567" r="2.6" fill="#7FE0FF"/></g></g><g class="unit" data-a="0.62" data-b="0.68" data-c="0.66" data-d="0.76"><g class="air" fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round"><path d="M575 370 q -10 40 -40 70 q -20 22 -24 52"/><path d="M615 374 q 0 44 -12 84 q -6 24 0 50"/><path d="M655 370 q 12 40 40 70 q 20 22 24 52"/></g><g class="head "><rect x="563" y="338" width="104" height="28" rx="9" fill="#EEEAF7"/><rect x="563" y="356" width="104" height="4" fill="#C9C3DB"/><rect class="louver" x="571" y="362" width="88" height="5" rx="2" fill="#A39DB8"/><circle cx="655" cy="347" r="2.6" fill="#5B5574"/><circle class="led" cx="655" cy="347" r="2.6" fill="#7FE0FF"/></g></g><g class="unit" data-a="0.76" data-b="0.82" data-c="0.8" data-d="0.9"><g class="air" fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round"><path d="M1000 370 q -10 40 -40 70 q -20 22 -24 52"/><path d="M1040 374 q 0 44 -12 84 q -6 24 0 50"/><path d="M1080 370 q 12 40 40 70 q 20 22 24 52"/></g><g class="head "><rect x="988" y="338" width="104" height="28" rx="9" fill="#EEEAF7"/><rect x="988" y="356" width="104" height="4" fill="#C9C3DB"/><rect class="louver" x="996" y="362" width="88" height="5" rx="2" fill="#A39DB8"/><circle cx="1080" cy="347" r="2.6" fill="#5B5574"/><circle class="led" cx="1080" cy="347" r="2.6" fill="#7FE0FF"/></g></g></svg>
+        <p class="rooms__tag">Illustration, thermal-camera colours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 RANGE: one unit or five -->
+  <section class="range" data-sc-act="pan" data-sc-span="2.6" data-sc-drift="#17122E" aria-labelledby="h-range">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.04">
+        <div class="rail__lead">
+          <h2 id="h-range" class="sc-display">One unit or five.</h2>
+          <p>Reviewers describe installs of one, two, three or five units. These are illustrations.</p>
+        </div>
+        <article class="card"><div class="card__fig" data-sc-tilt="5"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="0" width="300" height="120" fill="#0B0818"/><rect x="4.0" y="8" width="292.0" height="104" fill="url(#coolG)"/><rect x="122.0" y="18" width="56.0" height="14" rx="5" fill="#EEEAF7"/><path d="M150.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></svg></div><h3>One unit</h3><blockquote>“Daniel did an outstanding job installing my AC split unit today.”</blockquote><cite class="cite">Hashim Mohd (Bahnass) · Google review, excerpt</cite></article>
+<article class="card"><div class="card__fig" data-sc-tilt="5"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="0" width="300" height="120" fill="#0B0818"/><rect x="4.0" y="8" width="142.0" height="104" fill="url(#coolG)"/><rect x="47.0" y="18" width="56.0" height="14" rx="5" fill="#EEEAF7"/><path d="M75.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="154.0" y="8" width="142.0" height="104" fill="url(#coolG)"/><rect x="197.0" y="18" width="56.0" height="14" rx="5" fill="#EEEAF7"/><path d="M225.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></svg></div><h3>Two</h3><blockquote>“install a couple of 1.5 ton mini splits”</blockquote><cite class="cite">jeff Faust · Google review, excerpt</cite></article>
+<article class="card"><div class="card__fig" data-sc-tilt="5"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="0" width="300" height="120" fill="#0B0818"/><rect x="4.0" y="8" width="92.0" height="104" fill="url(#coolG)"/><rect x="22.0" y="18" width="56.0" height="14" rx="5" fill="#EEEAF7"/><path d="M50.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="104.0" y="8" width="92.0" height="104" fill="url(#coolG)"/><rect x="122.0" y="18" width="56.0" height="14" rx="5" fill="#EEEAF7"/><path d="M150.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="204.0" y="8" width="92.0" height="104" fill="url(#coolG)"/><rect x="222.0" y="18" width="56.0" height="14" rx="5" fill="#EEEAF7"/><path d="M250.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></svg></div><h3>Three</h3><blockquote>“Daniel with Texla installed 3 units in my home.”</blockquote><cite class="cite">Matt Montes · Google review, excerpt</cite></article>
+<article class="card"><div class="card__fig" data-sc-tilt="5"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="0" width="300" height="120" fill="#0B0818"/><rect x="4.0" y="8" width="52.0" height="104" fill="url(#coolG)"/><rect x="11.0" y="18" width="38.0" height="14" rx="5" fill="#EEEAF7"/><path d="M30.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="64.0" y="8" width="52.0" height="104" fill="url(#coolG)"/><rect x="71.0" y="18" width="38.0" height="14" rx="5" fill="#EEEAF7"/><path d="M90.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="124.0" y="8" width="52.0" height="104" fill="url(#coolG)"/><rect x="131.0" y="18" width="38.0" height="14" rx="5" fill="#EEEAF7"/><path d="M150.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="184.0" y="8" width="52.0" height="104" fill="url(#coolG)"/><rect x="191.0" y="18" width="38.0" height="14" rx="5" fill="#EEEAF7"/><path d="M210.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="244.0" y="8" width="52.0" height="104" fill="url(#coolG)"/><rect x="251.0" y="18" width="38.0" height="14" rx="5" fill="#EEEAF7"/><path d="M270.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></svg></div><h3>Five</h3><blockquote>“Daniel with Texla did an amazing job installing five units a couple months ago.”</blockquote><cite class="cite">Erica Santibanez · Google review, excerpt</cite></article>
+<article class="card"><div class="card__fig" data-sc-tilt="5"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="0" width="300" height="120" fill="#0B0818"/><rect x="4.0" y="8" width="52.0" height="104" fill="url(#coolG)"/><rect x="11.0" y="18" width="38.0" height="14" rx="5" fill="#EEEAF7"/><path d="M30.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="64.0" y="8" width="52.0" height="104" fill="url(#coolG)"/><rect x="71.0" y="18" width="38.0" height="14" rx="5" fill="#EEEAF7"/><path d="M90.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="124.0" y="8" width="52.0" height="104" fill="url(#coolG)"/><rect x="131.0" y="18" width="38.0" height="14" rx="5" fill="#EEEAF7"/><path d="M150.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="184.0" y="8" width="52.0" height="104" fill="url(#coolG)"/><rect x="191.0" y="18" width="38.0" height="14" rx="5" fill="#EEEAF7"/><path d="M210.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><rect x="244.0" y="8" width="52.0" height="104" fill="url(#coolG)"/><rect x="251.0" y="18" width="38.0" height="14" rx="5" fill="#EEEAF7"/><path d="M270.0 36 q -4 22 -14 40" fill="none" stroke="#D6F0FF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></svg></div><h3>Came back</h3><blockquote>“He came back today to fix an issue on of them and went ahead and checked all other units.”</blockquote><cite class="cite">Erica Santibanez · Google review, excerpt</cite></article>
+        <div class="rail__end">
+          <h2 class="sc-display">Your house next.</h2>
+          <p>Say which rooms run hot or cold.</p>
+          <a class="btn" href="tel:+19725145618">Call Texla HVAC</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 REVIEWS -->
+  <section id="reviews" class="revs sc-section" data-sc-act="flow" data-sc-drift="#120E24" aria-labelledby="h-revs">
+    <div class="sc-wrap">
+      <div class="revs__head" data-sc-in>
+        <h2 id="h-revs" class="sc-display">In their words.</h2>
+        <p class="revs__count"><strong>5.0</strong> from 25 Google reviews</p>
+      </div>
+      <div class="revs__grid">
+        <figure class="big" data-sc-in>
+          <blockquote>“He even assisted me with moving some of my things around to make the setup easier, which I truly appreciated.”</blockquote>
+          <cite class="cite">Marshall Harry · Google review, excerpt</cite>
+        </figure>
+        <div class="smalls" data-sc-in data-sc-stagger="70">
+          <figure><blockquote>“Communication was excellent from start to finish”</blockquote><cite class="cite">Allan Liu · Google review, excerpt</cite></figure>
+<figure><blockquote>“It’s refreshing to find a company that provides quality work, is professional, and follows through on what they promise.”</blockquote><cite class="cite">Griselda Rodriguez · Google review, excerpt</cite></figure>
+<figure><blockquote>“Daniel was great with communication!”</blockquote><cite class="cite">Billy Kegg · Google review, excerpt</cite></figure>
+<figure><blockquote>“they were upfront about what to expect and delivered exactly that.”</blockquote><cite class="cite">Allan Liu · Google review, excerpt</cite></figure>
+        </div>
+      </div>
+      <p class="revs__more" data-sc-in><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Texla+HVAC+9725145618" target="_blank" rel="noopener">Read reviews on Google</a></p>
+    </div>
+  </section>
+
+  <!-- 6 QUESTIONS -->
+  <section id="questions" class="faq" aria-labelledby="h-faq">
+    <div class="sc-wrap faq__grid">
+      <h2 id="h-faq" class="sc-display" data-sc-in>Questions</h2>
+      <dl>
+        <div data-sc-reveal="left" data-sc-reveal-at="0.05 0.35">
+          <dt>What work do homeowners mention?</dt>
+          <dd>Mostly ductless mini-split installs. jeff Faust had a couple of 1.5 ton mini splits put in, Matt Montes had 3 units installed including a tricky sunroom, and Erica Santibanez had five units installed. Installation and repair are both listed on Texla HVAC’s Google profile.</dd>
+        </div>
+        <div data-sc-reveal="left" data-sc-reveal-at="0.12 0.45">
+          <dt>Who do reviewers name?</dt>
+          <dd>Many reviewers name Daniel as their technician. Hashim Mohd said Daniel took the time to explain how the system works.</dd>
+        </div>
+        <div data-sc-reveal="left" data-sc-reveal-at="0.2 0.55">
+          <dt>How do I talk through my job?</dt>
+          <dd><a class="link" href="tel:+19725145618">Call Texla HVAC at (972) 514-5618</a> and say which rooms need cooling or heat.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 7 CLOSE: the cool house at night -->
+  <section id="call" class="close" data-sc-act="pin" data-sc-span="1.3" data-sc-drift="#0A0A26" aria-labelledby="h-close">
+    <div data-sc-stage>
+      <img class="layer layer--sky" data-sc-parallax="-1.2" src="assets/sun-sky.svg" width="1920" height="1280" alt="" loading="lazy">
+      <svg class="close__night" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="nightG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0A0A26" stop-opacity=".55"/><stop offset=".5" stop-color="#0A0A26" stop-opacity=".15"/><stop offset="1" stop-color="#0A0A26" stop-opacity="0"/></linearGradient></defs><rect width="100" height="100" fill="url(#nightG)"/></svg>
+      <svg class="layer js-vb" data-sc-parallax="0.5" data-vb-wide="-760 40 2360 860" data-vb-narrow="120 -260 1500 1180" viewBox="-760 40 2360 860" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Illustration of the same house with every room cool blue and all five indoor units running"><rect x="-1400" y="780" width="4400" height="400" fill="url(#earth)"/><rect x="-1400" y="778" width="4400" height="4" fill="#3A2F5A"/><polygon points="400,316 840,126 1262,316" fill="url(#atticG)"/><polygon points="400,316 840,126 1262,316" fill="url(#insul)" opacity=".8"/><polygon points="400,316 840,126 1262,316" fill="url(#atticCool)" opacity="0.9"/><polygon points="1262,596 1508,631 1508,780 1262,780" fill="url(#hotR)"/><polygon points="1262,596 1508,631 1508,780 1262,780" fill="url(#coolG)"/><g fill="#10061F" opacity=".3"><rect x="1300" y="728" width="70" height="40" rx="8"/><rect x="1300" y="700" width="14" height="36" rx="5"/><rect x="1396" y="744" width="40" height="24" rx="4"/><path d="M1460 780 v-46 q-20 -30 6 -58 q4 26 18 36 q14 -22 10 -48 q22 24 8 70 v46z"/></g><polygon points="420,545 835,545 835,780 420,780" fill="url(#hotL)"/><polygon points="420,545 835,545 835,780 420,780" fill="url(#coolG)"/><g fill="#10061F" opacity=".3"><rect x="470" y="712" width="210" height="56" rx="12"/><rect x="470" y="690" width="30" height="78" rx="10"/><rect x="650" y="690" width="30" height="78" rx="10"/><rect x="720" y="736" width="70" height="32" rx="4"/><rect x="470" y="620" width="96" height="62" rx="3" opacity=".7"/></g><polygon points="850,545 1240,545 1240,780 850,780" fill="url(#hotM)"/><polygon points="850,545 1240,545 1240,780 850,780" fill="url(#coolG)"/><g fill="#10061F" opacity=".3"><rect x="900" y="700" width="150" height="10"/><rect x="910" y="710" width="10" height="58"/><rect x="1030" y="710" width="10" height="58"/><rect x="1070" y="712" width="44" height="56" rx="8"/><rect x="940" y="650" width="70" height="48" rx="3"/><rect x="1150" y="600" width="60" height="168" rx="3" opacity=".8"/></g><polygon points="420,322 830,322 830,530 420,530" fill="url(#hotL)"/><polygon points="420,322 830,322 830,530 420,530" fill="url(#coolG)"/><g fill="#10061F" opacity=".3"><rect x="470" y="460" width="250" height="56" rx="10"/><rect x="470" y="430" width="22" height="86" rx="6"/><rect x="740" y="470" width="50" height="46" rx="4"/></g><polygon points="840,322 1240,322 1240,530 840,530" fill="url(#hotM)"/><polygon points="840,322 1240,322 1240,530 840,530" fill="url(#coolG)"/><g fill="#10061F" opacity=".3"><rect x="880" y="460" width="230" height="56" rx="10"/><rect x="1088" y="430" width="22" height="86" rx="6"/><rect x="1140" y="404" width="70" height="112" rx="4"/></g><g fill="url(#hatch)"><rect x="398" y="316" width="22" height="472"/><rect x="1240" y="316" width="22" height="472"/><rect x="398" y="530" width="864" height="15"/><rect x="398" y="780" width="1126" height="18"/><rect x="830" y="322" width="10" height="208"/><rect x="835" y="545" width="15" height="235"/><rect x="398" y="312" width="864" height="10"/></g><g><rect x="398" y="380" width="22" height="96" fill="#FFE98A"/><rect x="407" y="380" width="4" height="96" fill="#FFFFFF" opacity=".7"/><rect x="398" y="606" width="22" height="110" fill="#FFE98A"/><rect x="407" y="606" width="4" height="110" fill="#FFFFFF" opacity=".7"/></g><g><rect x="1504" y="626" width="10" height="154" fill="#FFF0A6"/><g fill="#2B2445"><rect x="1502" y="626" width="14" height="6"/><rect x="1502" y="700" width="14" height="5"/><rect x="1502" y="774" width="14" height="6"/></g><polygon points="1250,586 1536,628 1536,640 1250,598" fill="#2B2445"/><polygon points="1250,586 1536,628 1536,632 1250,590" fill="#5A4C80"/></g><polygon points="364,330 840,112 1300,330 1282,334 840,132 382,334" fill="url(#shing)"/><polygon points="364,330 840,112 1300,330 1296,322 840,104 368,322" fill="#4C3B74"/><rect x="826" y="96" width="28" height="14" fill="#2C2048"/><g class="cond"><rect x="196" y="770" width="190" height="12" fill="#3A3157"/><rect x="212" y="650" width="160" height="120" rx="6" fill="#DCD8E8"/><rect x="212" y="650" width="160" height="10" fill="#F2EFF9"/><circle cx="282" cy="712" r="46" fill="#2A2342"/><g class="fan"><path d="M282 712 L282 672 Q300 690 282 712 Z M282 712 L322 712 Q304 730 282 712 Z M282 712 L282 752 Q264 734 282 712 Z M282 712 L242 712 Q260 694 282 712 Z" fill="#8C86A6"/><circle cx="282" cy="712" r="7" fill="#BDB7D2"/></g><g stroke="#B9B3CC" stroke-width="2"><line x1="236" y1="712" x2="328" y2="712"/><line x1="282" y1="666" x2="282" y2="758"/></g><circle cx="282" cy="712" r="46" fill="none" stroke="#B9B3CC" stroke-width="3"/><g fill="#BDB7D2"><rect x="340" y="672" width="20" height="4"/><rect x="340" y="682" width="20" height="4"/><rect x="340" y="692" width="20" height="4"/><rect x="340" y="702" width="20" height="4"/></g></g><path d="M300 650 V612 H392 V338 L418 314 H1250" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 650 V612 H392 V338 L418 314 H1250" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1250 314 V628 H1284" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M1250 314 V628 H1284" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M835 314 V572 H742" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M835 314 V572 H742" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M845 314 V572 H993" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M845 314 V572 H993" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M615 314 V338" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M615 314 V338" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1040 314 V338" pathLength="1" fill="none" stroke="#1B1530" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M1040 314 V338" pathLength="1" fill="none" stroke="#E7965C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="unit on"><g class="air" fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round"><path d="M1296 646 q -10 40 -40 70 q -20 22 -24 52"/><path d="M1336 650 q 0 44 -12 84 q -6 24 0 50"/><path d="M1376 646 q 12 40 40 70 q 20 22 24 52"/></g><g class="head "><rect x="1284" y="614" width="104" height="28" rx="9" fill="#EEEAF7"/><rect x="1284" y="632" width="104" height="4" fill="#C9C3DB"/><rect class="louver" x="1292" y="638" width="88" height="5" rx="2" fill="#A39DB8"/><circle cx="1376" cy="623" r="2.6" fill="#5B5574"/><circle class="led" cx="1376" cy="623" r="2.6" fill="#7FE0FF"/></g></g><g class="unit on"><g class="air" fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round"><path d="M650 590 q -10 40 -40 70 q -20 22 -24 52"/><path d="M690 594 q 0 44 -12 84 q -6 24 0 50"/><path d="M730 590 q 12 40 40 70 q 20 22 24 52"/></g><g class="head "><rect x="638" y="558" width="104" height="28" rx="9" fill="#EEEAF7"/><rect x="638" y="576" width="104" height="4" fill="#C9C3DB"/><rect class="louver" x="646" y="582" width="88" height="5" rx="2" fill="#A39DB8"/><circle cx="730" cy="567" r="2.6" fill="#5B5574"/><circle class="led" cx="730" cy="567" r="2.6" fill="#7FE0FF"/></g></g><g class="unit on"><g class="air" fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round"><path d="M1005 590 q -10 40 -40 70 q -20 22 -24 52"/><path d="M1045 594 q 0 44 -12 84 q -6 24 0 50"/><path d="M1085 590 q 12 40 40 70 q 20 22 24 52"/></g><g class="head "><rect x="993" y="558" width="104" height="28" rx="9" fill="#EEEAF7"/><rect x="993" y="576" width="104" height="4" fill="#C9C3DB"/><rect class="louver" x="1001" y="582" width="88" height="5" rx="2" fill="#A39DB8"/><circle cx="1085" cy="567" r="2.6" fill="#5B5574"/><circle class="led" cx="1085" cy="567" r="2.6" fill="#7FE0FF"/></g></g><g class="unit on"><g class="air" fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round"><path d="M575 370 q -10 40 -40 70 q -20 22 -24 52"/><path d="M615 374 q 0 44 -12 84 q -6 24 0 50"/><path d="M655 370 q 12 40 40 70 q 20 22 24 52"/></g><g class="head "><rect x="563" y="338" width="104" height="28" rx="9" fill="#EEEAF7"/><rect x="563" y="356" width="104" height="4" fill="#C9C3DB"/><rect class="louver" x="571" y="362" width="88" height="5" rx="2" fill="#A39DB8"/><circle cx="655" cy="347" r="2.6" fill="#5B5574"/><circle class="led" cx="655" cy="347" r="2.6" fill="#7FE0FF"/></g></g><g class="unit on"><g class="air" fill="none" stroke="#D6F0FF" stroke-width="3" stroke-linecap="round"><path d="M1000 370 q -10 40 -40 70 q -20 22 -24 52"/><path d="M1040 374 q 0 44 -12 84 q -6 24 0 50"/><path d="M1080 370 q 12 40 40 70 q 20 22 24 52"/></g><g class="head "><rect x="988" y="338" width="104" height="28" rx="9" fill="#EEEAF7"/><rect x="988" y="356" width="104" height="4" fill="#C9C3DB"/><rect class="louver" x="996" y="362" width="88" height="5" rx="2" fill="#A39DB8"/><circle cx="1080" cy="347" r="2.6" fill="#5B5574"/><circle class="led" cx="1080" cy="347" r="2.6" fill="#7FE0FF"/></g></g></svg>
+      <div class="plate" data-sc-cue="0.02">
+        <h2 id="h-close" class="sc-display">Which room runs hot?</h2>
+        <p>Call and say which rooms need cooling or heat.</p>
+        <p class="plate__num">(972) 514-5618</p>
+        <div class="plate__acts">
+          <a class="btn" href="tel:+19725145618" data-sc-magnet="0.26" data-sc-rise="0">Call Texla HVAC</a>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Texla+HVAC+9725145618" target="_blank" rel="noopener">Read reviews on Google</a>
+        </div>
+        <div class="plate__key" aria-hidden="true"></div>
+      </div>
+      <footer class="foot">
+        <p>Homepage preview for Texla HVAC, made by Ladder Leads. Not live. Drawings are illustrations, not photos of Texla HVAC’s work.</p>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<a class="btn float-call" href="tel:+19725145618" aria-label="Call Texla HVAC at (972) 514-5618">Call Texla HVAC</a>
+
+<script src="scrollcraft.js"></script>
+<script>
+  var barEl = document.querySelector('.bar');
+  function setBar() { document.documentElement.style.setProperty('--barH', barEl.offsetHeight + 'px'); }
+  setBar(); addEventListener('resize', setBar);
+  ScrollCraft.mount(document.body);
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrowMQ = window.matchMedia('(max-width: 860px)');
+
+  // one drawing, art-directed per width
+  var vbs = document.querySelectorAll('.js-vb');
+  function setVB() { vbs.forEach(function (s) { s.setAttribute('viewBox', s.getAttribute(narrowMQ.matches ? 'data-vb-narrow' : 'data-vb-wide')); }); }
+  setVB(); window.addEventListener('resize', setVB);
+
+  // explainer leader lines draw once the figure is in view
+  var how = document.getElementById('how');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting) { how.classList.add('is-in'); ob.disconnect(); } }); }, { rootMargin: '0px 0px -25% 0px' }).observe(how);
+  } else { how.classList.add('is-in'); }
+
+  // colour key: the marker rides from warm to cool with the page
+  var mark = document.querySelector('.key__mark'), strip = document.querySelector('.key__strip');
+  var fc = document.querySelector('.float-call'), hero = document.querySelector('.hero'), closeSec = document.getElementById('call');
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var f = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    mark.style.transform = 'translateX(' + (f * strip.clientWidth).toFixed(1) + 'px)';
+    var nearClose = closeSec.getBoundingClientRect().top < innerHeight * 0.6;
+    var rr = document.getElementById('rooms').getBoundingClientRect();
+    var inPeak = narrowMQ.matches && rr.top <= 1 && rr.bottom >= innerHeight - 1;
+    fc.classList.toggle('is-on', scrollY > hero.offsetTop + innerHeight * 0.8 && !nearClose && !inPeak);
+  }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+  // SIGNATURE: the line set runs room by room; a room cools only once its copper arrives
+  var rooms = document.getElementById('rooms'), svg = document.getElementById('peak-svg');
+  var lines = svg.querySelectorAll('.lk'), cools = svg.querySelectorAll('.cool'), units = svg.querySelectorAll('.unit');
+  var fan = svg.querySelector('.fan'), airs = svg.querySelectorAll('.air path');
+  var notes = rooms.querySelectorAll('.note'), statusEl = rooms.querySelector('.status');
+  var NOTE_AT = [0, 0.32, 0.47, 0.62, 0.76];
+  var NAMES = ['Sunroom', 'Living room', 'Den', 'Bedroom', 'Second bedroom'];
+  var COOL_AT = [0.32, 0.47, 0.62, 0.76, 0.90];
+  var VB = [ // phone framing follows the copper
+    [0.00, [130, 230, 760, 700]], [0.15, [130, 230, 760, 700]], [0.20, [930, 330, 640, 590]], [0.31, [930, 330, 640, 590]],
+    [0.36, [330, 300, 640, 590]], [0.46, [330, 300, 640, 590]], [0.51, [730, 300, 640, 590]], [0.61, [730, 300, 640, 590]],
+    [0.65, [330, 110, 640, 590]], [0.75, [330, 110, 640, 590]], [0.79, [730, 110, 640, 590]], [0.89, [730, 110, 640, 590]], [0.96, [150, 90, 1420, 760]], [1, [150, 90, 1420, 760]]];
+  function win(p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); }
+  function sm(t) { return t * t * (3 - 2 * t); }
+  function phoneVB(p) {
+    for (var i = 0; i < VB.length - 1; i++) {
+      if (p <= VB[i + 1][0]) {
+        var t = sm(win(p, VB[i][0], VB[i + 1][0])), a = VB[i][1], b = VB[i + 1][1];
+        return a.map(function (v, k) { return (v + (b[k] - v) * t).toFixed(1); }).join(' ');
+      }
+    }
+    return VB[VB.length - 1][1].join(' ');
+  }
+  var lastNote = -1, lastP = -1;
+  function paintRooms() {
+    var p = reduced ? 1 : (parseFloat(rooms.style.getPropertyValue('--sc-p')) || 0);
+    if (p === lastP) return; lastP = p;
+    lines.forEach(function (el) { el.style.strokeDasharray = '1 1'; el.style.strokeDashoffset = (1 - win(p, +el.dataset.a, +el.dataset.b)).toFixed(4); });
+    cools.forEach(function (el) { el.style.opacity = sm(win(p, +el.dataset.a, +el.dataset.b)).toFixed(3); });
+    units.forEach(function (el) {
+      var show = win(p, +el.dataset.a, +el.dataset.b), run = sm(win(p, +el.dataset.c, +el.dataset.d));
+      el.style.opacity = show.toFixed(3);
+      el.querySelector('.louver').style.transform = 'rotate(' + (run * 26).toFixed(1) + 'deg)';
+      el.querySelector('.led').style.opacity = run > 0.05 ? 1 : 0;
+      el.querySelector('.air').style.opacity = (run * 0.85).toFixed(3);
+    });
+    if (fan) fan.style.transform = 'rotate(' + (p * 2200).toFixed(1) + 'deg)';
+    airs.forEach(function (a) { a.style.strokeDashoffset = (-p * 900).toFixed(1); });
+    var n = 0; NOTE_AT.forEach(function (v, i) { if (p >= v) n = i; });
+    if (n !== lastNote) { notes.forEach(function (el, i) { el.classList.toggle('is-on', i === n); }); lastNote = n; }
+    var done = 0; COOL_AT.forEach(function (v) { if (p >= v) done++; });
+    statusEl.textContent = p < 0.16 ? 'Running the lines from the outdoor unit' : (done >= 5 ? 'All five rooms running' : 'Cooling: ' + NAMES[Math.min(4, done)]);
+    if (narrowMQ.matches) svg.setAttribute('viewBox', phoneVB(p)); else svg.setAttribute('viewBox', '150 90 1420 760');
+  }
+  // the rail: a card shows only while it sits whole inside the frame, so no line is read cut at the edge
+  var railKids = Array.prototype.slice.call(document.querySelectorAll('.rail > *'));
+  var range = document.querySelector('.range');
+  function paintRail() {
+    if (reduced) return;
+    var r = range.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    var m = 12;
+    railKids.forEach(function (el) { var b = el.getBoundingClientRect(); var on = b.left >= m && b.right <= innerWidth - m; var v = on ? '1' : '0'; if (el.style.opacity !== v) el.style.opacity = v; });
+  }
+  (function loop() { paintRooms(); paintRail(); requestAnimationFrame(loop); })();
+  narrowMQ.addEventListener('change', function () { lastP = -1; });
+</script>
+</body>
+</html>

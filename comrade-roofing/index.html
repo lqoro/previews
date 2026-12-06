@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comrade Roofing &amp; Construction | Dallas Roofer (Preview)</title>
+<meta name="description" content="Roof inspections, repairs and replacements in Dallas. 5.0 from 92 Google reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f4f4f4; --ink:#111111; --muted:#5a5a5a;
+  --accent:#1a4be0; --accent-ink:#ffffff; --field:#111111; --field-ink:#ffffff;
+  --small:clamp(.875rem,.85rem + .1vw,.9375rem);
+  --body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --lead:clamp(1.1875rem,1.05rem + .6vw,1.5rem);
+  --head:clamp(2rem,1.3rem + 3vw,3.75rem);
+  --display:clamp(2.6rem,1.2rem + 4.4vw,5.75rem);
+  --margin:clamp(20px,7vw,112px);
+  --gable:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);
+  --btn:polygon(0 26%,50% 0,100% 26%,100% 100%,0 100%);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 var(--body)/1.55 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,.sans{font-family:"Libre Franklin",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:#fff;padding:10px 14px;font-family:"Libre Franklin",sans-serif;font-weight:700}
+.skip:focus{top:12px}
+.nowrap{white-space:nowrap}
+
+.notice{background:var(--field);color:var(--field-ink);font-size:var(--small);padding:10px var(--margin);text-align:center}
+.notice .long{display:inline}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px var(--margin)}
+.wordmark{font-family:"Libre Franklin",sans-serif;font-weight:900;font-size:clamp(1.25rem,1rem + 1vw,1.875rem);letter-spacing:-.04em;text-decoration:none;text-transform:uppercase;line-height:.9}
+.wordmark span{display:block;font-size:.42em;letter-spacing:.02em;font-weight:700}
+.nav{display:flex;gap:28px;font-family:"Libre Franklin",sans-serif;font-weight:500;font-size:var(--small)}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.btn{display:inline-flex;align-items:flex-end;justify-content:center;min-height:66px;padding:24px 30px 15px;background:var(--accent);color:var(--accent-ink);
+  font-family:"Libre Franklin",sans-serif;font-weight:700;font-size:1.0625rem;text-decoration:none;white-space:nowrap;clip-path:var(--btn);transition:transform .25s var(--ease),background .2s}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);background:var(--ink)}
+.link{font-family:"Libre Franklin",sans-serif;font-weight:700;font-size:1.0625rem;text-underline-offset:6px;text-decoration-thickness:2px;color:var(--accent)}
+.link:hover{color:var(--ink)}
+
+/* hero: copy and picture get separate columns, so they never collide */
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(24px,4vw,64px);min-height:min(88svh,900px);padding:0 0 0 var(--margin)}
+.hero-copy{align-self:center;padding:clamp(24px,5vh,72px) 0 clamp(40px,7vh,96px)}
+h1{font-size:var(--display);font-weight:900;line-height:.94;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.hero p{font-size:var(--lead);line-height:1.4;max-width:32ch;margin:24px 0 10px}
+.rating{font-family:"Libre Franklin",sans-serif;font-weight:700;font-size:var(--small);margin-bottom:30px}
+.phone{margin-top:14px;font-weight:700;font-size:1.0625rem}
+.phone a{text-decoration:none}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px}
+.hero-shape{position:relative;clip-path:var(--gable);background:var(--accent);min-height:420px}
+.hero-shape img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.85;filter:contrast(1.25) brightness(1.35)}
+
+section{padding:clamp(72px,9vw,140px) var(--margin)}
+h2{font-size:var(--head);font-weight:700;line-height:1.04;letter-spacing:-.03em}
+
+/* reviews: the hero link lands here */
+.reviews{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:56px}
+.reviews h2{grid-column:1/6}
+.big-quote{grid-column:6/13}
+.big-quote blockquote{font-size:clamp(1.375rem,1.1rem + 1.1vw,2rem);line-height:1.3;font-style:italic;max-width:34ch}
+.attrib{display:block;margin-top:20px;font-family:"Libre Franklin",sans-serif;font-weight:500;font-size:var(--small);color:var(--muted);font-style:normal}
+.attrib b{color:var(--ink);font-weight:700}
+.side-quote{grid-column:6/13;border-left:6px solid var(--accent);padding-left:24px}
+.side-quote blockquote{font-size:var(--body);max-width:60ch}
+.topics{grid-column:1/13;font-family:"Libre Franklin",sans-serif;font-size:var(--small);color:var(--muted);max-width:75ch}
+.topics b{color:var(--ink)}
+
+/* walkthrough */
+.walk{background:var(--surface)}
+.walk h2{max-width:16ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin-top:56px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s}
+.steps h3{display:flex;align-items:baseline;gap:12px;font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.steps h3::before{content:counter(s);display:inline-grid;place-items:end center;width:34px;height:34px;padding-bottom:3px;background:var(--accent);color:#fff;font-size:.875rem;clip-path:var(--gable);flex:none}
+.steps p{margin-top:12px;max-width:40ch}
+.steps blockquote{margin-top:14px;font-style:italic;color:var(--muted);max-width:40ch}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
+.services .slot{grid-column:1/5;aspect-ratio:4/5;clip-path:var(--gable);background:var(--surface);display:grid;place-items:end start;padding:28px}
+.slot p{font-family:"Libre Franklin",sans-serif;font-weight:700;font-size:var(--small);color:var(--muted);max-width:22ch}
+.services .copy{grid-column:1/13}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 40px;margin-top:44px;list-style:none}
+.points b{display:flex;align-items:baseline;gap:10px;font-family:"Libre Franklin",sans-serif;font-weight:700;font-size:1.0625rem}
+.points b::before{content:"";width:.8em;height:.7em;flex:none;background:var(--accent);clip-path:var(--gable)}
+.points span{display:block;color:var(--muted);font-size:1rem;margin-top:4px}
+
+/* closing call */
+.cta{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:52svh;background:var(--accent);color:var(--accent-ink);text-decoration:none;padding:clamp(96px,12vw,170px) var(--margin) 24px;
+  clip-path:polygon(0 16%,50% 0,100% 16%,100% 100%,0 100%);transition:background .15s}
+.cta:hover,.cta:focus-visible{background:var(--ink)}
+.cta-line{display:block;font-family:"Libre Franklin",sans-serif;font-weight:500;font-size:1.25rem;max-width:34ch}
+.cta-line svg{display:inline-block;vertical-align:-6px;width:28px;height:28px;transition:transform .25s var(--ease)}
+.cta:hover svg{transform:translate(5px,-5px)}
+.cta-word{font-family:"Libre Franklin",sans-serif;font-weight:900;font-size:clamp(5rem,20vw,18rem);line-height:.8;letter-spacing:-.06em;text-transform:uppercase}
+
+footer{background:var(--field);color:var(--field-ink);padding:56px var(--margin) 40px}
+.blocks{display:flex;gap:4px;align-items:flex-end;height:18svh;min-height:110px}
+.blocks i{flex:1;display:grid;place-items:center;font-style:normal;font-family:"Libre Franklin",sans-serif;font-weight:900;color:var(--field);font-size:clamp(1.3rem,4.5vw,4.5rem);background:var(--field-ink)}
+.blocks i:nth-child(3n+1){background:var(--accent);color:var(--field-ink)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;margin-top:44px;font-size:.9375rem}
+.foot .links{display:flex;flex-wrap:wrap;gap:12px 28px;font-family:"Libre Franklin",sans-serif}
+.foot .links a{text-decoration:none}
+.foot address{font-style:normal;line-height:1.6}
+.credits{margin-top:40px;color:#b0b0b0;font-size:var(--small);line-height:1.5;max-width:75ch}
+.credits a{color:#d8d8d8}
+
+/* compact sticky call, shown once the hero call button scrolls away */
+.sticky{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:inline-flex;align-items:flex-end;justify-content:center;min-height:58px;padding:21px 22px 13px;
+  background:var(--ink);color:#fff;font-family:"Libre Franklin",sans-serif;font-weight:700;font-size:1rem;text-decoration:none;white-space:nowrap;clip-path:var(--btn);
+  transform:translateY(160%);transition:transform .3s var(--ease);visibility:hidden}
+.sticky.show{transform:none;visibility:visible}
+
+/* reveals only once the script is running, so content is visible without JS */
+.js .rise{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;transition:none}.btn,.sticky{transition:none}}
+
+@media (max-width:1100px){.reviews h2,.big-quote,.side-quote{grid-column:1/13}.points{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:861px) and (max-height:760px){
+  h1{font-size:clamp(2.4rem,1rem + 3.6vw,4.25rem)}
+  .hero p{margin:16px 0 8px;font-size:1.125rem}
+  .rating{margin-bottom:20px}
+  .hero-copy{padding:12px 0 32px}
+  .top{padding-block:16px}
+}
+@media (max-width:860px){
+  .notice .long{display:none}
+  .nav a:not(.call){display:none}
+  .hero{grid-template-columns:1fr;padding:0 var(--margin);min-height:0}
+  h1{font-size:clamp(2.1rem,10vw,3rem)}
+  .hero-copy{padding:8px 0 36px}
+  .hero-shape{min-height:0;height:62vw;margin:0 calc(var(--margin) * -1)}
+  .reviews,.services{display:block}
+  .big-quote,.side-quote{margin-top:36px}
+  .topics{margin-top:36px}
+  .steps{grid-template-columns:1fr;gap:36px}
+  .services .slot{aspect-ratio:auto;height:56vw;margin-bottom:40px}
+  .points{grid-template-columns:1fr;gap:24px}
+  .cta{min-height:42svh}
+  .cta-line{font-size:1.0625rem}
+}
+@media (max-width:360px){.btn{padding-inline:20px;font-size:1rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="notice">Homepage preview for Comrade Roofing<span class="long"> &amp; Construction, made by Ladder Leads</span>. Not live.</div>
+
+<header class="top">
+  <a class="wordmark" href="#">Comrade<span>Roofing &amp; Construction</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#reviews">Reviews</a>
+    <a href="#how">How a job goes</a>
+    <a href="#services">Services</a>
+    <a class="call" href="tel:+19409458043">Call</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">The roof you actually need.</h1>
+      <p>Roof inspections, repairs and replacements in Dallas. Call to talk through what's happening with your roof.</p>
+      <div class="rating">5.0 from 92 Google reviews</div>
+      <div class="actions">
+        <a class="btn" id="hero-call" href="tel:+19409458043" aria-label="Call Comrade at (940) 945-8043">Call Comrade</a>
+        <a class="link nowrap" href="#reviews">Read homeowner reviews</a>
+      </div>
+      <p class="phone sans"><a href="tel:+19409458043">(940) 945-8043</a></p>
+    </div>
+    <div class="hero-shape" aria-hidden="true">
+      <img src="assets/mesocyclone-and-associated-updraft-in-north-texas.jpg" width="1920" height="1280" alt="" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <h2 id="reviews-title" class="rise">What Dallas homeowners say</h2>
+    <figure class="big-quote rise">
+      <blockquote>“He is honest, transparent with pricing, and the repairs speak for themselves!”</blockquote>
+      <figcaption class="attrib"><b>Tanya R.</b> · Google review, excerpt, about Andrew</figcaption>
+    </figure>
+    <figure class="side-quote rise">
+      <blockquote>“They came out last minute after business hours to make sure my home was protected before an incoming storm, which gave me huge peace of mind.”</blockquote>
+      <figcaption class="attrib"><b>Derrick S.</b> · Google review, excerpt</figcaption>
+    </figure>
+    <p class="topics rise">All 92 Google reviews are five stars. Topics reviewers mention most: <b>knowledgeable staff</b> (17), <b>inspections</b> (11), <b>thorough cleanup</b> (5), <b>on-time arrival</b> (4), <b>honest advice</b> (4), <b>detail-oriented</b> (4).</p>
+  </section>
+
+  <section class="walk" id="how" aria-labelledby="how-title">
+    <h2 id="how-title" class="rise">How a job goes</h2>
+    <ol class="steps">
+      <li class="rise">
+        <h3>Inspection</h3>
+        <p>Reviewers say the leak was diagnosed, and before and after pictures showed the finished repair.</p>
+      </li>
+      <li class="rise">
+        <h3>Your options and estimate</h3>
+        <p>Reviewers describe clear explanations of their options and a transparent estimate.</p>
+      </li>
+      <li class="rise">
+        <h3>The work and cleanup</h3>
+        <p>Thorough cleanup comes up in reviewers' comments again and again.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="copy">
+      <h2 id="services-title" class="rise">Work reviewers mention</h2>
+      <ul class="points">
+        <li class="rise"><b>Roof inspections</b><span>Find out what the roof needs.</span></li>
+        <li class="rise"><b>Leak and shingle repairs</b><span>Leaks, missing and damaged shingles.</span></li>
+        <li class="rise"><b>Storm and wind damage</b><span>Repairs after North Texas weather.</span></li>
+        <li class="rise"><b>Roof replacement</b><span>Full replacement and cleanup.</span></li>
+        <li class="rise"><b>Insurance claim help</b><span>Reviewers say they were walked through the claim.</span></li>
+        <li class="rise"><b>Gutter replacement</b><span>New gutters, put up as part of the job.</span></li>
+        <li class="rise"><b>Attic insulation</b><span>New insulation in the attic.</span></li>
+        <li class="rise"><b>Skylight replacement</b><span>Old skylights swapped for new.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <a class="cta" id="end-call" href="tel:+19409458043" aria-label="Call Comrade Roofing at (940) 945-8043">
+    <span class="cta-line">Call <span class="nowrap">(940) 945-8043</span> and tell us what's going on with your roof.&nbsp;
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M12 36 36 12M16 12h20v20"/></svg></span>
+    <span class="cta-word" aria-hidden="true">Call</span>
+  </a>
+</main>
+
+<footer>
+  <div class="blocks" aria-hidden="true"><i style="height:100%">C</i><i style="height:78%">O</i><i style="height:88%">M</i><i style="height:66%">R</i><i style="height:94%">A</i><i style="height:72%">D</i><i style="height:84%">E</i></div>
+  <div class="foot">
+    <nav class="links" aria-label="Footer"><a href="#reviews">Reviews</a><a href="#how">How a job goes</a><a href="#services">Services</a><a href="tel:+19409458043">Call</a></nav>
+    <address>Comrade Roofing &amp; Construction Inc.<br>10290 Monroe Dr, Ste 301, Dallas, TX 75229<br><a href="tel:+19409458043">(940) 945-8043</a></address>
+  </div>
+  <p class="credits">Top image: <a href="https://commons.wikimedia.org/w/index.php?curid=179795174">“Mesocyclone and Associated Updraft in North Texas”</a> by Rollingskyphoto, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via Wikimedia Commons; cropped and tinted blue. Review excerpts are quoted word for word from Comrade's public Google reviews.</p>
+</footer>
+
+<a class="sticky" id="sticky" href="tel:+19409458043" tabindex="-1" aria-hidden="true">Call Comrade</a>
+
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+const sticky=document.getElementById('sticky');
+let heroCallVisible=true,endVisible=false;
+const update=()=>{const on=!heroCallVisible&&!endVisible;sticky.classList.toggle('show',on);sticky.tabIndex=on?0:-1;sticky.setAttribute('aria-hidden',on?'false':'true')};
+new IntersectionObserver(([e])=>{heroCallVisible=e.isIntersecting||e.boundingClientRect.top>0;update()}).observe(document.getElementById('hero-call'));
+let lineVis=false,footVis=false;
+new IntersectionObserver(([e])=>{lineVis=e.isIntersecting;endVisible=lineVis||footVis;update()},{threshold:1}).observe(document.querySelector('.cta-line'));
+new IntersectionObserver(([e])=>{footVis=e.isIntersecting;endVisible=lineVis||footVis;update()}).observe(document.querySelector('footer'));
+</script>
+</body>
+</html>

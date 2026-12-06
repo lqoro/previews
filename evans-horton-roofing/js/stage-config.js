@@ -1,0 +1,35 @@
+// Evans & Horton: ChatGPT 2-story hip-roof home (house_2story_hip.glb), copper-tan shingle rows, forest-green edges, clear cool morning.
+export const config = {
+  model: new URL('../models/house.glb.js', import.meta.url).href,
+  sky: 'img/sky.webp', skyRot: 0.0,
+  textures: {
+    shingles: { src: 'img/tex/shingles.webp', scale: 1.2, nstr: 5, rough: 0.9, filter: 'grayscale(1) brightness(2.4) contrast(0.9)', color: 0xd9a47a },
+    concrete: { src: 'img/tex/concrete.webp', scale: 2.0, nstr: 2.5, rough: 0.85, color: 0xe6dfd2, filter: 'grayscale(1) brightness(1.1)' },
+    grass: { src: 'img/tex/grass.webp', scale: 2.0, nstr: 3, rough: 0.95, color: 0xe8e0b0, filter: 'brightness(1.3) saturate(0.75)' },
+  },
+  materials: [
+    [/^tree_/, 'hide'],
+    [/ridge_cap/, { color: 0x2b3d25, roughness: 0.7, metalness: 0.1 }],
+    [/shingle|roof_course|starter_course/, 'shingles'],
+    [/^underlayment/, { color: 0x4a4d52, roughness: 0.85, metalness: 0 }],
+    [/gutter|downspout|drip_edge|valley_flashing/, { color: 0x2b3d25, roughness: 0.4, metalness: 0.5 }],
+    [/^shutters/, { color: 0x2b3d25, roughness: 0.6 }],
+    [/^(driveway|front_walk)/, 'concrete'],
+  ],
+  recolor: [[/^front_door$/, [0.88, 0.96], 0x4a6a3a]],
+  steps: [
+    [/^roof_truss_/, 0.02, 0.10, 1, 3.0],
+    [/^roof_deck_/, 0.08, 0.22, 1, 3.0],
+    [/^underlayment_/, 0.20, 0.32, 1, 3.0],
+    [/^(drip_edge|starter_course)/, 0.30, 0.36, 1, 2.0],
+    [/^roof_course_/, 0.34, 0.70, 1, 3.0],
+    [/^(valley_flashing|pipe_boot_|roof_vent_)/, 0.62, 0.72, 1, 2.0],
+    [/^ridge_cap/, 0.72, 0.78, 1, 2.0],
+    [/^(gutter_|downspout_)/, 0.78, 0.88, 1, 1.0],
+  ],
+  dusk: null, lamps: [],
+  focus: [0, 4.2, 0], fitW: 27, fitWPhone: 36, lawn: { y: -0.06, key: 'grass', radius: 80, tint: 0xe0dcb0 },
+  cam: { a0: 0.6, a1: -0.4, heroA: -0.1, elevHero: 0.08, elevBuild: 0.26, elevEnd: 0.12, fovDesk: 32, fovPhone: 46, shareDesk: 0.5, sharePhone: 1.1, offsetPhone: 0.34 },
+  sun: { color: 0xffd9ad, intensity: 3.0, pos: [-16, 10, 12] },
+  exposure: 1.3, envIntensity: 1.25, domeGain: 1.7, domeGainPhone: 1.05,
+};
