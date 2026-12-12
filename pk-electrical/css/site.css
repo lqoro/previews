@@ -1,0 +1,129 @@
+/* PK Electrical Co.: deep teal, live-wire amber and mist. Numbered circuit plates sit flush left of a pinned 3D service build. */
+@font-face { font-family: "Big Shoulders Display"; src: url(../fonts/big-shoulders.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url(../fonts/dm-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --ink: #062b30; --teal: #0c6770; --teal-hi: #0f7d88; --amber: #ffb81f; --amber-deep: #f2a500; --mist: #e6f3f2; --mist-2: #cfe6e4; --ink-soft: #35585c;
+  --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif; --f-text: "DM Sans", system-ui, -apple-system, sans-serif;
+  --gutter: clamp(18px, 4.4vw, 64px); --banner-h: 30px; --top-h: 64px; --ease: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--top-h) + var(--banner-h)); }
+body { background: var(--mist); color: var(--ink); font: 400 clamp(1rem, .96rem + .22vw, 1.12rem)/1.6 var(--f-text); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 800; line-height: .95; letter-spacing: .005em; text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 40px; z-index: 50; background: var(--amber); color: var(--ink); padding: 10px 14px; }
+.skip:focus { left: 8px; }
+
+.banner { position: sticky; top: 0; z-index: 60; min-height: var(--banner-h); display: flex; align-items: center; justify-content: center; padding: 4px 12px; background: var(--amber); color: var(--ink); font-size: 13px; font-weight: 600; text-align: center; line-height: 1.2; }
+
+.top { position: absolute; z-index: 20; top: var(--banner-h); left: 0; right: 0; height: var(--top-h); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 var(--gutter); }
+.mark { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: #fff; }
+.mark-pk { font: 900 38px/1 var(--f-display); color: var(--amber); }
+.mark-sub { font: 800 24px/1 var(--f-display); letter-spacing: .02em; }
+.top-call { padding: 11px 18px; background: var(--amber); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; background: var(--amber); color: var(--ink); font: 700 16px/1 var(--f-text); text-decoration: none; transition: transform .3s var(--ease), background .2s; }
+.btn:hover { background: #fff; transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: #fff; outline: 2px solid #fff; outline-offset: -2px; }
+.btn.ghost:hover { background: #fff; color: var(--ink); }
+.btn.small { min-height: 46px; padding: 0 20px; font-size: 15px; margin-top: 18px; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.stage-track { position: relative; }
+.stage { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; background: #0f1c44; }
+.stage-poster, #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage-poster { object-fit: cover; }
+#scene { display: block; opacity: 0; transition: opacity .9s var(--ease); }
+.gl-ready #scene { opacity: 1; }
+
+/* Hero: a deep-teal directory slab, flush left and bottom, like the label inside a panel door */
+.hero { pointer-events: none; position: relative; z-index: 2; min-height: calc(100svh - var(--banner-h)); display: flex; align-items: flex-end; }
+.slab { pointer-events: none; width: min(44rem, 50vw); background: var(--ink); color: #fff; padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(36px, 7vh, 72px); }
+.slab h1, .slab p, .slab .acts { pointer-events: auto; }
+.slab h1 { font-size: clamp(3rem, 1.4rem + 5.6vw, 7rem); color: #fff; }
+.slab h1::first-line { color: var(--amber); }
+.hero-rating { margin: 18px 0 26px; font-size: 1.08rem; color: #fff; }
+.hero-rating b { font: 900 1.9rem/1 var(--f-display); color: var(--amber); margin-right: 4px; }
+
+/* Build: numbered circuit plates, flush to the left edge */
+.build { pointer-events: none; position: relative; z-index: 2; padding: 12vh 0 30vh; }
+.card { position: relative; width: min(27rem, 100%); margin: 0 0 66vh; padding: 24px 28px 26px var(--gutter); pointer-events: auto; }
+.card:last-child { margin-bottom: 0; }
+.c-amber { background: var(--amber); color: var(--ink); }
+.c-teal { background: var(--teal); color: #fff; }
+.card h3 { font-size: clamp(2.1rem, 1.5rem + 1.6vw, 3rem); margin-bottom: 12px; }
+.card { padding-top: 26px; }
+.card blockquote p { font: 500 1.14rem/1.45 var(--f-text); }
+.card cite { display: block; margin-top: 10px; font-style: normal; font-size: 14px; }
+.c-amber cite { color: var(--ink); }
+.c-teal cite { color: #fff; }
+.card .btn.small { background: var(--amber); }
+
+/* Reviews: live-wire amber band */
+.reviews { position: relative; z-index: 3; background: var(--amber); color: var(--ink); padding: clamp(80px, 12vw, 160px) var(--gutter); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); }
+.rev-head { display: flex; flex-direction: column; gap: 16px; align-self: start; }
+.rev-head h2 { font-size: clamp(2.8rem, 1.4rem + 5vw, 6rem); }
+.big5 { color: var(--ink); background: #fff; padding: 0 .12em; }
+.reviews .lead { font-size: 1.2rem; }
+.link { font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.rev-quote p { font: 700 clamp(1.4rem, 1rem + 1.2vw, 2.1rem)/1.3 var(--f-text); letter-spacing: -.01em; }
+.rev-quote cite { display: block; margin-top: 20px; font-style: normal; font-size: 1rem; font-weight: 600; }
+
+.faq { position: relative; z-index: 3; background: var(--mist); padding: clamp(72px, 10vw, 130px) var(--gutter); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); }
+.faq h2 { font-size: clamp(3rem, 1.6rem + 4vw, 6rem); color: var(--teal); grid-row: 1 / span 3; }
+.faq details { grid-column: 2; background: var(--ink); color: #fff; padding: 22px 26px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font: 700 clamp(1.05rem, .95rem + .5vw, 1.3rem)/1.3 var(--f-text); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--amber); font-size: 1.6rem; line-height: 1; transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin-top: 12px; color: #fff; max-width: 40rem; }
+.faq details a { color: var(--amber); }
+
+/* Close: deep teal, giant number, the lit wall */
+.close { position: relative; z-index: 3; background: var(--teal); color: #fff; padding: clamp(64px, 9vw, 120px) var(--gutter); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.close h2 { font-size: clamp(2.6rem, 1.4rem + 4vw, 5.4rem); }
+.close-num { display: block; white-space: nowrap; margin: 12px 0 14px; font: 900 clamp(3.2rem, 1rem + 5.6vw, 7.2rem)/1 var(--f-display); color: var(--amber); text-decoration: none; font-variant-numeric: tabular-nums; }
+.close-num:hover { color: #fff; }
+.close p { color: #fff; }
+.close-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 88% 50%; background: var(--ink); }
+
+.foot { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 22px var(--gutter) calc(22px + env(safe-area-inset-bottom)); background: var(--ink); color: var(--mist-2); font-size: 13px; }
+
+.float-call { position: fixed; z-index: 40; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; min-width: 74px; height: 56px; padding: 0 22px; background: var(--amber); color: var(--ink); font-weight: 700; text-decoration: none; outline: 2px solid var(--ink); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .35s, transform .35s var(--ease); }
+.show-float .float-call { opacity: 1; transform: none; pointer-events: auto; }
+
+@media (max-width: 860px) {
+  :root { --top-h: 58px; --banner-h: 36px; }
+  .mark-sub { display: none; }
+  .mark-pk { font-size: 34px; }
+  .top-call { font-size: 14px; padding: 10px 14px; }
+  .slab { width: 100%; padding: 20px var(--gutter) 24px; }
+  .slab h1 { font-size: clamp(2.5rem, 1rem + 8vw, 3.4rem); }
+  .hero-rating { margin: 10px 0 16px; font-size: 1rem; }
+  .acts { gap: 10px; }
+  .acts .btn { flex: 1 1 100%; min-height: 48px; }
+  .build { padding: 46vh 0 20vh; }
+  .card { width: min(18rem, 82%); margin-bottom: 78vh; padding: 18px 20px 20px var(--gutter); }
+  .reviews, .faq, .close { grid-template-columns: 1fr; }
+  .faq details { grid-column: 1; }
+  .faq h2 { grid-row: auto; }
+  .close-num { font-size: clamp(2.6rem, 12.6vw, 4.2rem); }
+}
+@media (max-width: 380px) { .top-call { font-size: 13px; padding: 10px 11px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .4s var(--ease), transform .5s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+.no-js .rv { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+
+/* Not-live banner stays pinned the whole way down; the Call button never covers the FAQ. */
+.at-faq .float-call, .at-faq.show-float .float-call { opacity: 0 !important; pointer-events: none !important; }
+
+.banner{display:block}
+.banner br{display:none}

@@ -1,0 +1,174 @@
+/* Quick Roofing Services Irving: wine and brass gold (chosen, no brand colours found), a pinned brick house getting a wine roof in morning light. */
+@font-face { font-family: "Fraunces"; src: url(../fonts/fraunces-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(../fonts/fraunces-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url(../fonts/outfit-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url(../fonts/outfit-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url(../fonts/outfit-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --wine: #5b1637; --deep: #34091f; --gold: #f2b632; --cream: #f4eff0; --rose: #f3c9d6; --ink: #2a1019;
+  --f-display: "Fraunces", Georgia, serif; --f-text: "Outfit", system-ui, -apple-system, sans-serif;
+  --gutter: clamp(18px, 4.4vw, 64px); --banner-h: 30px; --top-h: 64px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--top-h) + var(--banner-h)); }
+body { background: var(--cream); color: var(--ink); font: 400 clamp(1rem, .96rem + .22vw, 1.12rem)/1.6 var(--f-text); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 800; line-height: 1.08; letter-spacing: -.012em; text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.faq :focus-visible { outline-color: var(--wine); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 44px; z-index: 50; background: var(--deep); color: #fff; padding: 10px 14px; }
+.skip:focus { left: 8px; }
+
+.banner { position: fixed; top: 0; left: 0; right: 0; z-index: 60; min-height: var(--banner-h); display: flex; align-items: center; justify-content: center; padding: 4px 12px; background: #1d0411; color: var(--rose); font-size: 13px; text-align: center; line-height: 1.2; }
+
+/* Header: a solid deep-wine strip over the stage */
+.top { position: absolute; z-index: 20; top: var(--banner-h); left: 0; right: 0; height: var(--top-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 var(--gutter); background: var(--deep); }
+.mark { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.mark-ico { flex: none; }
+.mark-t { font: 800 21px/1 var(--f-display); letter-spacing: -.01em; }
+.mark-s { font: 600 21px/1 var(--f-display); color: var(--gold); }
+.top-call { padding: 12px 20px; background: var(--gold); color: var(--deep); font-weight: 700; font-size: 15px; text-decoration: none; font-variant-numeric: tabular-nums; border-radius: 999px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 999px; background: var(--gold); color: var(--deep); font: 700 17px/1 var(--f-text); text-decoration: none; font-variant-numeric: tabular-nums; transition: transform .3s var(--ease), background .2s; }
+.btn:hover { background: #ffc94f; transform: translateY(-2px); }
+.btn.ghost { background: var(--cream); color: var(--wine); }
+.btn.ghost:hover { background: #fff; }
+.btn.small { min-height: 48px; padding: 0 22px; font-size: 16px; margin-top: 18px; background: var(--wine); color: #fff; }
+.btn.small:hover { background: var(--deep); }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.lead { font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); }
+
+/* Stage: a fixed backdrop behind the hero and the build; later sections cover it. */
+.stage-track { position: relative; }
+.stage { position: fixed; top: 0; left: 0; width: 100%; height: 100svh; z-index: 0; overflow: hidden; background: #6f94c6; }
+.stage-poster, #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage-poster { object-fit: cover; }
+#scene { display: block; opacity: 0; transition: opacity .9s var(--ease); }
+.gl-ready #scene { opacity: 1; }
+
+/* Hero: a solid wine slab docked left, full height below the header; the house stands to its right */
+.hero { pointer-events: none; position: relative; z-index: 2; min-height: 100svh; display: flex; justify-content: flex-start; padding-top: calc(var(--banner-h) + var(--top-h)); }
+.slab { width: min(31rem, 40vw); background: var(--wine); color: #fff; padding: clamp(28px, 5vh, 56px) clamp(24px, 3vw, 44px); display: flex; flex-direction: column; justify-content: flex-end; border-top-right-radius: 56px; }
+.slab h1 { font-size: clamp(2.2rem, .9rem + 2.5vw, 3.7rem); overflow-wrap: break-word; }
+.slab h1, .slab p, .slab .acts, .slab .btn { pointer-events: auto; }
+.hero-rating { margin: 22px 0 10px; font-size: 1.1rem; }
+.hero-rating b { font: 800 2rem/1 var(--f-display); margin-right: 6px; color: var(--gold); }
+.hero-sub { margin-bottom: 28px; color: var(--rose); max-width: 26rem; }
+
+/* Build: round-numbered cards on the left while the roof goes on to the right */
+.build { pointer-events: none; position: relative; z-index: 2; padding: 6vh 0 24vh; }
+.step { min-height: 92svh; display: flex; align-items: center; justify-content: flex-start; }
+.card { position: relative; width: min(31rem, 44vw); padding: 3.4rem 34px 32px; pointer-events: auto; border-radius: 0 44px 44px 0; margin-top: 34px; }
+.disc { position: absolute; left: 30px; top: -34px; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; font: 800 2rem/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.c-wine { background: var(--wine); color: #fff; } .c-wine .disc { background: var(--gold); color: var(--deep); }
+.c-gold { background: var(--gold); color: var(--deep); } .c-gold .disc { background: var(--deep); color: var(--gold); }
+.c-cream { background: var(--cream); color: var(--wine); } .c-cream .disc { background: var(--wine); color: var(--gold); }
+.c-deep { background: var(--deep); color: #fff; } .c-deep .disc { background: var(--gold); color: var(--deep); }
+.card h3 { font-size: clamp(1.6rem, 1.1rem + 1.3vw, 2.3rem); margin-bottom: 14px; }
+.card p, .card blockquote p { font-size: 1.15rem; line-height: 1.5; }
+.card blockquote p { font: 600 1.3rem/1.4 var(--f-display); }
+.card cite { display: block; margin-top: 12px; font-style: normal; font-size: 14px; font-weight: 600; }
+
+/* Jobs: deep wine field, three round-cornered tiles */
+.jobs { position: relative; z-index: 3; background: var(--deep); color: #fff; padding: clamp(72px, 10vw, 140px) var(--gutter); }
+.jobs h2 { font-size: clamp(2.3rem, 1.2rem + 3.8vw, 4.6rem); max-width: 24ch; margin-bottom: clamp(32px, 5vw, 64px); }
+.job-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 26px); }
+.job-grid li { padding: 34px 30px 30px; border-radius: 40px 40px 40px 0; }
+.j-gold { background: var(--gold); color: var(--deep); } .j-cream { background: var(--cream); color: var(--wine); } .j-deep { background: var(--wine); color: #fff; }
+.job-grid h3 { font-size: clamp(1.5rem, 1.1rem + 1vw, 2.1rem); margin-bottom: 10px; }
+.j-deep h3 { font-size: clamp(3.4rem, 2rem + 4vw, 5.6rem); color: var(--gold); line-height: .95; }
+
+/* Reviews: brass gold field, wine plates */
+.reviews { position: relative; z-index: 3; background: var(--gold); color: var(--deep); padding: clamp(72px, 10vw, 140px) var(--gutter); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
+.rev-head { display: flex; flex-direction: column; gap: 14px; }
+.rev-head h2 { font-size: clamp(2.3rem, 1.2rem + 2.6vw, 4rem); overflow-wrap: break-word; }
+.link { font-weight: 700; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.rev-list { list-style: none; display: grid; gap: clamp(16px, 2vw, 28px); }
+.rev-list li { background: var(--wine); color: #fff; padding: 30px 32px 30px; border-radius: 0 44px 44px 44px; }
+.stars { display: inline-block; margin-bottom: 14px; padding: 4px 14px; border-radius: 999px; background: var(--gold); color: var(--deep); font-weight: 700; font-size: 14px; }
+.rev-list p { font: 600 clamp(1.25rem, 1.05rem + .6vw, 1.7rem)/1.4 var(--f-display); }
+.rev-list .by { font-size: 1.6rem; font-weight: 800; color: #fff; }
+.rev-list .by span { display: block; margin-top: 4px; font: 600 15px/1.3 var(--f-text); color: var(--rose); }
+.rev-list cite { display: block; margin-top: 14px; font-style: normal; font-size: 15px; font-weight: 600; color: var(--rose); }
+
+.faq { position: relative; z-index: 3; background: var(--cream); padding: clamp(72px, 10vw, 130px) var(--gutter); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); }
+.faq h2 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.6rem); color: var(--wine); grid-row: 1 / span 3; }
+.faq details { grid-column: 2; background: #fff; padding: 22px 26px; margin-bottom: 10px; border-left: 10px solid var(--gold); border-radius: 0 28px 28px 0; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font: 800 clamp(1.15rem, 1rem + .5vw, 1.4rem)/1.3 var(--f-display); color: var(--wine); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--wine); font-family: var(--f-text); font-size: 1.6rem; line-height: 1; transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin-top: 12px; color: var(--ink); max-width: 40rem; }
+.faq details a { color: var(--wine); font-weight: 700; }
+
+.close { position: relative; z-index: 3; background: var(--wine); color: #fff; padding: clamp(64px, 9vw, 120px) var(--gutter); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+.close h2 { font-size: clamp(2rem, 1.2rem + 3vw, 4rem); }
+.close-num { display: block; white-space: nowrap; margin: 14px 0 16px; font: 800 clamp(2.4rem, .8rem + 4.2vw, 5.4rem)/1 var(--f-display); color: var(--gold); text-decoration: none; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.close-num:hover { color: #ffc94f; }
+.close p { color: var(--rose); margin-bottom: 14px; }
+.close .link { color: #fff; }
+.close-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 60% 50%; border-radius: 44px 44px 44px 0; }
+
+.foot { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 22px var(--gutter) calc(86px + env(safe-area-inset-bottom)); background: #1d0411; color: var(--rose); font-size: 13px; }
+
+.float-call { position: fixed; z-index: 40; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; min-width: 74px; height: 56px; padding: 0 26px; border-radius: 999px; background: var(--gold); color: var(--deep); font-weight: 700; font-size: 17px; text-decoration: none; font-variant-numeric: tabular-nums; outline: 3px solid var(--deep); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .35s, transform .35s var(--ease); }
+.show-float .float-call { opacity: 1; transform: none; pointer-events: auto; }
+.at-close .float-call { opacity: 0; transform: translateY(16px); pointer-events: none; }
+
+@media (max-width: 860px) {
+  :root { --top-h: 56px; --banner-h: 40px; }
+  .top-call .num { display: none; }
+  .top-call { min-width: 84px; text-align: center; font-size: 16px; }
+  .mark-t { font-size: 17px; } .mark-s { display: none; } .mark-ico { width: 32px; height: 32px; }
+  .hero { padding-top: 0; align-items: flex-end; }
+  .stage-poster { object-position: 28% 50%; }
+  .slab { width: 100%; padding: 18px 18px 18px; border-top-right-radius: 40px; }
+  .slab h1 { font-size: clamp(1.6rem, .9rem + 3.4vw, 2.1rem); }
+  .hero-rating { margin: 8px 0 12px; font-size: 1rem; }
+  .hero-rating b { font-size: 1.5rem; }
+  .hero-sub { display: none; }
+  .acts { gap: 8px; } .acts .btn { flex: 1 1 100%; min-height: 48px; }
+  .build { padding: 48px 0 12vh; }
+  .step + .step { margin-top: 36svh; }
+  .step { min-height: 90svh; align-items: flex-end; justify-content: center; padding: 0 12px 96px; }
+  .card { position: sticky; bottom: 96px; width: 100%; padding: 2.8rem 22px 22px; margin-top: 0; border-radius: 36px; }
+  .disc { width: 56px; height: 56px; top: -28px; left: 20px; font-size: 1.6rem; }
+  .card h3 { font-size: 1.5rem; margin-bottom: 8px; }
+  .card p, .card blockquote p { font-size: 1.02rem; }
+  .card blockquote p { font-size: 1.12rem; }
+  .job-grid { grid-template-columns: 1fr; }
+  .reviews, .faq, .close { grid-template-columns: 1fr; }
+  .faq details { grid-column: 1; }
+  .faq h2 { grid-row: auto; }
+  .close-num { font-size: clamp(2rem, 10.2vw, 3.2rem); }
+  .close-img { aspect-ratio: 4 / 3; }
+  .float-call { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; }
+  .foot { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 860px) and (max-height: 700px) {
+  .slab { padding: 14px 16px; }
+  .slab h1 { font-size: 1.45rem; }
+  .hero-rating { margin: 6px 0 8px; }
+  .acts .btn { min-height: 44px; }
+  .banner { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Section entrances: transform and opacity only */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .4s var(--ease), transform .5s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+.no-js .rv { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+
+/* Not-live banner stays pinned the whole way down; the Call button never covers the FAQ. */
+.at-faq .float-call, .at-faq.show-float .float-call { opacity: 0 !important; pointer-events: none !important; }
+
+.banner{display:block}
+.banner br{display:none}

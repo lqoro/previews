@@ -1,0 +1,46 @@
+// AJS Remodeling: a bathroom goes from bare slab to glazed blue tile, floor tile and a paprika vanity in a bright white room.
+// Paprika / glaze blue / butter. Wall and floor tile drop in one piece at a time, each with its own slightly different glaze.
+const GLAZE = 0x2c86a6, FLOOR = 0xe6d8bd, PAPRIKA = 0x9b3a1f, BUTTER = 0xf0d894;
+export const config = {
+  model: new URL('../models/bath.glb.js', import.meta.url).href,
+  sky: 'img/sky.webp', skyMode: 'far', skyRot: 0.0, skyBlur: 0.012,
+  textures: {
+    floor: { src: 'img/tex-cedar.webp', scale: 1.1, nstr: 2.5, rough: 0.5, color: 0xc2bab0, filter: 'saturate(0.3) brightness(1.3) sepia(0.1)' },
+    concrete: { src: 'img/tex-cedar.webp', scale: 1.4, nstr: 1.5, rough: 0.9, color: 0xb9b5ad, filter: 'saturate(0) brightness(1.2)' },
+    ply: { src: 'img/tex-cedar.webp', scale: 0.8, nstr: 3, rough: 0.8, filter: 'saturate(0.8) brightness(1.5) sepia(0.2)' },
+  },
+  materials: [
+    [/^slab|concrete/, 'concrete'], [/plywood|subfloor/, 'ply'],
+    [/membrane/, { color: 0x2a86c4, roughness: 0.6 }],
+    [/mortar/, { color: 0xb9b2a4, roughness: 0.95 }],
+    [/grout/, { color: 0xcfc8b8, roughness: 0.9 }],
+    [/cement_board/, { color: 0x9b9d94, roughness: 0.95 }],
+    [/quartz/, { color: 0xf3efe7, roughness: 0.25 }],
+    [/wall_tile|porcelain_wall/, { color: GLAZE, roughness: 0.18, metalness: 0.0 }],
+    [/floor_tile|porcelain_floor/, { color: FLOOR, roughness: 0.32 }],
+    [/drywall/, { color: 0xe5dcc4, roughness: 0.95 }],
+    [/wall_paint/, { color: BUTTER, roughness: 0.9 }],
+    [/vanity|wood_vanity/, { color: PAPRIKA, roughness: 0.42 }],
+    [/sconce_\d_glass|light_glass/, 'glow'],
+    [/mirror_glass/, { color: 0xc7d3d6, roughness: 0.04, metalness: 0.95 }],
+    [/glass/, { color: 0xbfdcea, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.22 }],
+    [/^towel /, { color: PAPRIKA, roughness: 0.95 }],
+  ],
+  jitter: [[/^wall_tile_/, 0.1, 0.012], [/^floor_tile_/, 0.07, 0.01]],
+  steps: [
+    [/^slab/, 0.01, 0.06, -1], [/^subfloor/, 0.04, 0.09, 1],
+    [/^drywall_wall/, 0.08, 0.15, 1], [/^cement_board_/, 0.14, 0.22, 1],
+    [/^(waterproofing_membrane|mortar_bed)/, 0.22, 0.28, 1],
+    [/^floor_tile_/, 0.29, 0.42, 1], [/^(linear_drain)/, 0.38, 0.42, 1], [/^grout_floor/, 0.42, 0.45, 1],
+    [/^wall_tile_/, 0.46, 0.64, 1], [/^niche/, 0.58, 0.64, 1], [/^grout_wall/, 0.64, 0.67, 1],
+    [/^wall_paint/, 0.66, 0.71, 1],
+    [/^(shower_valve|shower_head)/, 0.72, 0.76, 1], [/^shower_glass/, 0.74, 0.80, 1],
+    [/^(vanity|counter)/, 0.80, 0.85, 1], [/^(sink|faucet)/, 0.84, 0.88, 1], [/^mirror/, 0.86, 0.90, 1],
+    [/^(window_1)/, 0.88, 0.91, 1], [/^toilet/, 0.90, 0.94, 1], [/^(towel_bar|towel)/, 0.93, 0.96, 1], [/^sconce_/, 0.95, 0.98, 1],
+  ],
+  dusk: [0.95, 1.0], duskSun: 1.2, duskEnv: 0.8, duskSky: 1.0, duskLawn: 0.85, glow: 1.1, lampI: 2.5,
+  lamps: [[-1.1, 1.75, 0.3], [-1.1, 1.75, 1.2]],
+  focus: [-0.05, 1.15, 0], fitW: 5.0, fitWPhone: 4.5, lawn: { key: 'floor', radius: 13, tint: 0xffffff },
+  cam: { a0: 0.55, a1: 0.12, heroA: -0.1, heroRad: 0.95, heroRadPhone: 1.0, elevHero: 0.2, elevBuild: 0.34, elevEnd: 0.14, fovDesk: 30, fovPhone: 44, shareDesk: 0.5, sharePhone: 0.95, offsetPhone: 0.31, offsetShort: 0.0003 },
+  sun: { color: 0xfff0dc, intensity: 2.4, pos: [7, 10, 9] }, exposure: 1.05, envIntensity: 1.0,
+};
