@@ -237,7 +237,7 @@
     canvas.style.opacity = (1 - ramp(q, 0.9, 1)).toFixed(3);
     canvas.style.visibility = q >= 1 ? 'hidden' : 'visible';
     shade.style.opacity = (lerp(1, 0.7, ramp(v, 0.2, 0.6)) * (1 - ramp(q, 0, 0.35))).toFixed(3);
-    aiTag.style.opacity = (1 - ramp(q, 0, 0.3)).toFixed(3);
+    if (aiTag) aiTag.style.opacity = (1 - ramp(q, 0, 0.3)).toFixed(3);
     phone.style.opacity = ramp(q, 0.3, 0.75).toFixed(3);
 
     // 4. The homepage assembles, one piece per step.
@@ -282,7 +282,7 @@
 
   /* ---------------- Turning the story on and off ---------------- */
   function clearInline() {
-    [heroCopy, beat1, beat2, canvas, shade, aiTag, phone, copy].concat(pieces).forEach(function (el) {
+    [heroCopy, beat1, beat2, canvas, shade, aiTag, phone, copy].concat(pieces).filter(Boolean).forEach(function (el) {
       el.style.opacity = ''; el.style.transform = ''; el.style.visibility = ''; el.style.pointerEvents = '';
     });
     items.forEach(function (li) { li.classList.remove('is-on', 'is-past'); });
