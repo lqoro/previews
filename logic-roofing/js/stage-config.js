@@ -1,0 +1,53 @@
+// Logic Roofing: pine-green shingles, chartreuse ridge cap and door, prairie-edge golden-hour sky that brightens to full sun as the roof closes.
+// The solar parts of house_solar.glb are hidden: this is a plain shingle re-roof.
+const phone = innerWidth <= 860 || matchMedia('(pointer: coarse)').matches;
+const metal = { color: 0x12352e, roughness: 0.45, metalness: 0.55 };
+export const config = {
+  model: new URL('../models/house.glb.js', import.meta.url).href,
+  sky: 'img/sky-prairie.webp', skyRot: 0, skyMode: 'far', skyBlur: 0.005,
+  shadowRadius: 8,
+  textures: {
+    shingles: { src: 'img/tex/shingles.webp', scale: 1.5, nstr: 6, rough: 0.84, filter: 'brightness(1.9) saturate(0)', color: 0x57937f },
+    ridge: { src: 'img/tex/shingles.webp', scale: 1.2, nstr: 6, rough: 0.8, filter: 'brightness(1.7) saturate(0)', color: 0xd5ed6b },
+    deck: { src: 'img/tex/cedar.webp', scale: 1.4, nstr: 2, rough: 0.8, filter: 'saturate(0.35) brightness(1.5)', color: 0xd8c4a0 },
+    brick: { src: 'img/tex/brick.webp', scale: 1.4, nstr: 5, rough: 0.92, filter: 'saturate(0) brightness(1.25)', color: 0xcbcac6 },
+    concrete: { src: 'img/tex/concrete.webp', scale: 2.0, nstr: 2.5, rough: 0.85, filter: 'saturate(0.2)', color: 0xcfcfd2 },
+    grass: { src: 'img/tex/grass.webp', scale: 2.0, nstr: 3, rough: 0.95, filter: 'saturate(0.7)', color: 0xe4efd0 },
+    leaves: { src: 'img/tex/grass.webp', scale: 0.5, nstr: 9, rough: 0.85, color: 0x4f7a4a, nscale: 2.5 },
+  },
+  materials: [
+    [/^(tree|bark|mount_|rail_|panel_|inverter|disconnect_solar|conduit_solar)/, 'hide'],
+    ...(phone ? [[/^roof_truss/, 'hide']] : []),
+    [/glass/, { color: 0x1d2735, roughness: 0.05, metalness: 0.2 }],
+    [/ridge_cap/, 'ridge'],
+    [/roof_course|starter_course/, 'shingles'],
+    [/^roof_truss/, { color: 0xa89878, roughness: 0.85 }],
+    [/roof_deck|osb/, 'deck'],
+    [/mortar/, { color: 0xbdb8b0, roughness: 0.95 }],
+    [/walls_brick|brick/, 'brick'],
+    [/driveway|front_walk|concrete|foundation/, 'concrete'],
+    [/leaves|shrub/, 'leaves'],
+    [/gutter|downspout|drip_edge|vent|flashing|pipe_boot|metal/, metal],
+    [/front_door/, { color: 0xd5ed6b, roughness: 0.4 }],
+    [/garage_door/, { color: 0x9cc4b4, roughness: 0.55 }],
+    [/trim|fascia|soffit/, { color: 0xeef4f0, roughness: 0.55 }],
+  ],
+  steps: [
+    [/^roof_truss/, 0.02, 0.12, 1],
+    [/^roof_deck/, 0.12, 0.26, 1],
+    [/^(fascia|soffit)/, 0.14, 0.20, 1],
+    [/^underlayment/, 0.25, 0.34, 1],
+    [/^(drip_edge|starter_course)/, 0.34, 0.38, 1],
+    [/^roof_course_/, 0.37, 0.70, 1],
+    [/^ridge_cap/, 0.70, 0.75, 1],
+    [/^(valley_flashing|pipe_boot|roof_vent)/, 0.72, 0.79, 1],
+    [/^(gutter_|downspout_)/, 0.78, 0.88, 1],
+  ],
+  dusk: null, lamps: [],
+  clear: { range: [0.02, 0.9], sun: 0.62, env: 0.8, dome: 0.88, exp: 0.96, lawn: 0.88 },
+  sun: { color: 0xffddaa, intensity: 3.3, pos: [-12, 11, 9] },
+  exposure: 1.25, envIntensity: 2.1,
+  focus: [0, 2.0, 0], fitW: 35, fitWPhone: 28.5, lawn: { key: 'grass', radius: 75, tint: 0xe4efd0 },
+  cam: { a0: 0.8, a1: -0.7, heroA: -0.1, elevHero: 0.1, elevBuild: 0.3, elevEnd: 0.2, fovDesk: 46, fovPhone: 44, shareDesk: 0.55, sharePhone: 0.9, offsetPhone: 0.4 },
+  deskX: 0.45, deskY: -0.1,
+};
