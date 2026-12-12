@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edison Electricians of Fort Worth: Google reviews, Fort Worth, Texas</title>
+<meta name="description" content="Homepage preview for Edison Electricians of Fort Worth, an electrician in Fort Worth, Texas. Three Google reviews, 5.0, drawn as a circuit.">
+<meta name="robots" content="noindex">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Electrician",
+  "name": "Edison Electricians of Fort Worth",
+  "telephone": "+1-817-634-7240",
+  "description": "Electrician listed on Google in Fort Worth, Texas."
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#e9eff3; --grid:#d2dce3; --card:#ffffff; --tint:#f3f6f8;
+ --ink:#0b1b2b; --ink2:#3c4c5b; --wire:#9fb0bd; --live:#2447ff; --live2:#1632b8;
+ --lamp:#ffd23f;
+ --font:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+ --pad:clamp(16px,4vw,48px);
+ --bh:44px;
+ --rx:26px;
+ --s-sm:14px; --s-body:18px; --s-lead:20px; --s-h2:clamp(30px,6vw,44px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--paper)}
+body{color:var(--ink);font-family:var(--font);font-size:var(--s-body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
+h1,h2,h3,p,figure,blockquote,dl,dd,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+.banner{position:sticky;top:0;z-index:90;background:var(--ink);color:#fff;font:500 var(--s-sm)/1.35 var(--font);padding:9px var(--pad);text-align:center;border-bottom:4px solid var(--lamp)}
+
+/* header */
+.hdr{background:var(--card)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font:700 var(--s-body)/1.15 var(--font);text-decoration:none;min-width:0}
+.mark svg{width:36px;height:22px;flex:none}
+.mark span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:6px;font:700 var(--s-body)/1 var(--font);text-decoration:none;white-space:nowrap;border:2px solid var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.call{background:var(--live);color:#fff;border-color:var(--live)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{min-height:44px;padding:0 16px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+
+/* hero */
+.hero{padding-block:30px 40px}
+.hero .wrap{display:grid;gap:22px}
+h1{font-weight:700;font-size:clamp(36px,6.6vw,96px);line-height:1;letter-spacing:-.025em;max-width:16ch}
+.sub{font-size:var(--s-lead);color:var(--ink2);max-width:36ch;margin-top:14px}
+.stars{display:flex;align-items:center;gap:6px;margin-top:14px;font:700 var(--s-sm)/1 var(--font)}
+.stars svg{width:20px;height:20px}
+.stars span{margin-left:6px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.row .btn{flex:1 1 200px}
+.sheetart{background:var(--card);border:2px solid var(--ink);padding:10px 10px 6px;border-radius:6px}
+.sheetart svg{display:block;width:100%;height:auto}
+.sheetart figcaption{font-size:var(--s-sm);color:var(--ink2);padding:6px 4px 4px}
+
+/* the run: one rail, three stages */
+.run{position:relative;padding:6px 0 26px}
+.rail{position:absolute;left:calc(var(--rx) - 1.5px);top:0;bottom:0;width:3px;background:var(--wire)}
+.live{position:absolute;left:calc(var(--rx) - 3px);top:0;width:6px;height:0;background:var(--live);border-radius:3px}
+.endcap{position:absolute;left:calc(var(--rx) - 11px);bottom:0;width:22px;height:22px;border-radius:50%;background:var(--paper);border:4px solid var(--wire)}
+.stage{position:relative;padding:18px var(--pad) 36px 0;min-height:700px}
+.slot{position:relative;margin-left:52px}
+.mk{position:absolute;left:0;top:calc(-1 * (var(--bh) + 14px));width:1px;height:1px;pointer-events:none}
+.fig{display:block;width:100%;max-width:230px;height:auto;margin:0 0 10px}
+.fig .ln{stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig text{font:500 14px var(--font);fill:var(--ink2)}
+.sw .blade{transform-origin:62px 40px;transform:rotate(-32deg);transition:transform .45s cubic-bezier(.3,1.4,.5,1) .15s}
+.stage.on .sw .blade{transform:rotate(0);stroke:var(--live)}
+.stage.on .sw .wire-l{stroke:var(--live)}
+.lamp .glow{fill:var(--card);transition:fill .4s .2s}
+.stage.on .lamp .glow{fill:var(--lamp)}
+.lamp .rays{opacity:0;transition:opacity .4s .3s}
+.stage.on .lamp .rays{opacity:1}
+.jn .dot{fill:var(--card);transition:fill .3s .1s}
+.stage.on .jn .dot{fill:var(--live)}
+.card{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:6px}
+.card::before{content:"";position:absolute;left:-28px;top:26px;width:28px;height:4px;background:var(--wire);transition:background .3s}
+.card::after{content:"";position:absolute;left:-38px;top:18px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:4px solid var(--wire);transition:background .3s,border-color .3s}
+.stage.on .card::before{background:var(--live)}
+.stage.on .card::after{background:var(--live);border-color:var(--ink)}
+.card .tb{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--tint);border-bottom:2px solid var(--ink);border-radius:4px 4px 0 0;font:700 var(--s-sm)/1.2 var(--font)}
+.card .tb b{background:var(--ink);color:#fff;padding:3px 8px;border-radius:3px}
+.card .body{padding:16px 18px 18px}
+blockquote{font-size:var(--s-body);line-height:1.55}
+blockquote p+p{margin-top:.75em}
+.by{margin-top:16px;font:500 var(--s-sm)/1.45 var(--font);color:var(--ink2)}
+.by strong{color:var(--ink);font-weight:700}
+
+/* parts list */
+.parts{padding-block:30px 12px}
+.parts h2,.faq h2,.callblk h2{font-size:var(--s-h2);line-height:1.08;letter-spacing:-.015em}
+.parts dl{display:grid;gap:12px;margin-top:18px}
+.part{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:14px 16px 16px}
+.part dt{font:700 var(--s-sm)/1.2 var(--font);color:#fff;background:var(--live2);display:inline-block;padding:3px 8px;border-radius:3px}
+.part dd{font-size:var(--s-lead);line-height:1.35;margin-top:10px}
+.part dd small{display:block;font:500 var(--s-sm)/1.3 var(--font);color:var(--ink2);margin-top:6px}
+.parts .note{font-size:var(--s-sm);color:var(--ink2);margin-top:14px}
+
+/* FAQ and close */
+.faq{padding-block:40px 20px}
+.faq .wrap{max-width:900px}
+.faq details{background:var(--card);border:2px solid var(--ink);border-radius:6px;margin-top:14px}
+.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:var(--s-lead);line-height:1.3;padding:14px 16px;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 24px/1 var(--font);color:var(--live2)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 16px 16px;font-size:var(--s-body);max-width:60ch}
+.faq details a{font-weight:700}
+.callblk{background:var(--ink);color:#fff;margin-top:34px}
+.callblk .wrap{max-width:900px;padding-block:44px 48px}
+.callblk .lit{display:block;width:22px;height:22px;border-radius:50%;background:var(--lamp);border:4px solid #fff;margin-bottom:16px}
+.phone{font-weight:700;font-size:clamp(34px,10vw,72px);line-height:1.05;letter-spacing:-.02em;margin-top:14px;white-space:nowrap}
+.callblk p.s{font-size:var(--s-lead);color:#d7e1e9;margin-top:12px;max-width:36ch}
+.callblk .btn.call{background:var(--lamp);color:var(--ink);border-color:var(--lamp)}
+.link{display:inline-block;margin-top:20px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.foot{padding:20px var(--pad) 90px;font-size:var(--s-sm);line-height:1.5;color:#d7e1e9;background:var(--ink);text-align:center}
+
+/* floating call: a small round icon in the rail gutter, phones and tablets only */
+.fab{position:fixed;left:calc(var(--rx) - 22px);bottom:14px;z-index:60;width:44px;height:44px;border-radius:50%;background:var(--live);color:#fff;display:grid;place-items:center;border:3px solid var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
+.fab svg{width:20px;height:20px}
+.fab.on{opacity:1;pointer-events:auto}
+
+/* hero circuit closes on load */
+.hero .sw .blade{transform-origin:98px 40px;transform:rotate(-32deg);transition:transform .6s cubic-bezier(.3,1.4,.5,1) .5s}
+.hero.on .sw .blade{transform:rotate(0);stroke:var(--live)}
+.hero.on .lamp .glow{fill:var(--lamp)}
+.hero.on .lamp .rays{opacity:1}
+.hero.on .wire-l{stroke:var(--live)}
+
+@media (prefers-reduced-motion:no-preference){
+ .js .card{opacity:.12;transform:translateY(26px);transition:opacity .5s ease,transform .5s ease}
+ .js .stage.on .card{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .live{height:100%!important}
+ .sw .blade{transition:none}
+ .hero .sw .blade{transform:rotate(0);stroke:var(--live)}
+ .hero .lamp .glow{fill:var(--lamp)}
+ .hero .lamp .rays{opacity:1}
+}
+@media (min-width:600px) and (max-width:899px){
+ .slot{max-width:620px}
+ .parts dl{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:899px){
+ .figbox{display:contents}
+}
+
+/* desktop: headline over two halves; the rail runs down the middle, a card on one side and a drawn part on the other */
+@media (min-width:900px){
+ body{font-size:19px}
+ :root{--s-body:19px;--s-lead:21px}
+ .hero{padding-block:52px 64px}
+ .hero .wrap{grid-template-columns:1fr 1fr;gap:28px 64px;align-items:center}
+ .hero h1{grid-column:1/-1}
+ .hero .intro{align-self:start}
+ .run{max-width:1180px;margin-inline:auto;--rx:50%}
+ .stage{padding:18px var(--pad) 56px;min-height:640px;display:grid;grid-template-columns:1fr 1fr;column-gap:128px;align-items:start}
+ .slot{display:contents}
+ .stage .card{grid-row:1}
+ .stage.odd .card{grid-column:2}
+ .stage.even .card{grid-column:1}
+ .stage.odd .card::before{left:-66px;width:66px}
+ .stage.even .card::before{left:auto;right:-66px;width:66px}
+ .stage.odd .card::after{left:-76px}
+ .stage.even .card::after{left:auto;right:-76px}
+ .stage .figbox{grid-row:1;align-self:start;display:flex;align-items:center;justify-content:center;min-height:260px;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:20px}
+ .stage.odd .figbox{grid-column:1}
+ .stage.even .figbox{grid-column:2}
+ .stage .figbox .fig{max-width:420px;margin:0}
+ .stage .figbox .fig text{font-size:9px}
+ .stage .mk{left:50%}
+ .parts dl{grid-template-columns:repeat(3,1fr);gap:16px}
+ .fab{display:none}
+}
+@media (max-width:380px){ .btn{padding:0 16px;font-size:17px} .part dd{font-size:18px} }
+</style>
+</head>
+<body>
+<div class="banner" id="banner">Homepage preview for Edison Electricians of Fort Worth, made by Ladder Leads. Not live.</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path fill="#ffd23f" stroke="#0b1b2b" stroke-width="1.6" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></symbol>
+</defs></svg>
+
+<header class="hdr">
+ <div class="wrap">
+  <a class="mark" href="#top" aria-label="Edison Electricians of Fort Worth">
+   <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 10h8M9 10l3-7 4 14 4-14 3 7h10" fill="none" stroke="#2447ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span>Edison Electricians</span>
+  </a>
+  <a class="btn call sm" href="tel:+18176347240"><svg><use href="#i-phone"/></svg>Call</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+ <div class="wrap">
+  <h1>Edison Electricians of Fort Worth</h1>
+  <div class="intro">
+   <p class="sub">An electrician in Fort Worth, Texas. Reviewers write about a stalled renovation, permits and electrical appliance trouble.</p>
+   <div class="stars" aria-label="5.0 from 3 Google reviews"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><span>5.0 from 3 Google reviews</span></div>
+   <div class="row">
+    <a class="btn call" href="tel:+18176347240"><svg><use href="#i-phone"/></svg>Call (817) 634-7240</a>
+    <a class="btn ghost" href="#r1">Read the reviews</a>
+   </div>
+  </div>
+  <figure class="sheetart">
+   <svg viewBox="0 0 360 190" role="img" aria-label="Drawing of a simple circuit: a source, a switch that closes, and a lamp that lights">
+    <g fill="none" stroke="#0b1b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M44 150V40h54"/>
+     <path d="M44 150H316V104"/>
+     <path d="M316 40V76"/>
+     <path d="M180 40h136" class="wire-l" style="stroke:#9fb0bd"/>
+     <g class="sw"><circle cx="98" cy="40" r="5" fill="#fff"/><circle cx="162" cy="40" r="5" fill="#fff"/><path class="blade" d="M98 40L158 40"/></g>
+     <path d="M162 40h18"/>
+     <g class="lamp"><circle class="glow" cx="316" cy="90" r="26" fill="#fff"/><path d="M298 72l36 36M334 72l-36 36"/>
+      <g class="rays" stroke="#2447ff" stroke-width="3"><path d="M316 54v-9M342 64l7-7M290 64l-7-7M352 90h9M271 90h9"/></g></g>
+     <path d="M30 88h28M37 100h14M30 112h28M37 124h14" style="stroke-width:3.4"/>
+    </g>
+    <g font-family="Space Grotesk,Arial,sans-serif" font-size="14" font-weight="500" fill="#3c4c5b">
+     <text x="64" y="104">Source</text>
+     <text x="106" y="24">Switch</text><text x="270" y="24">Lamp</text>
+    </g>
+   </svg>
+   <figcaption>Drawing for this preview: one circuit, three reviews.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<div class="run" id="run">
+ <div class="rail" aria-hidden="true"></div>
+ <div class="live" id="live" aria-hidden="true"></div>
+
+ <section class="stage odd" id="s1">
+  <div class="slot">
+   <span class="mk" id="r1"></span>
+   <div class="figbox"><svg class="fig sw" viewBox="0 0 230 70" role="img" aria-label="Drawing of a switch closing"><g class="ln"><path d="M6 40h56"/><path d="M168 40h56" class="wire-l" style="stroke:#9fb0bd"/><circle cx="62" cy="40" r="5" fill="#fff"/><circle cx="168" cy="40" r="5" fill="#fff"/><path class="blade" d="M62 40L164 40"/></g><text x="70" y="64">Switch closes</text></svg></div>
+   <article class="card">
+    <div class="tb"><b>R1</b><span>Renovation and permits</span></div>
+    <div class="body">
+     <blockquote>
+      <p>Edison Electricians completely saved our home renovation project from stalling. We originally hired another electrical contractor for the job. After weeks of delays, the other company told me they were waiting on permits.</p>
+      <p>I called the county and low and behold-they had never applied for them! I was furious and called Edison then and there. They came in, had the permits in days and went to work on the job. They were safe, polite, and easy to work with.</p>
+      <p>Needless to say, I will never use anyone else but Edison.</p>
+     </blockquote>
+     <p class="by"><strong>Steven Eubanks</strong> &middot; Google review</p>
+    </div>
+   </article>
+  </div>
+ </section>
+
+ <section class="stage even" id="s2">
+  <div class="slot">
+   <span class="mk" id="r2"></span>
+   <div class="figbox"><svg class="fig lamp" viewBox="0 0 230 70" role="img" aria-label="Drawing of a lamp lighting"><g class="ln"><path d="M6 40h72"/><path d="M152 40h72"/><circle class="glow" cx="115" cy="40" r="26"/><path d="M97 22l36 36M133 22l-36 36"/><g class="rays" stroke="#2447ff"><path d="M115 6v-3M143 14l4-4M87 14l-4-4"/></g></g><text x="6" y="64">Lamp lights</text></svg></div>
+   <article class="card">
+    <div class="tb"><b>R2</b><span>Electrical appliance issues</span></div>
+    <div class="body">
+     <blockquote>
+      <p>Awesome support! We had issues with our electrical appliances and needed to call an electrician ASAP. Tony and his team came over almost immediately and were able to fix my issues right away. We really appreciate his help!</p>
+     </blockquote>
+     <p class="by"><strong>Gregorio Carmona</strong> &middot; Google review</p>
+    </div>
+   </article>
+  </div>
+ </section>
+
+ <section class="stage odd" id="s3">
+  <div class="slot">
+   <span class="mk" id="r3"></span>
+   <div class="figbox"><svg class="fig jn" viewBox="0 0 230 70" role="img" aria-label="Drawing of a junction with three wires"><g class="ln"><path d="M6 40h209"/><path d="M115 40V8"/><path d="M115 40v26"/><circle class="dot" cx="115" cy="40" r="8"/></g><text x="130" y="22">Junction</text></svg></div>
+   <article class="card">
+    <div class="tb"><b>R3</b><span>Calls Edison for electrical work</span></div>
+    <div class="body">
+     <blockquote>
+      <p>Whenever I need electrical work done, I turn to this company</p>
+     </blockquote>
+     <p class="by"><strong>Gwen Duncan</strong> &middot; Google review, excerpt</p>
+    </div>
+   </article>
+  </div>
+ </section>
+ <span class="endcap" aria-hidden="true"></span>
+</div>
+
+<section class="parts" id="work" aria-labelledby="work-h">
+ <div class="wrap">
+  <h2 id="work-h">Parts list: work the reviews mention</h2>
+  <dl>
+   <div class="part"><dt>R1</dt><dd>Electrical work on a home renovation, with permits<small>Steven Eubanks</small></dd></div>
+   <div class="part"><dt>R2</dt><dd>Issues with electrical appliances<small>Gregorio Carmona</small></dd></div>
+   <div class="part"><dt>R3</dt><dd>Electrical work, whenever it is needed<small>Gwen Duncan</small></dd></div>
+  </dl>
+  <p class="note">Taken from the three Google reviews above. The drawings are not from the reviews.</p>
+ </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+ <div class="wrap">
+  <h2 id="faq-h">Questions</h2>
+  <details open>
+   <summary>What electrical work do the Google reviews mention?</summary>
+   <p>Steven Eubanks wrote about a home renovation where Edison Electricians &ldquo;had the permits in days and went to work on the job.&rdquo; Gregorio Carmona wrote about issues with electrical appliances. Gwen Duncan wrote &ldquo;Whenever I need electrical work done, I turn to this company&rdquo;.</p>
+  </details>
+  <details open>
+   <summary>Where is Edison Electricians of Fort Worth based?</summary>
+   <p>The Google listing is in Fort Worth, Texas. Ask on the call whether your address is covered.</p>
+  </details>
+  <details open>
+   <summary>How do I talk through my electrical job?</summary>
+   <p>Call <a href="tel:+18176347240">(817) 634-7240</a> and describe the work.</p>
+  </details>
+ </div>
+</section>
+
+<section class="callblk" id="call">
+ <div class="wrap">
+  <span class="lit" aria-hidden="true"></span>
+  <h2>Talk through your electrical job.</h2>
+  <p class="phone">(817) 634-7240</p>
+  <p class="s">Fort Worth, Texas. The reviews are on the Google listing.</p>
+  <div class="row">
+   <a class="btn call" href="tel:+18176347240"><svg><use href="#i-phone"/></svg>Call now</a>
+  </div>
+  <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Edison+Electricians+of+Fort+Worth+(817)+634-7240" rel="noopener">Read reviews on Google</a>
+ </div>
+</section>
+</main>
+
+<footer class="foot">Homepage preview for Edison Electricians of Fort Worth, made by Ladder Leads. Not live. Reviews are quoted from Google. Circuit drawings are illustrations.</footer>
+
+<a class="fab" id="fab" href="tel:+18176347240" aria-label="Call Edison Electricians of Fort Worth"><svg><use href="#i-phone"/></svg></a>
+
+<script>
+(function(){
+ var d=document,root=d.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var banner=d.getElementById('banner');
+ function bh(){root.style.setProperty('--bh',banner.offsetHeight+'px')}
+ bh();addEventListener('resize',bh);
+ if(!reduce)root.classList.add('js');
+ var stages=[].slice.call(d.querySelectorAll('.stage')),hero=d.getElementById('top');
+ function on(el){el.classList.add('on')}
+ if(reduce||!('IntersectionObserver' in window)){stages.forEach(on);on(hero)}
+ else{
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){on(e.target);io.unobserve(e.target)}})},{threshold:.18});
+  stages.forEach(function(s){io.observe(s)});
+  setTimeout(function(){on(hero)},250);
+ }
+ var run=d.getElementById('run'),live=d.getElementById('live'),fab=d.getElementById('fab');
+ var quiet=[d.getElementById('top'),d.getElementById('work'),d.getElementById('faq'),d.getElementById('call')];
+ function upd(){
+  if(!reduce){var r=run.getBoundingClientRect();var h=Math.max(0,Math.min(r.height-22,innerHeight*0.66-r.top));live.style.height=h+'px'}
+  var hide=quiet.some(function(q){var b=q.getBoundingClientRect();return b.top<innerHeight+40&&b.bottom>-40});
+  fab.classList.toggle('on',scrollY>innerHeight*0.7&&!hide);
+ }
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+</script>
+</body>
+</html>

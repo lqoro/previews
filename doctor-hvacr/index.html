@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>doctor hvacr | HVAC contractor in Dallas, TX</title>
+<meta name="description" content="doctor hvacr: AC and heating repair, based in Dallas, Texas. 5.0 from 6 Google reviews. Call (214) 699-1012.">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  "name": "doctor hvacr",
+  "telephone": "+12146991012",
+  "description": "HVAC contractor based in Dallas, Texas."
+}
+</script>
+<link rel="preload" href="imbue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+@font-face { font-family: "Imbue"; src: url("imbue-latin.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Albert Sans"; src: url("albert-sans-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --bg: #ffffff; --surface: #f2f2f2; --ink: #0d0f12; --muted: #5a5e64;
+  --accent: #d92b21; --accent-ink: #ffffff;
+  --field: #0b0c0e; --field-ink: #ffffff; --field-soft: #c4c7cc;
+
+  --sc-canvas: var(--bg); --sc-surface: var(--surface); --sc-ink: var(--ink);
+  --sc-ink-soft: var(--muted); --sc-accent: var(--accent); --sc-accent-ink: var(--accent-ink);
+  --sc-font-display: "Imbue", Georgia, serif;
+  --sc-font-text: "Albert Sans", system-ui, sans-serif;
+
+  /* five steps: small, body, lead, head, display */
+  --fs-s: 14px; --fs-b: 17px; --fs-l: 20px; --fs-h: 36px;
+  --name: clamp(110px, 19vw, 320px);
+  --m: clamp(16px, 2vw, 28px);
+  --banner: 40px;
+}
+html { background: var(--bg); }
+body { font-family: var(--sc-font-text); font-size: var(--fs-b); line-height: 1.55; letter-spacing: 0; color: var(--ink); background: var(--bg); }
+h1, h2, h3, p, figure, blockquote, dl, dd, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+img { height: auto; }
+.display { font-family: var(--sc-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.88; font-optical-sizing: auto; }
+.head { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--fs-h); line-height: 1.05; letter-spacing: -0.005em; }
+.small { font-size: var(--fs-s); color: var(--muted); }
+a { color: inherit; }
+
+.banner { background: var(--surface); color: var(--ink); font-size: var(--fs-s); line-height: 20px; padding: 10px var(--m); height: var(--banner); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; background: var(--accent); color: var(--accent-ink); font-weight: 500; font-size: var(--fs-b); text-decoration: none; border-radius: 0; transition: background-color 160ms ease, transform 160ms ease; }
+.btn:hover { background: #b8221a; }
+.btn:active { transform: translateY(1px); }
+.tlink { font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.tlink:hover { color: var(--accent); }
+
+/* ---------- gauge drawing ---------- */
+.gauge svg { width: 100%; height: auto; overflow: visible; }
+.gauge .needle { transform-origin: 100px 100px; }
+.gauge .band { fill: none; stroke: #c9ccd1; stroke-width: 7; }
+.gauge text { font-family: var(--sc-font-text); font-weight: 500; font-size: 8.6px; letter-spacing: 0.06em; fill: var(--ink); }
+
+/* ---------- act 1: hero ---------- */
+.hero .sc-stage { background: var(--bg); height: calc(100svh - var(--banner)); }
+.hero h1 { position: absolute; z-index: 4; inset: var(--m) var(--m) calc(var(--m) - 0.05 * var(--name)) var(--m); display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.hero .w { display: block; font-size: var(--name); color: var(--ink); }
+.hero .w2 { align-self: flex-end; }
+.hero__art { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero__photo { position: absolute; top: 0; right: 0; width: 25%; height: calc(100% - 0.9 * var(--name) - 2 * var(--m) - 24px); overflow: hidden; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.hero__gauge { position: absolute; z-index: 3; width: clamp(170px, 14vw, 230px); right: calc(25% - clamp(80px, 6vw, 110px)); bottom: calc(0.9 * var(--name) + 2 * var(--m) + 24px); }
+/* depth: three planes at three rates, driven by the act progress (names hold, photo drifts, gauge rises faster) */
+.hero__photo { translate: 0 calc(var(--sc-p, 0) * -90px); }
+.hero__photo img { translate: 0 calc(var(--sc-p, 0) * 40px); scale: 1.12; }
+.hero__gauge { translate: 0 calc(var(--sc-p, 0) * -240px); }
+.hero__copy { translate: 0 calc(var(--sc-p, 0) * -30px); }
+.hero__gauge .needle { transform: rotate(calc(-70deg + var(--sc-p, 0) * 150deg)); }
+.hero__copy { position: absolute; z-index: 5; left: calc(16.666% + var(--m)); top: 44%; width: min(36ch, 38%); }
+.hero__copy .lede { font-size: var(--fs-l); line-height: 1.5; }
+.hero__copy .rate { margin-top: 14px; font-size: var(--fs-b); color: var(--muted); }
+.hero__acts { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.hero__nav { position: absolute; z-index: 5; right: calc(25% + var(--m) + 8px); top: calc(var(--m) + 8px); display: flex; flex-direction: column; gap: 4px; text-align: right; font-size: var(--fs-b); }
+.hero__nav a { text-decoration: none; }
+.hero__nav a:hover { color: var(--accent); text-decoration: underline; }
+
+/* ---------- act 2: one sentence ---------- */
+.quiet { padding: clamp(96px, 12vw, 180px) var(--m) clamp(80px, 9vw, 140px); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 16px; }
+.quiet h2 { grid-column: 3 / 11; font-family: var(--sc-font-text); font-weight: 500; font-size: var(--fs-l); color: var(--muted); }
+.quiet blockquote { grid-column: 3 / 11; margin-top: 24px; font-family: var(--sc-font-display); font-size: var(--fs-h); line-height: 1.2; }
+.quiet .credit { grid-column: 3 / 11; margin-top: 20px; }
+
+/* ---------- act 3: the reading (signature) ---------- */
+.story .sc-stage { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 16px; padding: 56px var(--m) 32px; background: var(--bg); }
+.story__left { grid-column: 1 / 6; display: flex; flex-direction: column; }
+.story__left h2 { margin-bottom: 28px; }
+.story .gauge { width: min(58svh, 32vw); }
+.story .needle { transform: rotate(calc(-135deg + var(--needle, 0) * 270deg)); }
+.story[data-stage="0"] .band-0, .story[data-stage="1"] .band-1, .story[data-stage="2"] .band-2 { stroke: var(--accent); }
+.dial-nav { display: flex; gap: 28px; margin-top: 22px; font-size: var(--fs-b); font-weight: 500; }
+.dial-nav a { text-decoration: none; color: var(--muted); }
+.story[data-stage="0"] .dn-0, .story[data-stage="1"] .dn-1, .story[data-stage="2"] .dn-2 { color: var(--accent); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
+.story__right { grid-column: 7 / 13; position: relative; }
+.panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 420ms var(--sc-ease-out), transform 420ms var(--sc-ease-out), visibility 0s linear 420ms; transform: translateY(14px); }
+.story[data-stage="0"] .p-0, .story[data-stage="1"] .p-1, .story[data-stage="2"] .p-2 { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.no-js .p-0 { opacity: 1; visibility: visible; transform: none; }
+.panel .frame { position: relative; }
+.panel .main { display: block; width: 100%; height: 52svh; object-fit: cover; }
+.panel .inset { position: absolute; left: -56px; bottom: -40px; width: 28%; height: auto; aspect-ratio: 1; object-fit: cover; border: 6px solid var(--bg); }
+.panel figcaption { margin-top: 52px; font-size: var(--fs-s); color: var(--muted); }
+.panel h3 { margin-top: 14px; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--fs-h); line-height: 1; text-transform: uppercase; }
+.panel blockquote { margin-top: 10px; font-size: var(--fs-l); line-height: 1.45; max-width: 40ch; }
+.panel .credit { margin-top: 6px; }
+
+/* ---------- act 4: reviews ---------- */
+.reviews { background: var(--field); color: var(--field-ink); padding: 72px var(--m) 72px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 16px; }
+.reviews h2 { grid-column: 1 / 13; font-family: var(--sc-font-text); font-weight: 500; font-size: var(--fs-l); color: var(--field-soft); }
+.reviews .lead { grid-column: 3 / 11; margin-top: 64px; text-align: center; }
+.reviews .lead blockquote { font-family: var(--sc-font-display); font-size: var(--fs-h); line-height: 1.2; }
+.reviews .credit, .reviews .small { color: var(--field-soft); }
+.reviews .lead .credit { margin-top: 16px; }
+.reviews .gl { margin-top: 28px; font-size: var(--fs-b); }
+.reviews .corner { margin-top: 112px; font-size: var(--fs-b); line-height: 1.5; }
+.reviews .c1 { grid-column: 1 / 5; }
+.reviews .c2 { grid-column: 9 / 13; }
+.reviews .corner .credit { margin-top: 8px; }
+
+/* ---------- act 5: job photos ---------- */
+.jobs { padding: 128px var(--m) 128px; }
+.jobs__head { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; position: relative; z-index: 2; margin-bottom: 28px; }
+.jobs__head h2 { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--fs-h); text-transform: uppercase; line-height: 1; }
+.strip { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2vw; }
+.strip figure { aspect-ratio: 2 / 3; overflow: hidden; }
+.strip img { width: 100%; height: 100%; object-fit: cover; transition: transform 250ms var(--sc-ease-out); }
+.strip figure:hover img { transform: scale(1.08); }
+
+/* ---------- act 6: questions ---------- */
+.faq { padding: clamp(80px, 9vw, 150px) var(--m); background: var(--surface); }
+.faq .row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 16px; }
+.faq .row + .row { margin-top: 72px; }
+.faq .q { grid-column: 1 / 7; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--fs-h); line-height: 1.1; }
+.faq h2.q { color: var(--muted); }
+.faq .a { grid-column: 8 / 13; font-size: var(--fs-b); line-height: 1.6; max-width: 44ch; }
+
+/* ---------- act 7: close + footer ---------- */
+.close { background: var(--field); color: var(--field-ink); padding: 140px var(--m) 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 16px; }
+.close h2 { grid-column: 1 / 13; font-family: var(--sc-font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 10vw, 160px); line-height: 0.9; letter-spacing: -0.01em; }
+.close p { grid-column: 1 / 7; margin-top: 120px; align-self: end; font-size: var(--fs-l); color: var(--field-soft); max-width: 40ch; }
+.close .btn { grid-column: 9 / 13; justify-self: end; align-self: end; min-height: 58px; }
+footer { background: var(--surface); padding: 120px var(--m) 32px; overflow: hidden; }
+footer .mark { font-size: clamp(80px, 24vw, 360px); white-space: nowrap; line-height: 0.9; }
+.foot-row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 16px; }
+footer .mark { margin-top: 96px; }
+.places { grid-column: 1 / 6; font-family: var(--sc-font-display); font-size: var(--fs-h); line-height: 1.25; }
+.places a { color: var(--accent); text-decoration: none; }
+.places a:hover { text-decoration: underline; }
+.foot-links { grid-column: 7 / 13; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; font-size: var(--fs-b); align-content: start; }
+.legal { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; font-size: var(--fs-s); color: var(--muted); flex-wrap: wrap; }
+
+/* floating call */
+.float { position: fixed; right: 16px; bottom: 16px; z-index: 80; opacity: 0; visibility: hidden; transform: translateY(12px); pointer-events: none; transition: opacity 240ms var(--sc-ease-out), transform 240ms var(--sc-ease-out), visibility 0s linear 240ms; }
+.float.on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+
+/* ---------- phone ---------- */
+@media (max-width: 860px) {
+  :root { --banner: 60px; --fs-h: 28px; --name: 31vw; }
+  .banner { height: auto; min-height: var(--banner); }
+  .hero .sc-stage { display: flex; flex-direction: column; padding: 14px 16px 16px; }
+  .hero h1 { position: static; inset: auto; display: block; }
+  .hero .w2 { text-align: right; margin-top: -2px; }
+  .hero__art { position: relative; inset: auto; height: 29svh; margin-top: 22px; }
+  .hero__photo { width: 72%; height: 100%; top: 0; }
+  .hero__gauge { width: 120px; right: auto; left: 0; bottom: -10px; }
+  .hero__photo { translate: 0 calc(var(--sc-p, 0) * -40px); }
+  .hero__gauge { translate: 0 calc(var(--sc-p, 0) * -110px); }
+  .hero__copy { translate: none; }
+  .hero__nav { display: none; }
+  .hero__copy { position: static; width: auto; margin-top: 28px; }
+  .hero__copy .lede { font-size: 18px; }
+  .hero__copy .rate { margin-top: 8px; }
+  .hero__acts { margin-top: 16px; gap: 12px 20px; }
+
+  .quiet { padding: 88px 20px 72px; }
+  .quiet h2, .quiet blockquote, .quiet .credit { grid-column: 1 / 13; }
+  .quiet blockquote { font-size: 22px; }
+  .reviews .lead blockquote { font-size: 22px; }
+
+  .story .sc-stage { display: flex; flex-direction: column; padding: 24px 16px 16px; }
+  .story__left h2 { margin-bottom: 12px; }
+  .story__dial { display: flex; align-items: center; gap: 20px; }
+  .story .gauge { width: 128px; flex: 0 0 auto; }
+  .story .gauge text { display: none; }
+  .dial-nav { flex-direction: column; gap: 4px; margin-top: 0; font-size: 18px; }
+  .story__right { flex: 1; margin-top: 16px; }
+  .panel .main { height: 29svh; }
+  .panel .inset { width: 26%; left: auto; right: 10px; bottom: -24px; border-width: 4px; }
+  .panel figcaption { margin-top: 32px; }
+  .panel h3 { margin-top: 8px; }
+  .panel blockquote { font-size: var(--fs-b); }
+
+  .reviews { display: flex; flex-direction: column; padding: 64px 20px 64px; }
+  .reviews .lead { text-align: left; margin-top: 28px; }
+  .reviews .corner { margin-top: 56px; }
+  .reviews .c2 { margin-left: 25%; margin-top: 36px; }
+
+  .jobs { padding: 80px 20px 80px; }
+  .strip { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+  .faq { padding: 72px 20px; }
+  .faq .row { display: block; }
+  .faq .row + .row { margin-top: 72px; }
+  .faq .a { margin-top: 12px; }
+
+  .close { display: flex; flex-direction: column; padding: 88px 20px 32px; }
+  .close h2 { font-size: 17vw; }
+  .close p { margin-top: 72px; font-size: var(--fs-b); }
+  .close .btn { align-self: stretch; margin-top: 24px; }
+  footer { padding: 88px 20px 24px; }
+  footer .mark { font-size: 22vw; }
+  .foot-row { display: block; }
+  footer .mark { margin-top: 56px; }
+  .foot-links { margin-top: 28px; }
+  .legal { margin-top: 28px; }
+  .float { left: 16px; right: 16px; bottom: 12px; }
+  .float .btn { width: 100%; }
+}
+
+/* ---------- reduced motion: no pins, every stage visible ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero, .story { height: auto !important; }
+  .hero .sc-stage { position: relative; }
+  .story .sc-stage { position: relative; height: auto; }
+  .story .panel { position: static; opacity: 1; visibility: visible; transform: none; margin-bottom: 72px; }
+  .panel, .float, .strip img { transition: none; }
+  .hero__photo, .hero__photo img, .hero__gauge, .hero__copy { translate: none; }
+}
+
+/* Not-live banner stays pinned the whole way down; pinned stages start below it. */
+.banner { position: sticky; top: 0; z-index: 90; }
+.sc-stage { top: var(--bh, 0px); }
+.story .sc-stage, .lot__stage { height: calc(100svh - var(--bh, 0px)); }
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="dial-face">
+      <rect x="86" y="190" width="28" height="22" fill="#9a9ea4"/>
+      <rect x="80" y="206" width="40" height="10" fill="#6d7177"/>
+      <circle cx="100" cy="100" r="98" fill="#0d0f12"/>
+      <circle cx="100" cy="100" r="93" fill="#ffffff"/>
+      <line x1="39.2" y1="160.8" x2="34.2" y2="165.8" stroke="#0d0f12" stroke-width="2.4"/>
+      <line x1="28.0" y1="152.3" x2="24.8" y2="154.7" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="20.7" y1="140.4" x2="17.1" y2="142.2" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="15.4" y1="127.5" x2="11.6" y2="128.7" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="12.1" y1="113.9" x2="8.1" y2="114.5" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="14.0" y1="100.0" x2="7.0" y2="100.0" stroke="#0d0f12" stroke-width="2.4"/>
+      <line x1="12.1" y1="86.1" x2="8.1" y2="85.5" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="15.4" y1="72.5" x2="11.6" y2="71.3" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="20.7" y1="59.6" x2="17.1" y2="57.8" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="28.0" y1="47.7" x2="24.8" y2="45.3" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="39.2" y1="39.2" x2="34.2" y2="34.2" stroke="#0d0f12" stroke-width="2.4"/>
+      <line x1="47.7" y1="28.0" x2="45.3" y2="24.8" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="59.6" y1="20.7" x2="57.8" y2="17.1" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="72.5" y1="15.4" x2="71.3" y2="11.6" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="86.1" y1="12.1" x2="85.5" y2="8.1" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="100.0" y1="14.0" x2="100.0" y2="7.0" stroke="#0d0f12" stroke-width="2.4"/>
+      <line x1="113.9" y1="12.1" x2="114.5" y2="8.1" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="127.5" y1="15.4" x2="128.7" y2="11.6" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="140.4" y1="20.7" x2="142.2" y2="17.1" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="152.3" y1="28.0" x2="154.7" y2="24.8" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="160.8" y1="39.2" x2="165.8" y2="34.2" stroke="#0d0f12" stroke-width="2.4"/>
+      <line x1="172.0" y1="47.7" x2="175.2" y2="45.3" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="179.3" y1="59.6" x2="182.9" y2="57.8" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="184.6" y1="72.5" x2="188.4" y2="71.3" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="187.9" y1="86.1" x2="191.9" y2="85.5" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="186.0" y1="100.0" x2="193.0" y2="100.0" stroke="#0d0f12" stroke-width="2.4"/>
+      <line x1="187.9" y1="113.9" x2="191.9" y2="114.5" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="184.6" y1="127.5" x2="188.4" y2="128.7" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="179.3" y1="140.4" x2="182.9" y2="142.2" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="172.0" y1="152.3" x2="175.2" y2="154.7" stroke="#0d0f12" stroke-width="1.1"/>
+      <line x1="160.8" y1="160.8" x2="165.8" y2="165.8" stroke="#0d0f12" stroke-width="2.4"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="banner">Homepage preview for doctor hvacr, made by Ladder Leads. Not live.</div>
+
+<main>
+<section class="hero" data-sc-act="pin" data-sc-span="1.45" aria-labelledby="h1">
+  <div class="sc-stage" data-sc-stage>
+    <h1 id="h1"><span class="w w1 display">doctor</span><span class="w w2 display">hvacr</span></h1>
+    <div class="hero__art">
+    <div class="hero__photo">
+      <img src="job-gauges-on-outdoor-unit.jpg" width="862" height="1150" alt="Gauges hooked to an outdoor AC unit beside a brick house, red and blue hoses on the grass. Photo posted by doctor hvacr on Google.">
+    </div>
+    <div class="hero__gauge gauge" aria-hidden="true">
+      <svg viewBox="0 0 200 220"><use href="#dial-face"/>
+        <path class="band" d="M40.6 159.4 A84 84 0 0 1 40.6 40.6"/>
+        <path class="band" d="M40.6 40.6 A84 84 0 0 1 159.4 40.6" style="stroke:#8d9198"/>
+        <path class="band" d="M159.4 40.6 A84 84 0 0 1 159.4 159.4" style="stroke:#d92b21"/>
+        <g class="needle"><line x1="100" y1="114" x2="100" y2="26" stroke="#d92b21" stroke-width="4"/><circle cx="100" cy="100" r="9" fill="#0d0f12"/></g>
+      </svg>
+    </div>
+    </div>
+    <div class="hero__copy">
+      <p class="lede">AC and heating repair, based in Dallas, Texas. Homeowners on Google say the problem gets diagnosed, explained and followed up on.</p>
+      <p class="rate">5.0 from 6 Google reviews</p>
+      <div class="hero__acts">
+        <a class="btn" href="tel:+12146991012">Call (214) 699-1012</a>
+        <a class="tlink" href="#reviews">Read homeowner reviews</a>
+      </div>
+    </div>
+    <nav class="hero__nav" aria-label="On this page">
+      <a href="#reading">The visit</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#jobs">Job photos</a>
+      <a href="#questions">Questions</a>
+    </nav>
+  </div>
+</section>
+
+<section class="quiet" data-sc-act="flow" aria-labelledby="quiet-h">
+  <h2 id="quiet-h" data-sc-in>How one homeowner put it</h2>
+  <blockquote data-sc-in>“Terrance always does an awesome job diagnosing, repairing, and following up to make sure the job was done right”</blockquote>
+  <p class="credit small" data-sc-in>Tara McGee · Google review, excerpt</p>
+</section>
+
+<section class="story" id="reading" data-sc-act="pin" data-sc-span="2.7" data-stage="0" aria-labelledby="story-h">
+  <div class="sc-stage" data-sc-stage>
+    <div class="story__left">
+      <h2 id="story-h" class="head">Diagnose. Repair. Follow up.</h2>
+      <div class="story__dial">
+        <div class="gauge" aria-hidden="true">
+          <svg viewBox="0 0 200 220"><use href="#dial-face"/>
+            <path class="band band-0" d="M40.6 159.4 A84 84 0 0 1 40.6 40.6"/>
+            <path class="band band-1" d="M40.6 40.6 A84 84 0 0 1 159.4 40.6"/>
+            <path class="band band-2" d="M159.4 40.6 A84 84 0 0 1 159.4 159.4"/>
+            <g class="needle"><line x1="100" y1="118" x2="100" y2="46" stroke="#d92b21" stroke-width="4"/><path d="M100 38 L106 50 L94 50 Z" fill="#d92b21"/><circle cx="100" cy="100" r="9" fill="#0d0f12"/><circle cx="100" cy="100" r="3" fill="#ffffff"/></g>
+          </svg>
+        </div>
+        <nav class="dial-nav" aria-label="Stages of a visit">
+          <a class="dn-0" href="#reading" data-go="0">Diagnose</a>
+          <a class="dn-1" href="#reading" data-go="1">Repair</a>
+          <a class="dn-2" href="#reading" data-go="2">Follow up</a>
+        </nav>
+      </div>
+    </div>
+    <div class="story__right">
+      <article class="panel p-0" aria-labelledby="st0">
+        <figure>
+          <div class="frame">
+            <img class="main" src="job-vacuum-gauge-blue-hose.jpg" width="826" height="1100" alt="A yellow vacuum gauge connected to a service valve, blue hose attached. Photo posted by doctor hvacr on Google.">
+            <img class="inset" src="job-blackened-disconnect.jpg" width="750" height="1000" loading="lazy" alt="A blackened electrical disconnect taken apart on the grass. Photo posted by doctor hvacr on Google.">
+          </div>
+          <figcaption>A vacuum gauge on the line, and a blackened disconnect. Photos posted by doctor hvacr on Google.</figcaption>
+        </figure>
+        <h3 id="st0">Diagnose</h3>
+        <blockquote>“He quickly diagnoses the problem, clearly explains what needs to be done”</blockquote>
+        <p class="credit small">Tom Felton · Google review, excerpt</p>
+      </article>
+      <article class="panel p-1" aria-labelledby="st1">
+        <figure>
+          <div class="frame">
+            <img class="main" src="job-contactor-wiring.jpg" width="750" height="1000" loading="lazy" alt="Wiring connected to a contactor inside a unit. Photo posted by doctor hvacr on Google.">
+            <img class="inset" src="job-timer-control-board.jpg" width="750" height="1000" loading="lazy" alt="A timer and control board inside an open panel. Photo posted by doctor hvacr on Google.">
+          </div>
+          <figcaption>Wiring on a contactor, and a timer and control board. Photos posted by doctor hvacr on Google.</figcaption>
+        </figure>
+        <h3 id="st1">Repair</h3>
+        <blockquote>“Service was fast in reacting to my A/C needs”</blockquote>
+        <p class="credit small">Robert Johnson · Google review, excerpt</p>
+      </article>
+      <article class="panel p-2" aria-labelledby="st2">
+        <figure>
+          <div class="frame">
+            <img class="main" src="job-gauges-on-outdoor-unit.jpg" width="862" height="1150" loading="lazy" alt="Gauges hooked to an outdoor AC unit beside a brick house, red and blue hoses on the grass. Photo posted by doctor hvacr on Google.">
+            <img class="inset" src="job-dusty-coil.jpg" width="750" height="1000" loading="lazy" alt="A coil covered in dust inside a unit. Photo posted by doctor hvacr on Google.">
+          </div>
+          <figcaption>Gauges on an outdoor AC unit, and a dusty coil. Photos posted by doctor hvacr on Google.</figcaption>
+        </figure>
+        <h3 id="st2">Follow up</h3>
+        <blockquote>“this will be who I will call again and again”</blockquote>
+        <p class="credit small">Robert Johnson · Google review, excerpt</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" data-sc-act="flow" data-sc-reveal="up" data-sc-reveal-at="0.02 0.3" aria-labelledby="rev-h">
+  <h2 id="rev-h">Homeowner reviews</h2>
+  <div class="lead" data-sc-in>
+    <blockquote>“It’s wonderful to have someone we can trust for our heating and air-conditioning needs!”</blockquote>
+    <p class="credit small">Tom Felton · Google review, excerpt</p>
+    <p class="gl">5.0 from 6 Google reviews. <a class="tlink" href="https://www.google.com/maps/search/?api=1&amp;query=doctor+hvacr+Dallas+(214)+699-1012" target="_blank" rel="noopener">Read reviews on Google</a></p>
+  </div>
+  <div class="corner c1" data-sc-in>
+    <blockquote>“Terrence at Doctor HVAC has been my go to HVAC company”</blockquote>
+    <p class="credit small">Chris barneich · Google review, excerpt</p>
+  </div>
+  <div class="corner c2" data-sc-in>
+    <blockquote>“Excellent work”</blockquote>
+    <p class="credit small">Greg Wickham · Google review, excerpt</p>
+  </div>
+</section>
+
+<section class="jobs" id="jobs" data-sc-act="flow" aria-labelledby="jobs-h">
+  <div class="jobs__head" data-sc-in>
+    <h2 id="jobs-h">From the job</h2>
+    <p class="small">6 photos posted by doctor hvacr on Google</p>
+  </div>
+  <div class="strip" data-sc-stagger="60" data-sc-in>
+    <figure><img src="job-gauges-on-outdoor-unit.jpg" width="862" height="1150" loading="lazy" alt="Gauges hooked to an outdoor AC unit beside a brick house."></figure>
+    <figure><img src="job-vacuum-gauge-blue-hose.jpg" width="826" height="1100" loading="lazy" alt="A vacuum gauge on a service valve with a blue hose."></figure>
+    <figure><img src="job-timer-control-board.jpg" width="750" height="1000" loading="lazy" alt="A timer and control board inside an open panel."></figure>
+    <figure><img src="job-dusty-coil.jpg" width="750" height="1000" loading="lazy" alt="A coil covered in dust inside a unit."></figure>
+    <figure><img src="job-blackened-disconnect.jpg" width="750" height="1000" loading="lazy" alt="A blackened disconnect taken apart."></figure>
+    <figure><img src="job-contactor-wiring.jpg" width="750" height="1000" loading="lazy" alt="Wiring on a contactor."></figure>
+  </div>
+</section>
+
+<section class="faq" id="questions" data-sc-act="flow" aria-labelledby="faq-h">
+  <div class="row"><h2 id="faq-h" class="q">Questions</h2></div>
+  <div class="row" data-sc-in>
+    <h3 class="q">What work do homeowners mention?</h3>
+    <div class="a"><p>AC and heating repair. Tom Felton wrote “We highly recommend our AC technician, Terrence!”, Robert Johnson wrote “Service was fast in reacting to my A/C needs”, and Tara McGee wrote about diagnosing, repairing and following up.</p></div>
+  </div>
+  <div class="row" data-sc-in>
+    <h3 class="q">What do reviewers say about the visit?</h3>
+    <div class="a"><p>Tom Felton wrote “He quickly diagnoses the problem, clearly explains what needs to be done”, and Robert Johnson wrote “this will be who I will call again and again”. All six reviews are on Google.</p></div>
+  </div>
+  <div class="row" data-sc-in>
+    <h3 class="q">Where do you work?</h3>
+    <div class="a"><p>doctor hvacr is based in Dallas, Texas. Call and ask whether your address is in range.</p></div>
+  </div>
+  <div class="row" data-sc-in>
+    <h3 class="q">How do I talk through my AC or heating problem?</h3>
+    <div class="a"><p><a class="tlink" href="tel:+12146991012">Call (214) 699-1012</a> and say what the system is doing.</p></div>
+  </div>
+</section>
+
+<section class="close" id="call" data-sc-act="flow" aria-labelledby="close-h">
+  <h2 id="close-h" data-sc-in>Start with the diagnosis.</h2>
+  <p data-sc-in>Call doctor hvacr and describe what your AC or heating is doing. Based in Dallas, Texas.</p>
+  <a class="btn" href="tel:+12146991012">Call (214) 699-1012</a>
+</section>
+</main>
+
+<footer>
+  <div class="foot-row">
+    <div class="places">
+      <a href="tel:+12146991012">(214) 699-1012</a><br>
+      Based in Dallas, Texas.
+    </div>
+    <div class="foot-links">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=doctor+hvacr+Dallas+(214)+699-1012" target="_blank" rel="noopener">Reviews on Google</a>
+      <a href="#reviews">Homeowner reviews</a>
+      <a href="#jobs">Job photos</a>
+      <a href="#questions">Questions</a>
+    </div>
+  </div>
+  <p class="mark display" aria-hidden="true" data-sc-in>doctor hvacr</p>
+  <div class="legal"><span>Homepage preview made by Ladder Leads. Not live. Photos posted by doctor hvacr on Google.</span><a href="#h1">Back to top</a></div>
+</footer>
+
+<div class="float" id="float"><a class="btn" href="tel:+12146991012">Call doctor hvacr</a></div>
+
+<script>(function(){var b=document.querySelector('.banner'),r=document.documentElement;function m(){r.style.setProperty('--bh',b.offsetHeight+'px')}m();addEventListener('resize',m);})();</script>
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var story = document.querySelector('.story');
+  var fl = document.getElementById('float');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = -1, shown = null;
+  function ease(x) { return x * x * (3 - 2 * x); }
+  function tick() {
+    var p = parseFloat(story.style.getPropertyValue('--sc-p'));
+    if (isNaN(p)) p = 0;
+    var s = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
+    if (s !== cur) { story.setAttribute('data-stage', String(s)); cur = s; }
+    // needle rests in the middle of each band and swings between them
+    var local = (p - s / 3) * 3, base = s / 3 + 1 / 6;
+    var swing = 0;
+    if (s < 2 && local > 0.7) swing = ease((local - 0.7) / 0.3) * (1 / 6);
+    if (s > 0 && local < 0.3) swing = -ease((0.3 - local) / 0.3) * (1 / 6);
+    var n = reduce ? 0.5 : base + swing;
+    story.style.setProperty('--needle', n.toFixed(4));
+    var st = story.getBoundingClientRect().top;
+    var fq = document.getElementById('questions').getBoundingClientRect();
+    var on = window.scrollY > window.innerHeight * 0.9 && !(st > 0 && st < window.innerHeight) && !(fq.top < window.innerHeight && fq.bottom > 0);
+    if (on !== shown) { fl.classList.toggle('on', on); shown = on; }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  document.querySelectorAll('[data-go]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var k = +a.getAttribute('data-go');
+      var top = story.getBoundingClientRect().top + window.scrollY;
+      var travel = story.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + travel * (k / 3 + 1 / 6), behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

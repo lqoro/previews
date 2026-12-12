@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>M&amp;P Services | Construction company</title>
+<meta name="description" content="M&amp;P Services, a construction company. Google reviewers mention concrete, asphalt, a re-striped parking lot and repairs at home. Call (817) 239-8481.">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "M\u0026P Services",
+  "telephone": "+1-817-239-8481",
+  "description": "Construction company. Google reviewers mention concrete, asphalt, parking lot re-striping and home repair work."
+}
+</script>
+<link rel="preload" href="chillax-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="chillax-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+@font-face { font-family: "Chillax"; src: url("chillax-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Chillax"; src: url("chillax-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Chillax"; src: url("chillax-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --navy: #18213a;
+  --navy-2: #202a47;
+  --navy-3: #2a3557;
+  --navy-4: #354268;
+  --paint: #eef0f3;
+  --soft: #c4cad9;
+  --yellow: #f2c53d;
+  --red: #d4392f;
+  --blue: #2f6bd0;
+  --curb: #8f97ab;
+
+  --sc-canvas: var(--navy);
+  --sc-surface: var(--navy-2);
+  --sc-ink: var(--paint);
+  --sc-ink-soft: var(--soft);
+  --sc-accent: var(--yellow);
+  --sc-accent-ink: var(--navy);
+  --sc-font-display: "Chillax", system-ui, sans-serif;
+  --sc-font-text: "Chillax", system-ui, sans-serif;
+
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+
+  --m: clamp(20px, 5vw, 72px);           /* the one pair of page margins */
+  --cut: 14px;                            /* the wheel-stop chamfer */
+  --stop: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%);
+  --stop-top: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%, 0 var(--cut));
+}
+
+body { font-family: "Chillax", system-ui, sans-serif; font-size: var(--step-body); line-height: 1.5; letter-spacing: 0; background: var(--navy); color: var(--paint); }
+h1, h2, h3 { font-family: "Chillax", system-ui, sans-serif; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.nowrap, a[href^="tel:"]:not(.callband) { white-space: nowrap; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+.banner { background: var(--paint); color: var(--navy); font-size: var(--step-small); line-height: 1.3; padding: 10px var(--m); font-weight: 500; position: relative; z-index: 5; }
+
+/* the one button shape: a wheel stop, chamfered top corners */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 26px 12px; font-weight: 600; font-size: var(--step-body); text-decoration: none; clip-path: var(--stop-top); background: var(--navy); color: var(--paint); transition: background-color 160ms ease, color 160ms ease; }
+.btn:hover { background: var(--navy-4); }
+.btn--paint { background: var(--yellow); color: var(--navy); }
+.btn--paint:hover { background: var(--paint); }
+.link { font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.link:hover { text-decoration-color: var(--yellow); }
+
+/* ---------------------------------------------------------------- hero -- */
+.hero__stage { height: 100svh; overflow: hidden; background: var(--navy); }
+.hero__top { position: absolute; top: 22px; left: var(--m); right: var(--m); display: flex; justify-content: center; align-items: baseline; font-size: 15px; z-index: 2; }
+.hero__rating { color: var(--soft); }
+.hero__tel { position: absolute; right: 0; top: 0; font-weight: 500; text-decoration: none; }
+.hero__tel:hover { color: var(--yellow); }
+.hero__copy { position: absolute; left: var(--m); right: var(--m); top: 84px; text-align: center; z-index: 1; }
+.hero h1 { font-size: clamp(64px, 10vw, 160px); line-height: 0.92; }
+.hero__lede { font-size: 20px; max-width: 46ch; margin: 28px auto 0; color: var(--paint); text-wrap: balance; }
+
+.folders { position: absolute; inset: 0; }
+.folder { position: absolute; left: 7%; right: 7%; height: 120svh; display: block; text-decoration: none; }
+.folder .tab { position: absolute; bottom: 100%; height: 40px; padding: 10px 30px 0; font-size: 18px; font-weight: 500; clip-path: var(--stop); background: inherit; white-space: nowrap; }
+.folder.f1 { top: calc(52% + 0px);  background: var(--navy-2); }
+.folder.f2 { top: calc(52% + 56px); background: var(--navy-3); }
+.folder.f3 { top: calc(52% + 112px); background: var(--navy-4); }
+.folder.f4 { top: calc(52% + 168px); background: #46557f; }
+.folder.f1 .tab { left: 3%; }
+.folder.f2 .tab { left: 17%; }
+.folder.f3 .tab { left: 31%; }
+.folder.f4 .tab { left: 45%; }
+a.folder:hover .tab { color: var(--yellow); }
+.folder.front { top: calc(52% + 224px); background: var(--yellow); color: var(--navy); }
+.folder.front .tab { right: 6%; left: auto; }
+.front__in { padding: 30px 32px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.front__in .link { color: var(--navy); }
+.front__photo { display: none; }
+
+.hero__photo { position: absolute; right: 10%; top: 47%; width: 31vw; margin: 0; clip-path: var(--stop-top); }
+.hero__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ------------------------------------------------------- the work (2) -- */
+.work { padding: clamp(96px, 14vw, 200px) var(--m) clamp(80px, 10vw, 160px); }
+.statement { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.24; font-weight: 500; max-width: 34ch; max-width: none; width: min(100%, 1180px); letter-spacing: -0.01em; }
+.slot { display: inline-block; height: 1em; width: 1.9em; vertical-align: -0.12em; clip-path: var(--stop-top); --cut: 6px; overflow: hidden; margin: 0 0.12em; }
+.slot img { width: 100%; height: 100%; object-fit: cover; }
+.work__after { margin-top: 72px; margin-left: calc(50% + 12px); max-width: 34rem; }
+.work__after p { font-size: var(--step-body); color: var(--soft); margin-bottom: 24px; }
+.work__after strong { color: var(--paint); font-weight: 500; }
+
+/* --------------------------------------------------------- the lot (3) -- */
+.lot__stage { height: 100svh; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 80px); align-items: center; padding: 0 var(--m); background: var(--navy); }
+.lot__plan { position: relative; clip-path: var(--stop-top); --cut: 22px; background: #263052; }
+.lot__plan svg { display: block; width: 100%; height: auto; }
+.lot__side { display: flex; flex-direction: column; gap: 28px; }
+.lot h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); }
+.quotes { list-style: none; margin: 0; padding: 0; position: relative; }
+.q blockquote { margin: 0; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.25; font-weight: 500; }
+.q .cite { margin-top: 16px; font-size: 15px; color: var(--soft); }
+.q .stall { display: inline-block; margin-bottom: 14px; font-size: 15px; font-weight: 500; color: var(--navy); background: var(--yellow); padding: 4px 14px 2px; clip-path: var(--stop); --cut: 8px; }
+.q.is-peak .stall { background: var(--blue); color: var(--paint); }
+.lot__google { font-size: 15px; }
+
+.lot.is-live .quotes { min-height: 15em; }
+.lot.is-live .q { position: absolute; inset: 0 0 auto 0; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms; pointer-events: none; }
+.lot.is-live .q.on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity 320ms ease, transform 320ms ease, visibility 0s; }
+.lot:not(.is-live) .q + .q { margin-top: 32px; }
+
+.lot svg .ln { fill: none; stroke: var(--paint); stroke-width: 6; stroke-linecap: butt; }
+.lot svg .ht { fill: none; stroke: var(--paint); stroke-width: 5; }
+.lot.is-live svg .ln, .lot.is-live svg .ht { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.lot svg .ws, .lot svg .bol, .lot svg .isa { transform-box: fill-box; transform-origin: 50% 50%; }
+.lot.is-live svg .ws, .lot.is-live svg .bol, .lot.is-live svg .isa, .lot.is-live svg .arrow { opacity: 0; }
+.lot.is-live svg .blue { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); }
+
+/* ----------------------------------------------------- on the job (4) -- */
+.jobs { padding: clamp(24px, 2vw, 32px) var(--m) clamp(80px, 9vw, 140px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 80px); align-items: center; }
+.jobs__index h2 { font-size: clamp(28px, 2.9vw, 44px); color: var(--soft); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.jobs__list { list-style: none; margin: 0; padding: 0; }
+.jobs__row button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 16px; width: 100%; font-size: clamp(28px, 2.9vw, 44px); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; color: var(--soft); padding: 2px 0; }
+.jobs__row button::before { content: ""; width: 0.62em; height: 0.34em; background: var(--soft); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); flex: none; transition: background-color 200ms ease; }
+.jobs__row button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+.jobs__row.on button { color: var(--paint); }
+.jobs__row.on button::before { background: var(--yellow); }
+.jobs__row .inline { display: none; }
+.jobs__stage { position: relative; height: min(78vh, 720px); }
+.jobs__shape { position: absolute; left: 0; right: 0; bottom: 0; height: 64%; background: var(--yellow); clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%); }
+.jobs__frame { position: absolute; left: 13%; right: 13%; bottom: 12%; top: 0; clip-path: var(--stop-top); --cut: 22px; background: var(--navy-2); }
+.jobs__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 240ms ease; }
+.jobs__frame img.on { opacity: 1; }
+.jobs__fact { position: absolute; left: 13%; right: 13%; bottom: 0; height: 12%; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--navy); font-size: var(--step-body); font-weight: 500; }
+.jobs__fact small { font-size: 15px; font-weight: 400; white-space: nowrap; }
+
+/* ------------------------------------------------------ questions (5) -- */
+.faq { padding: clamp(80px, 10vw, 160px) var(--m); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(32px, 5vw, 80px); align-items: start; }
+.faq h2 { font-size: clamp(36px, 4vw, 64px); position: sticky; top: 96px; }
+.faq__list { display: grid; gap: 8px; }
+.faq details { background: var(--navy-2); clip-path: var(--stop-top); }
+.faq details[open] { background: var(--yellow); color: var(--navy); }
+.faq summary { list-style: none; cursor: pointer; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 24px; font-size: 20px; font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .pm { position: relative; width: 16px; height: 16px; flex: none; }
+.faq .pm::before, .faq .pm::after { content: ""; position: absolute; left: 0; top: 6.5px; width: 16px; height: 3px; background: currentColor; transition: transform 200ms ease; }
+.faq .pm::after { transform: rotate(90deg); }
+.faq details[open] .pm::after { transform: rotate(0deg); }
+.faq .ans { padding: 0 24px 26px; font-size: var(--step-body); max-width: 52ch; }
+.faq .ans a { font-weight: 600; }
+
+/* ----------------------------------------------------------- call (6) -- */
+.call { padding: 0 var(--m); }
+.callband { position: relative; display: block; height: 60svh; min-height: 380px; background: var(--navy-3); color: var(--paint); text-decoration: none; clip-path: polygon(40px 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%, 0 40px); overflow: hidden; }
+.callband h2 { position: absolute; top: 36px; left: 40px; max-width: 24ch; font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: 0; }
+.callband svg { position: absolute; top: 36px; right: 40px; width: 48px; height: 48px; }
+.callband__word { position: absolute; left: 40px; right: 40px; bottom: 24px; font-weight: 600; font-size: min(36vw, 46svh); line-height: 0.74; letter-spacing: -0.05em; color: var(--yellow); }
+.callband:hover, .callband:focus-visible { background: var(--yellow); color: var(--navy); }
+.callband:hover .callband__word, .callband:focus-visible .callband__word { color: var(--navy); }
+
+/* --------------------------------------------------------- footer ------ */
+.foot { padding: clamp(80px, 9vw, 140px) var(--m) 40px; }
+.mark svg { display: block; width: 100%; height: auto; font-family: "Chillax", system-ui, sans-serif; }
+.mark .mark--tall { display: none; }
+.foot__cols { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; font-size: 15px; }
+.foot__cols h3 { font-size: 15px; font-weight: 600; letter-spacing: 0; margin-bottom: 10px; line-height: 1.3; }
+.foot__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.foot__cols a { text-decoration: none; }
+.foot__cols a:hover { color: var(--yellow); }
+.foot__cols p { color: var(--soft); line-height: 1.45; }
+.foot__last { margin-top: 56px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 15px; color: var(--soft); }
+.foot__last .btn { min-height: 44px; padding: 10px 20px 8px; font-size: 15px; }
+
+/* floating call */
+.float-call { position: fixed; right: var(--m); bottom: 20px; z-index: 20; box-shadow: none; opacity: 0; visibility: hidden; transform: translateY(16px); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms; }
+.float-call { gap: 0.3em; }
+.float-call.on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease, visibility 0s; }
+
+/* ------------------------------------------------------------- phone -- */
+@media (max-width: 860px) {
+  .hero__top { top: 16px; justify-content: flex-start; font-size: 14px; }
+  .hero__copy { top: 52px; }
+  .hero h1 { font-size: 15vw; }
+  .hero__lede { font-size: 18px; line-height: 1.4; margin-top: 16px; max-width: 34ch; }
+  .folder { left: 0; right: 0; }
+  .folder .tab { height: 30px; padding: 6px 18px 0; font-size: 15px; }
+  .folder.f1 { top: calc(46% + 0px); }
+  .folder.f2 { top: calc(46% + 36px); }
+  .folder.f3 { top: calc(46% + 72px); }
+  .folder.f4 { display: none; }
+  .folder.f1 .tab { left: 4%; }
+  .folder.f2 .tab { left: 36%; }
+  .folder.f3 .tab { left: auto; right: 4%; }
+  .folder.front { top: calc(46% + 108px); }
+  .folder.front .tab { display: none; }
+  .front__in { padding: 22px var(--m); gap: 18px; }
+  .front__in .btn { width: 100%; justify-content: center; }
+  .front__photo { display: block; margin: 0 var(--m); clip-path: var(--stop-top); }
+  .front__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .hero__photo { display: none; }
+
+  .work__after { margin-left: 0; margin-top: 48px; }
+  .slot { width: 1.5em; }
+  .statement { font-size: 22px; }
+
+  .lot__stage { grid-template-columns: 1fr; align-content: start; padding-top: 28px; row-gap: 20px; }
+  .lot__side { display: contents; }
+  .lot h2 { order: -2; font-size: 30px; max-width: 16ch; }
+  .lot__plan { order: -1; --cut: 14px; }
+  .q blockquote { font-size: 20px; }
+  .q .cite { margin-top: 10px; font-size: 15px; }
+  .q .stall { margin-bottom: 10px; }
+  .lot.is-live .quotes { min-height: 11.5em; }
+  .lot__google { font-size: 15px; }
+
+  .jobs { grid-template-columns: 1fr; }
+  .jobs__stage { display: none; }
+  .jobs__index h2 { margin-bottom: 18px; font-size: 32px; color: var(--paint); }
+  .jobs__row + .jobs__row { margin-top: 18px; }
+  .jobs__row button { font-size: 24px; cursor: default; color: var(--paint); }
+  .jobs__row button::before { background: var(--yellow); }
+  .jobs__row .inline { display: grid; grid-template-columns: 44% 1fr; gap: 14px; align-items: start; margin-top: 10px; }
+  .jobs__row .inline img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; clip-path: var(--stop-top); --cut: 10px; }
+  .jobs__row .inline span { font-size: 15px; color: var(--soft); }
+
+  .faq { grid-template-columns: 1fr; row-gap: 24px; }
+  .faq h2 { position: static; font-size: 9vw; }
+  .faq summary { font-size: 18px; min-height: 64px; padding: 18px 20px; }
+  .faq .ans { padding: 0 20px 22px; font-size: 16px; }
+
+  .callband { height: 46svh; min-height: 330px; clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%, 0 24px); }
+  .callband h2 { top: 28px; left: 24px; right: 84px; font-size: 17px; }
+  .callband svg { top: 28px; right: 24px; width: 32px; height: 32px; }
+  .callband__word { left: 20px; right: 20px; font-size: 40vw; }
+
+  .mark .mark--wide { display: none; }
+  .mark .mark--tall { display: block; }
+  .foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot__cols .contact { grid-column: 1 / -1; }
+  .float-call { right: var(--m); bottom: 16px; padding-inline: 24px; }
+  .float-call .long { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-call:not(.on) { display: none; }
+  .jobs__frame img, .lot .q, .callband, .float-call { transition: none !important; }
+}
+
+/* Not-live banner stays pinned the whole way down; pinned stages start below it. */
+.banner { position: sticky; top: 0; z-index: 90; }
+.sc-stage { top: var(--bh, 0px); }
+.story .sc-stage, .lot__stage { height: calc(100svh - var(--bh, 0px)); }
+</style>
+</head>
+<body>
+<div class="banner">Homepage preview for M&amp;P Services, made by Ladder Leads. Not live.</div>
+
+<main>
+<section class="hero" data-sc-act="pin" data-sc-span="1.5" aria-labelledby="h1">
+  <div class="sc-stage hero__stage" data-sc-stage>
+    <div class="hero__top">
+      <p class="hero__rating">5.0 from 7 Google reviews</p>
+      <a class="hero__tel" href="tel:+18172398481">(817) 239-8481</a>
+    </div>
+    <div class="hero__copy" data-sc-parallax="-0.16">
+      <h1 id="h1">M&amp;P Services</h1>
+      <p class="hero__lede">A construction company. Google reviewers hired them for concrete, asphalt, a parking lot re‑stripe and repairs at home, and say the crew shows up on time and explains the work.</p>
+    </div>
+    <div class="folders">
+      <a class="folder f1" href="#questions" data-sc-parallax="-0.04"><span class="tab">Questions</span></a>
+      <a class="folder f2" href="#photos" data-sc-parallax="-0.1"><span class="tab">Photos</span></a>
+      <a class="folder f3" href="#reviews" data-sc-parallax="-0.17"><span class="tab">Reviews</span></a>
+      <a class="folder f4" href="#work" data-sc-parallax="-0.24"><span class="tab">The work</span></a>
+      <figure class="hero__photo" data-sc-parallax="-0.36">
+        <img src="photos/setting-wheel-stop.jpg" width="1150" height="863" alt="A crew member in a hi-vis shirt drilling a concrete wheel stop into new asphalt">
+      </figure>
+      <div class="folder front" data-sc-parallax="-0.55">
+        <span class="tab">Call</span>
+        <div class="front__in">
+          <a class="btn" href="tel:+18172398481">Call M&amp;P Services</a>
+          <a class="link" href="#reviews">Read homeowner reviews</a>
+        </div>
+        <figure class="front__photo">
+          <img src="photos/setting-wheel-stop.jpg" width="1150" height="863" alt="A crew member drilling a concrete wheel stop into new asphalt">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work" data-sc-act="flow" aria-labelledby="work-h">
+  <h2 id="work-h" class="vh">The work customers describe</h2>
+  <p class="statement" data-sc-in>Customers hired M&amp;P for concrete <span class="slot"><img src="photos/stained-walk-stone-wall.jpg" width="1150" height="863" alt="A concrete walk beside a stone wall" loading="lazy"></span> and asphalt work <span class="slot"><img src="photos/layout-line-asphalt.jpg" width="863" height="1150" alt="Fresh asphalt with a layout line" loading="lazy"></span>, a re‑striped parking lot <span class="slot"><img src="photos/striped-lot-aerial.jpg" width="1150" height="647" alt="A striped parking lot from above" loading="lazy"></span> with a handicap space <span class="slot"><img src="photos/handicap-stall-red-curb.jpg" width="1100" height="825" alt="A handicap stall with white hatching" loading="lazy"></span>, and maintenance repairs at home.</p>
+  <div class="work__after" data-sc-in>
+    <p><strong>ashanti hall</strong> said they &ldquo;took the time to explain everything they were doing&rdquo;. Call and walk them through your job.</p>
+    <a class="btn btn--paint" href="tel:+18172398481">Call (817) 239-8481</a>
+  </div>
+</section>
+
+<section class="lot" id="reviews" data-sc-act="pin" data-sc-span="4" aria-labelledby="lot-h">
+  <div class="sc-stage lot__stage" data-sc-stage>
+    <div class="lot__plan">
+      <svg viewBox="0 0 640 490" role="img" aria-label="Drawing of a parking lot being striped: six stalls with wheel stops, the last one a blue handicap space with a hatched ramp divider and two bollards">
+        <rect x="0" y="0" width="640" height="490" fill="#263052"/>
+        <rect x="0" y="464" width="640" height="26" fill="var(--curb)"/>
+        <rect x="0" y="0" width="640" height="26" fill="var(--curb)"/>
+        <g class="lines">
+          <line class="ln" pathLength="1" x1="16"  y1="34" x2="16"  y2="290"/>
+          <line class="ln" pathLength="1" x1="104" y1="34" x2="104" y2="290"/>
+          <line class="ln" pathLength="1" x1="192" y1="34" x2="192" y2="290"/>
+          <line class="ln" pathLength="1" x1="280" y1="34" x2="280" y2="290"/>
+          <line class="ln" pathLength="1" x1="368" y1="34" x2="368" y2="290"/>
+          <line class="ln" pathLength="1" x1="456" y1="34" x2="456" y2="290"/>
+          <line class="ln" pathLength="1" x1="544" y1="34" x2="544" y2="290"/>
+          <line class="ln" pathLength="1" x1="624" y1="34" x2="624" y2="290"/>
+        </g>
+        <rect class="blue" x="460" y="34" width="80" height="256" fill="var(--blue)"/>
+        <g class="isa" fill="none" stroke="var(--paint)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="496" cy="132" r="8" fill="var(--paint)" stroke="none"/>
+          <path d="M494 146 L494 176 L516 176 L524 196"/>
+          <path d="M494 158 L512 158"/>
+          <path d="M486 166 A20 20 0 1 0 512 190"/>
+        </g>
+        <clipPath id="aisle"><rect x="547" y="34" width="74" height="256"/></clipPath>
+        <g clip-path="url(#aisle)">
+          <line class="ht" pathLength="1" x1="540" y1="70"  x2="630" y2="20"/>
+          <line class="ht" pathLength="1" x1="540" y1="110" x2="630" y2="60"/>
+          <line class="ht" pathLength="1" x1="540" y1="150" x2="630" y2="100"/>
+          <line class="ht" pathLength="1" x1="540" y1="190" x2="630" y2="140"/>
+          <line class="ht" pathLength="1" x1="540" y1="230" x2="630" y2="180"/>
+          <line class="ht" pathLength="1" x1="540" y1="270" x2="630" y2="220"/>
+          <line class="ht" pathLength="1" x1="540" y1="310" x2="630" y2="260"/>
+          <line class="ht" pathLength="1" x1="540" y1="350" x2="630" y2="300"/>
+        </g>
+        <g class="stops" fill="var(--yellow)">
+          <polygon class="ws" points="36,68 84,68 80,54 40,54"/>
+          <polygon class="ws" points="124,68 172,68 168,54 128,54"/>
+          <polygon class="ws" points="212,68 260,68 256,54 216,54"/>
+          <polygon class="ws" points="300,68 348,68 344,54 304,54"/>
+          <polygon class="ws" points="388,68 436,68 432,54 392,54"/>
+        </g>
+        <g class="bols">
+          <circle class="bol" cx="584" cy="300" r="10" fill="var(--yellow)" stroke="#18213a" stroke-width="3"/>
+          <circle class="bol" cx="584" cy="40" r="10" fill="var(--yellow)" stroke="#18213a" stroke-width="3"/>
+        </g>
+        <g class="arrow" fill="var(--paint)">
+          <path d="M150 365 H420 V345 L470 377 L420 409 V389 H150 Z"/>
+        </g>
+        <circle class="head" r="9" cx="16" cy="34" fill="var(--yellow)" opacity="0"/>
+      </svg>
+    </div>
+    <div class="lot__side">
+      <h2 id="lot-h">Seven reviews, all five stars.</h2>
+      <ol class="quotes">
+        <li class="q on" data-i="1">
+          <span class="stall">Stall 1</span>
+          <blockquote><p>&ldquo;They are very punctual and have gotten things done for me in a timely manner.&rdquo;</p></blockquote>
+          <p class="cite">Shadow Whatsthevibezent · Google review, excerpt</p>
+        </li>
+        <li class="q" data-i="2">
+          <span class="stall">Stall 2</span>
+          <blockquote><p>&ldquo;The team arrived on time and were incredibly efficient and kind!&rdquo;</p></blockquote>
+          <p class="cite">ashanti hall · Google review, excerpt</p>
+        </li>
+        <li class="q" data-i="3">
+          <span class="stall">Stall 3</span>
+          <blockquote><p>&ldquo;Communication was clear, consistent, and proactive.&rdquo;</p></blockquote>
+          <p class="cite">Kallie Rodgers · Google review, excerpt</p>
+        </li>
+        <li class="q" data-i="4">
+          <span class="stall">Stall 4</span>
+          <blockquote><p>&ldquo;Mike with m&amp;p is professional timely and gets the job done quickly and efficiently.&rdquo;</p></blockquote>
+          <p class="cite">j d · Google review, excerpt</p>
+        </li>
+        <li class="q" data-i="5">
+          <span class="stall">Stall 5</span>
+          <blockquote><p>&ldquo;M&amp;P Services did an excellent job on my concrete and asphalt work here in Fort Worth.&rdquo;</p></blockquote>
+          <p class="cite">Talena Gonzales · Google review, excerpt</p>
+        </li>
+        <li class="q is-peak" data-i="6">
+          <span class="stall">Handicap space</span>
+          <blockquote><p>&ldquo;They <span class="nowrap">re-striped</span> our parking lot, including a handicap space, a ramp divider, and a couple of bollards.&rdquo;</p></blockquote>
+          <p class="cite">Bob W · Google review, excerpt</p>
+        </li>
+      </ol>
+      <a class="link lot__google" href="https://www.google.com/maps/search/?api=1&amp;query=M%26P+Services+(817)+239-8481" target="_blank" rel="noopener">Read reviews on Google</a>
+    </div>
+  </div>
+</section>
+
+<section class="jobs" id="photos" data-sc-act="flow" aria-labelledby="jobs-h">
+  <div class="jobs__index">
+    <h2 id="jobs-h">On the job</h2>
+    <ul class="jobs__list">
+      <li class="jobs__row on"><button type="button" data-k="0" aria-pressed="true">Wheel stop</button>
+        <div class="inline"><img src="photos/setting-wheel-stop.jpg" width="1150" height="863" alt="" loading="lazy"><span>Drilling a concrete wheel stop into new asphalt.</span></div></li>
+      <li class="jobs__row"><button type="button" data-k="1" aria-pressed="false">Line striper</button>
+        <div class="inline"><img src="photos/line-striper-stencil.jpg" width="863" height="1150" alt="" loading="lazy"><span>At the line striper, a painted stencil board beside it.</span></div></li>
+      <li class="jobs__row"><button type="button" data-k="2" aria-pressed="false">Layout line</button>
+        <div class="inline"><img src="photos/layout-line-asphalt.jpg" width="863" height="1150" alt="" loading="lazy"><span>Marking a layout line on fresh asphalt.</span></div></li>
+      <li class="jobs__row"><button type="button" data-k="3" aria-pressed="false">Wheel stops in</button>
+        <div class="inline"><img src="photos/wheel-stops-forklift.jpg" width="1150" height="863" alt="" loading="lazy"><span>Stacked wheel stops on a forklift beside a new curb.</span></div></li>
+      <li class="jobs__row"><button type="button" data-k="4" aria-pressed="false">Handicap stall</button>
+        <div class="inline"><img src="photos/handicap-stall-red-curb.jpg" width="1100" height="825" alt="" loading="lazy"><span>White hatching beside a red curb line.</span></div></li>
+      <li class="jobs__row"><button type="button" data-k="5" aria-pressed="false">After dark</button>
+        <div class="inline"><img src="photos/striped-lot-night.jpg" width="863" height="1150" alt="" loading="lazy"><span>A striped lot at night with blue handicap stalls.</span></div></li>
+      <li class="jobs__row"><button type="button" data-k="6" aria-pressed="false">From above</button>
+        <div class="inline"><img src="photos/striped-lot-aerial.jpg" width="1150" height="647" alt="" loading="lazy"><span>A striped parking lot seen from above.</span></div></li>
+      <li class="jobs__row"><button type="button" data-k="7" aria-pressed="false">Stained walk</button>
+        <div class="inline"><img src="photos/stained-walk-stone-wall.jpg" width="1150" height="863" alt="" loading="lazy"><span>A walk by a stained stone wall: dark slab left, clean slab right.</span></div></li>
+    </ul>
+  </div>
+  <div class="jobs__stage" aria-live="polite">
+    <div class="jobs__shape" aria-hidden="true"></div>
+    <div class="jobs__frame">
+      <img class="on" src="photos/setting-wheel-stop.jpg" width="1150" height="863" alt="A crew member drilling a concrete wheel stop into new asphalt" loading="lazy">
+      <img src="photos/line-striper-stencil.jpg" width="863" height="1150" alt="A crew member at a line striper with a painted stencil board beside it" loading="lazy">
+      <img src="photos/layout-line-asphalt.jpg" width="863" height="1150" alt="A crew member marking a layout line on fresh asphalt" loading="lazy">
+      <img src="photos/wheel-stops-forklift.jpg" width="1150" height="863" alt="Stacked wheel stops on a forklift beside a new curb" loading="lazy">
+      <img src="photos/handicap-stall-red-curb.jpg" width="1100" height="825" alt="A handicap stall with white hatching beside a red curb line" loading="lazy">
+      <img src="photos/striped-lot-night.jpg" width="863" height="1150" alt="A striped parking lot at night with blue handicap stalls" loading="lazy">
+      <img src="photos/striped-lot-aerial.jpg" width="1150" height="647" alt="A striped parking lot seen from above" loading="lazy">
+      <img src="photos/stained-walk-stone-wall.jpg" width="1150" height="863" alt="A walk beside a stained stone wall, one slab dark and one clean" loading="lazy">
+    </div>
+    <p class="jobs__fact"><span class="jobs__cap">Drilling a concrete wheel stop into new asphalt.</span> <small>Photo posted by M&amp;P Services on Google</small></p>
+  </div>
+</section>
+
+<section class="faq" id="questions" data-sc-act="flow" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions</h2>
+  <div class="faq__list" data-sc-in>
+    <details name="faq" open>
+      <summary>What work do customers mention?<span class="pm" aria-hidden="true"></span></summary>
+      <p class="ans">Talena Gonzales wrote that M&amp;P &ldquo;did an excellent job on my concrete and asphalt work here in Fort Worth.&rdquo; Bob W wrote that they &ldquo;re-striped our parking lot, including a handicap space, a ramp divider, and a couple of bollards.&rdquo; ashanti hall hired them for &ldquo;maintenance repairs in my home&rdquo;.</p>
+    </details>
+    <details name="faq">
+      <summary>What is the crew like to work with?<span class="pm" aria-hidden="true"></span></summary>
+      <p class="ans">Kallie Rodgers wrote, &ldquo;They kept us informed of the schedule daily&rdquo; and said they were &ldquo;excellent at explaining complex construction issues in understandable terms.&rdquo; d1. reese called the team &ldquo;incredibly friendly, helpful, and professional&rdquo;.</p>
+    </details>
+    <details name="faq">
+      <summary>How do I talk through my job?<span class="pm" aria-hidden="true"></span></summary>
+      <p class="ans">Call M&amp;P Services at <a href="tel:+18172398481">(817) 239-8481</a> and describe what you need.</p>
+    </details>
+  </div>
+</section>
+
+<section class="call" id="call" data-sc-act="flow" aria-label="Call M&amp;P Services">
+  <a class="callband" href="tel:+18172398481" data-sc-reveal="up" data-sc-reveal-at="0 0.2">
+    <h2>Call M&amp;P Services at <span class="nowrap">(817) 239-8481</span> and talk through your job.</h2>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36 L36 12 M16 12 H36 V32" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+    <span class="callband__word">Call</span>
+  </a>
+</section>
+</main>
+
+<footer class="foot" aria-labelledby="foot-h">
+  <h2 id="foot-h" class="vh">M&amp;P Services</h2>
+  <div class="mark"><svg class="mark--wide" viewBox="0 0 1200 340" role="img" aria-label="M&amp;P"><polygon points="22.0,0.0 375.3,0.0 397.3,22.0 397.3,340 0.0,340 0.0,22.0" fill="var(--red)"/><text x="198.7" y="316.2" text-anchor="middle" font-size="250" font-weight="600" letter-spacing="-4" fill="var(--paint)">M</text><polygon points="423.3,88.4 776.7,88.4 798.7,110.4 798.7,340 401.3,340 401.3,110.4" fill="var(--yellow)"/><text x="600.0" y="316.2" text-anchor="middle" font-size="250" font-weight="600" letter-spacing="-4" fill="var(--navy)">&amp;</text><polygon points="824.7,40.8 1178.0,40.8 1200.0,62.8 1200.0,340 802.7,340 802.7,62.8" fill="var(--paint)"/><text x="1001.3" y="316.2" text-anchor="middle" font-size="250" font-weight="600" letter-spacing="-4" fill="var(--navy)">P</text></svg><svg class="mark--tall" viewBox="0 0 600 330" role="img" aria-label="M&amp;P"><polygon points="14.0,0.0 183.3,0.0 197.3,14.0 197.3,330 0.0,330 0.0,14.0" fill="var(--red)"/><text x="98.7" y="306.9" text-anchor="middle" font-size="200" font-weight="600" letter-spacing="-4" fill="var(--paint)">M</text><polygon points="215.3,85.8 384.7,85.8 398.7,99.8 398.7,330 201.3,330 201.3,99.8" fill="var(--yellow)"/><text x="300.0" y="306.9" text-anchor="middle" font-size="200" font-weight="600" letter-spacing="-4" fill="var(--navy)">&amp;</text><polygon points="416.7,39.6 586.0,39.6 600.0,53.6 600.0,330 402.7,330 402.7,53.6" fill="var(--paint)"/><text x="501.3" y="306.9" text-anchor="middle" font-size="200" font-weight="600" letter-spacing="-4" fill="var(--navy)">P</text></svg></div>
+  <div class="foot__cols">
+    <div><h3>On this page</h3><ul><li><a href="#work">The work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#photos">Photos</a></li><li><a href="#questions">Questions</a></li></ul></div>
+    <div><h3>Call</h3><ul><li><a href="tel:+18172398481">(817) 239-8481</a></li></ul></div>
+    <div><h3>Google</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=M%26P+Services+(817)+239-8481" target="_blank" rel="noopener">Read reviews on Google</a></li><li>5.0 from 7 Google reviews</li></ul></div>
+    <div class="contact"><h3>This page</h3><p>Homepage preview for M&amp;P Services, made by Ladder Leads. Not live. Photos posted by M&amp;P Services on Google.</p></div>
+  </div>
+  <div class="foot__last"><span>M&amp;P Services · Construction company</span><a class="btn btn--paint" href="tel:+18172398481">Call</a></div>
+</footer>
+
+<a class="btn btn--paint float-call" href="tel:+18172398481" aria-label="Call M&amp;P Services">Call<span class="long">M&amp;P Services</span></a>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lot = document.querySelector('.lot');
+  if (reduce) { lot.setAttribute('data-sc-act', 'flow'); lot.removeAttribute('data-sc-span'); }
+  else { lot.classList.add('is-live'); }
+})();
+</script>
+<script>(function(){var b=document.querySelector('.banner'),r=document.documentElement;function m(){r.style.setProperty('--bh',b.offsetHeight+'px')}m();addEventListener('resize',m);})();</script>
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var seg = function (p, a, b) { return clamp((p - a) / (b - a)); };
+
+  /* ---- the lot: stalls painted by scroll ---- */
+  var lot = document.querySelector('.lot');
+  var live = lot.classList.contains('is-live');
+  var lines = lot.querySelectorAll('.ln');
+  var hatch = lot.querySelectorAll('.ht');
+  var stops = lot.querySelectorAll('.ws');
+  var bols = lot.querySelectorAll('.bol');
+  var blue = lot.querySelector('.blue');
+  var isa = lot.querySelector('.isa');
+  var arrow = lot.querySelector('.arrow');
+  var head = lot.querySelector('.head');
+  var qs = lot.querySelectorAll('.q');
+  var X = [16, 104, 192, 280, 368, 456, 544, 624];
+
+  function paint(p) {
+    var tip = null;
+    function draw(el, t, i) {
+      el.style.strokeDashoffset = (1 - t).toFixed(4);
+      if (t > 0 && t < 1 && i != null) tip = [X[i], 34 + 256 * t];
+    }
+    draw(lines[0], 1, null);
+    draw(lines[1], 1, null);
+    stops[0].style.opacity = 1; stops[0].style.transform = 'none';
+    var active = 1;
+    for (var k = 2; k <= 5; k++) {
+      var s = 0.03 + (k - 2) * 0.11;
+      draw(lines[k], seg(p, s, s + 0.06), k);
+      var w = seg(p, s + 0.06, s + 0.09);
+      stops[k - 1].style.opacity = w;
+      stops[k - 1].style.transform = 'translateY(' + ((1 - w) * -14).toFixed(1) + 'px)';
+      if (p >= s + 0.09) active = k;
+    }
+    draw(lines[6], seg(p, 0.47, 0.52), 6);
+    draw(lines[7], seg(p, 0.47, 0.52), 7);
+    blue.style.transform = 'scaleY(' + seg(p, 0.52, 0.57).toFixed(4) + ')';
+    var ia = seg(p, 0.57, 0.60);
+    isa.style.opacity = ia; isa.style.transform = 'scale(' + (0.6 + 0.4 * ia).toFixed(3) + ')';
+    for (var h = 0; h < hatch.length; h++) {
+      var a = 0.61 + h * 0.011;
+      hatch[h].style.strokeDashoffset = (1 - seg(p, a, a + 0.02)).toFixed(4);
+    }
+    for (var b = 0; b < bols.length; b++) {
+      var bt = seg(p, 0.71 + b * 0.02, 0.73 + b * 0.02);
+      bols[b].style.opacity = bt; bols[b].style.transform = 'scale(' + (0.2 + 0.8 * bt).toFixed(3) + ')';
+    }
+    arrow.style.opacity = seg(p, 0.77, 0.82);
+    if (p >= 0.60) active = 6;
+    for (var q = 0; q < qs.length; q++) qs[q].classList.toggle('on', q === active - 1);
+    if (tip) { head.setAttribute('cx', tip[0]); head.setAttribute('cy', tip[1].toFixed(1)); head.setAttribute('opacity', '1'); }
+    else head.setAttribute('opacity', '0');
+  }
+
+  var floatBtn = document.querySelector('.float-call');
+  var hero = document.querySelector('.hero');
+  var callband = document.querySelector('.callband');
+  var foot = document.querySelector('.foot');
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var vh = innerHeight;
+    if (live) {
+      var r = lot.getBoundingClientRect();
+      var travel = r.height - vh;
+      paint(travel > 0 ? clamp(-r.top / travel) : 1);
+    }
+    var hb = hero.getBoundingClientRect().bottom;
+    var cb = callband.getBoundingClientRect();
+    var fq = document.querySelector('.faq').getBoundingClientRect();
+    var showFloat = hb < vh * 0.35 && !(cb.top < vh && cb.bottom > 0) && !(fq.top < vh && fq.bottom > 0) && foot.getBoundingClientRect().top > vh;
+    floatBtn.classList.toggle('on', showFloat);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+
+  /* ---- the live thing: pick a job photo ---- */
+  var rows = document.querySelectorAll('.jobs__row');
+  var imgs = document.querySelectorAll('.jobs__frame img');
+  var cap = document.querySelector('.jobs__cap');
+  function pick(k) {
+    for (var i = 0; i < rows.length; i++) {
+      var on = i === k;
+      rows[i].classList.toggle('on', on);
+      rows[i].querySelector('button').setAttribute('aria-pressed', on ? 'true' : 'false');
+      imgs[i].classList.toggle('on', on);
+    }
+    cap.textContent = rows[k].querySelector('.inline span').textContent;
+  }
+  for (var i = 0; i < rows.length; i++) {
+    (function (k) {
+      var btn = rows[k].querySelector('button');
+      btn.addEventListener('click', function () { pick(k); });
+      btn.addEventListener('focus', function () { pick(k); });
+      btn.addEventListener('mouseenter', function () { if (matchMedia('(hover: hover)').matches) pick(k); });
+    })(i);
+  }
+})();
+</script>
+</body>
+</html>
