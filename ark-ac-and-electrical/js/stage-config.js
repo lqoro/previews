@@ -1,0 +1,43 @@
+// ARK AC and Electrical: brick side yard on a bright overcast morning in a Plano cul-de-sac. Royal blue #2d5aff on the unit cabinet and corner posts, ink on soffit and fascia, red #b50404 on the line set cover and service panel.
+export const config = {
+  model: new URL('../models/hvac_condenser.glb.js', import.meta.url).href,
+  sky: 'img/sky.webp',
+  skyMode: 'far', skyRot: +(new URLSearchParams(location.search).get('rot') ?? 0.6), skyBlur: 0.004,
+  textures: {
+    brick: { src: 'img/tex/tex-brick.webp', scale: 1.6, nstr: 5, rough: 0.9, filter: 'saturate(0.9) brightness(0.98)' },
+    concrete: { src: 'img/tex/tex-concrete.webp', scale: 1.0, nstr: 3, rough: 0.88, color: 0xd6d6d4 },
+    grass: { src: 'img/tex/tex-grass.webp', scale: 2.0, nstr: 3, rough: 0.95, color: 0xffffff, filter: 'saturate(0.5) brightness(1.1) hue-rotate(-6deg)' },
+    leaves: { src: 'img/tex/tex-grass.webp', scale: 0.5, nstr: 9, rough: 0.85, color: 0x4a6e3a, nscale: 2.5 },
+  },
+  materials: [
+    [/wall_mortar/, { color: 0xb4b0a8, roughness: 0.95 }],
+    [/wall_brick/, 'brick'],
+    [/^pad/, 'concrete'],
+    [/gravel/, { color: 0x9c9a95, roughness: 0.95 }],
+    [/leaves|shrub/, 'leaves'],
+    [/garden_hose/, { color: 0xb50404, roughness: 0.6 }],
+    [/soffit|fascia/, { color: 0x0b1250, roughness: 0.55 }],
+    [/window_1_glass/, { color: 0x8da4c4, roughness: 0.06, metalness: 0.85 }],
+    [/window_1 /, { color: 0xeeeae2, roughness: 0.6 }],
+    [/condenser_corner/, { color: 0x0b1250, roughness: 0.4, metalness: 0.35 }],
+    [/service_panel/, { color: 0xb50404, roughness: 0.4, metalness: 0.3 }],
+    [/condenser_(base|top)/, { color: 0x2d5aff, roughness: 0.36, metalness: 0.35 }],
+    [/lineset_cover/, { color: 0xb50404, roughness: 0.4, metalness: 0.25 }],
+  ],
+  // pad and gravel, the unit goes together, compressor and fan, line set, disconnect and whip, power on
+  steps: [
+    [/^pad$/, 0.02, 0.12, -1], [/^gravel_bed/, 0.06, 0.14, -1],
+    [/^condenser_base/, 0.16, 0.22, 1], [/^condenser_corner_/, 0.20, 0.28, 1],
+    [/^condenser_coil_/, 0.24, 0.34, 1], [/^condenser_grille_/, 0.30, 0.38, 1],
+    [/^compressor/, 0.40, 0.46, 1], [/^condenser_top/, 0.44, 0.50, 1], [/^fan_grille/, 0.48, 0.53, 1], [/^fan_blade/, 0.50, 0.56, 1], [/^service_panel/, 0.54, 0.58, 1],
+    [/^lineset_(liquid|suction)/, 0.60, 0.68, 1], [/^lineset_cover/, 0.66, 0.72, 1], [/^lineset_clamp_/, 0.70, 0.75, 1],
+    [/^disconnect_box/, 0.77, 0.81, 1], [/^conduit/, 0.80, 0.84, 1], [/^whip/, 0.83, 0.87, 1],
+  ],
+  spin: { name: /^fan_blade/, from: 0.88, rps: 1.2 },
+  dusk: null, lamps: [],
+  focus: [0.0, 1.5, -0.1], focusEnd: [0.3, 1.35, 0.0], fitW: 9.2, fitWPhone: 10.0, lawn: { key: 'grass', radius: 75, tint: 0xd2d6bc },
+  sun: { color: 0xf4f2ee, intensity: 2.0, pos: [-8, 13, 9] },
+  exposure: 1.6, envIntensity: 1.6, domeLevel: 1.45,
+  cam: { a0: -0.42, a1: 0.18, heroA: 0.12, radEnd: 0.88, elevHero: 0.1, elevBuild: 0.2, elevEnd: 0.1, fovDesk: 32, fovPhone: 44, shareDesk: 0.55, sharePhone: 1.2, offsetPhone: 0.22 },
+  camPhone: { a0: -0.26, a1: 0.1, heroA: 0.08, radEnd: 0.92, offsetPhone: 0.36 },
+};
