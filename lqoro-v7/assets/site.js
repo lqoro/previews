@@ -220,15 +220,12 @@
     var f = t * LAST;
     var fx = lerp(FX0, FX1, easeInOut(t));
     var lo = loaded(Math.floor(f), -1), hi = loaded(Math.ceil(f), 1);
-    var A = lo >= 0 ? frames[lo] : hi >= 0 ? frames[hi] : (still.complete ? still : null);
+    // One closest loaded frame at full opacity: any blend of two sharp frames reads as a ghost.
+    var k = lo < 0 ? hi : hi < 0 ? lo : (f - lo <= hi - f ? lo : hi);
+    var A = k >= 0 ? frames[k] : (still.complete ? still : null);
     if (!A) return false;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     draw(A, cover(A, W, H, fx, 0.5), 0, 0, W, H, 1);
-    if (lo >= 0 && hi > lo) {
-      // Cross-fade only through the middle of each gap: a 50/50 blend of two sharp frames reads as a ghost.
-      var mix = easeInOut(ramp((f - lo) / (hi - lo), 0.3, 0.7));
-      if (mix > 0.02) draw(frames[hi], cover(frames[hi], W, H, fx, 0.5), 0, 0, W, H, mix);
-    }
     ctx.globalAlpha = 1;
     return true;
   }
@@ -381,12 +378,17 @@
   setMode();
   if (on && location.hash === '#what') requestAnimationFrame(function () { jump(T.done + 0.12); });
 
-  // Frames after first paint: a coarse pass when idle, the rest only on first scroll or touch.
-  var more = function () { loadPass(2); };
-  window.addEventListener('scroll', more, { passive: true, once: true });
-  window.addEventListener('touchstart', more, { passive: true, once: true });
-  window.addEventListener('wheel', more, { passive: true, once: true });
-  window.addEventListener('keydown', more, { once: true });
+  // Frames after first paint: a coarse pass when idle, the rest only once the visitor scrolls,
+  // touches or presses a key while the flight is on screen (skipped when they jump past it).
+  var moreEv = ['scroll', 'touchstart', 'wheel', 'keydown'];
+  var more = function () {
+    if (!on) return;
+    var v = (window.scrollY - storyY(0)) / U;
+    if (v > T.F + T.N) return;
+    loadPass(2);
+    moreEv.forEach(function (e) { window.removeEventListener(e, more); });
+  };
+  moreEv.forEach(function (e) { window.addEventListener(e, more, { passive: true }); });
   window.addEventListener('load', function () {
     var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 300); };
     idle(function () { loadPass(1); }, { timeout: 1500 });

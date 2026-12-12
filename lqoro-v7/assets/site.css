@@ -388,9 +388,9 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     background: var(--bar); box-shadow: 0 -1px 0 var(--line); /* taste-skill-ignore: sticky bar edge */
-    transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+    transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), visibility 0.35s;
   }
-  .js .dock.is-hidden, .dock.is-away { transform: translateY(110%); opacity: 0; pointer-events: none; }
+  .js .dock.is-hidden, .dock.is-away { transform: translateY(110%); opacity: 0; pointer-events: none; visibility: hidden; }
   .dock__btn { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 52px; border-radius: 14px; font-weight: 600; font-size: 16px; text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .dock__btn svg { width: 18px; height: 18px; }
   .dock__btn--call { background: var(--fill); color: var(--label); }
