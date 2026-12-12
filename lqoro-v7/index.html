@@ -9,7 +9,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#111214">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/img/fly-still.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/fly-still-m.webp" media="(max-width: 899px) and (orientation: portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/fly-still.webp" media="not all and (max-width: 899px) and (orientation: portrait)" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.className = 'js';</script>
 <script src="assets/site.js" defer></script>
@@ -37,6 +38,7 @@
       <a href="#questions">Questions</a>
     </nav>
     <a class="nav__tel" href="tel:+16826838963"><svg aria-hidden="true"><use href="#i-phone"/></svg>(682) 683&#8209;8963</a>
+    <a class="nav__cta" href="sms:+16826838963?&amp;body=Hi%20Lenny%2C%20I%27d%20like%20a%20free%20preview.%20My%20business%20name%20is%3A%20" data-sms>Text for a Free Preview</a>
   </div>
 </header>
 
@@ -50,14 +52,14 @@
 
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="scene" aria-hidden="true">
-        <img class="scene__still" src="assets/img/fly-still.webp" width="960" height="540" alt="" fetchpriority="high">
+        <picture><source media="(max-width: 899px) and (orientation: portrait)" srcset="assets/img/fly-still-m.webp" width="1500" height="1500"><img class="scene__still" src="assets/img/fly-still.webp" width="1920" height="1080" alt="" fetchpriority="high"></picture>
         <canvas class="scene__canvas" width="960" height="540"></canvas>
         <div class="scene__shade"></div>
       </div>
       <div class="hero__copy">
         <p class="hero__by">Lenny · Fort Worth, Texas</p>
         <h1 id="hero-title">Websites for DFW&nbsp;trades.</h1>
-        <p class="hero__lede">Text me your business name. I’ll build a free homepage preview with your Google reviews, for roofers, fence crews, HVAC and concrete.</p>
+        <p class="hero__lede">Text me your business name. I’ll build a free homepage preview with your Google reviews. I work with roofers, fence crews, HVAC and concrete.</p>
         <div class="hero__actions">
           <a class="btn btn--accent" href="sms:+16826838963?&amp;body=Hi%20Lenny%2C%20I%27d%20like%20a%20free%20preview.%20My%20business%20name%20is%3A%20" data-sms><svg aria-hidden="true"><use href="#i-chat"/></svg>Text for a Free Preview</a>
           <a class="btn btn--clear" href="tel:+16826838963"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call (682) 683&#8209;8963</a>
@@ -66,8 +68,8 @@
       </div>
     </section>
 
-    <p class="beat beat--1" aria-hidden="true">Every street needs a roofer, a fence, an AC tech or a driveway.</p>
-    <p class="beat beat--2">When they search, your number should be the first thing they can&nbsp;tap.</p>
+    <p class="beat beat--1" aria-hidden="true">Every street has a roofer, a fence builder, an AC tech and a concrete&nbsp;crew.</p>
+    <p class="beat beat--2" aria-hidden="true">When they search, your number should be the first thing they can&nbsp;tap.</p>
 
     <section class="build" id="what" aria-labelledby="what-title">
       <div class="build__copy">
@@ -75,7 +77,7 @@
         <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <ol class="pieces">
           <li><h3>Your job photos.</h3><p>Homeowners see your work first.</p></li>
-          <li><h3>Your name and logo up top.</h3><p>In your colors, so it looks like your company.</p></li>
+          <li><h3>Your name and logo at the top.</h3><p>In your colors, so it looks like your company.</p></li>
           <li><h3>Your Google reviews, word for word.</h3><p>Exactly as your customers wrote them.</p></li>
           <li><h3>Estimate requests to your phone.</h3><p>Each one arrives as a text and an email.</p></li>
           <li><h3>A call button that stays on screen.</h3><p>Calling you is always one tap away.</p></li>
@@ -103,11 +105,12 @@
         <div class="phone__body">
           <div class="phone__screen" role="img" aria-label="Example homepage on a phone: a job photo, the business name, a Google review, an estimate request form and a call button.">
             <div class="mock" aria-hidden="true">
+              <div class="m-ghost" aria-hidden="true"><i class="g-name" data-ghost="1"></i><i class="g-review" data-ghost="2"></i><i class="g-form" data-ghost="3"></i><i class="g-call" data-ghost="4"></i></div>
               <div class="m-photo" data-piece="0">
-                <img class="tr tr--roofing" src="assets/img/screen-roofing.webp" width="640" height="360" alt="" loading="lazy">
-                <img class="tr tr--fencing" src="assets/img/screen-fencing.webp" width="640" height="360" alt="" loading="lazy">
-                <img class="tr tr--hvac" src="assets/img/screen-hvac.webp" width="640" height="360" alt="" loading="lazy">
-                <img class="tr tr--concrete" src="assets/img/screen-concrete.webp" width="640" height="360" alt="" loading="lazy">
+                <img class="tr tr--roofing" src="assets/img/screen-roofing.webp" width="960" height="540" alt="" loading="lazy">
+                <img class="tr tr--fencing" src="assets/img/screen-fencing.webp" width="960" height="540" alt="" loading="lazy">
+                <img class="tr tr--hvac" src="assets/img/screen-hvac.webp" width="960" height="540" alt="" loading="lazy">
+                <img class="tr tr--concrete" src="assets/img/screen-concrete.webp" width="960" height="540" alt="" loading="lazy">
                 <p class="m-h"><span class="tr tr--roofing">Roof repair in Fort Worth</span><span class="tr tr--fencing">Fence building in Fort Worth</span><span class="tr tr--hvac">AC repair in Fort Worth</span><span class="tr tr--concrete">Driveways and patios in Fort Worth</span></p>
               </div>
               <div class="m-name" data-piece="1">
@@ -143,20 +146,20 @@
   </div>
   <ul class="trade-grid">
     <li class="trade">
-      <img src="assets/img/trade-roofing-900.webp" srcset="assets/img/trade-roofing-900.webp 900w, assets/img/trade-roofing.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="800" alt="A roofer looking out over the shingle roofs of a Texas neighborhood." loading="lazy" decoding="async">
+      <img src="assets/img/trade-roofing-1500.webp" srcset="assets/img/trade-roofing-1000.webp 1000w, assets/img/trade-roofing-1500.webp 1500w, assets/img/trade-roofing.webp 2400w" sizes="(min-width: 900px) 50vw, 125vw" width="2400" height="1200" alt="A roofer looking out over the shingle roofs of a Texas neighborhood." loading="lazy" decoding="async">
       <div class="trade__text"><h3>Roofing</h3><p>After a storm, people search from the driveway. Your number is the first thing they can&nbsp;tap.</p></div>
     </li>
     <li class="trade">
-      <img src="assets/img/trade-fencing-900.webp" srcset="assets/img/trade-fencing-900.webp 900w, assets/img/trade-fencing.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="800" alt="A fence builder checking the top of a finished cedar fence." loading="lazy" decoding="async">
-      <div class="trade__text"><h3>Fencing</h3><p>Your fences up front, so people see the work before they&nbsp;call.</p></div>
+      <img src="assets/img/trade-fencing-1500.webp" srcset="assets/img/trade-fencing-1000.webp 1000w, assets/img/trade-fencing-1500.webp 1500w, assets/img/trade-fencing.webp 2400w" sizes="(min-width: 900px) 50vw, 125vw" width="2400" height="1200" alt="A fence builder checking the top of a finished cedar fence." loading="lazy" decoding="async">
+      <div class="trade__text"><h3>Fencing</h3><p>Your own job photos up front, so people see the work before they&nbsp;call.</p></div>
     </li>
     <li class="trade">
-      <img src="assets/img/trade-hvac-900.webp" srcset="assets/img/trade-hvac-900.webp 900w, assets/img/trade-hvac.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="800" alt="An HVAC technician checking an outdoor AC unit beside a brick house." loading="lazy" decoding="async">
+      <img src="assets/img/trade-hvac-1500.webp" srcset="assets/img/trade-hvac-1000.webp 1000w, assets/img/trade-hvac-1500.webp 1500w, assets/img/trade-hvac.webp 2400w" sizes="(min-width: 900px) 50vw, 125vw" width="2400" height="1200" alt="An HVAC technician checking an outdoor AC unit beside a brick house." loading="lazy" decoding="async">
       <div class="trade__text"><h3>HVAC</h3><p>When the AC quits in August, nobody reads. They tap&nbsp;call.</p></div>
     </li>
     <li class="trade">
-      <img src="assets/img/trade-concrete-900.webp" srcset="assets/img/trade-concrete-900.webp 900w, assets/img/trade-concrete.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="800" alt="A concrete finisher smoothing a fresh driveway with a trowel." loading="lazy" decoding="async">
-      <div class="trade__text"><h3>Concrete</h3><p>Show the driveways and patios you want more&nbsp;of.</p></div>
+      <img src="assets/img/trade-concrete-1500.webp" srcset="assets/img/trade-concrete-1000.webp 1000w, assets/img/trade-concrete-1500.webp 1500w, assets/img/trade-concrete.webp 2400w" sizes="(min-width: 900px) 50vw, 125vw" width="2400" height="1200" alt="A concrete finisher smoothing a fresh driveway with a trowel." loading="lazy" decoding="async">
+      <div class="trade__text"><h3>Concrete</h3><p>Driveways, slabs, patios. Your number is one tap&nbsp;away.</p></div>
     </li>
   </ul>
   <p class="wrap trades__other">Another trade? <a href="sms:+16826838963?&amp;body=Hi%20Lenny%2C%20do%20you%20build%20sites%20for%20my%20trade%3F%20">Text me and ask</a>.</p>
@@ -200,7 +203,7 @@
 
 <section class="close" id="start" aria-labelledby="close-title">
   <figure class="close__pic">
-    <img src="assets/img/close-text-800.webp" srcset="assets/img/close-text-800.webp 800w, assets/img/close-text.webp 1400w" sizes="(min-width: 900px) 55vw, 100vw" width="1400" height="700" alt="A contractor’s hands texting on a phone during a break." loading="lazy" decoding="async">
+    <img src="assets/img/close-text-1400.webp" srcset="assets/img/close-text-900.webp 900w, assets/img/close-text-1400.webp 1400w, assets/img/close-text.webp 2400w" sizes="(min-width: 900px) max(54vw, 1180px), 100vw" width="2400" height="1200" alt="A contractor’s hands texting on a phone during a break." loading="lazy" decoding="async">
   </figure>
   <div class="close__copy">
     <h2 id="close-title" class="h2">Local. I answer my&nbsp;phone.</h2>

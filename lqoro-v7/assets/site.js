@@ -37,6 +37,7 @@
   var screen = $('.phone__screen');
   var slot = $('.m-photo');
   var pieces = $$('.mock [data-piece]');
+  var ghosts = $$('.mock [data-ghost]');
   var ctx = canvas.getContext('2d');
 
   /* ---------------- Name field, trade status, Text links ---------------- */
@@ -55,6 +56,12 @@
     r.addEventListener('change', function () {
       if (r.checked) status.textContent = 'Showing an example ' + (r.value === 'HVAC' ? 'HVAC' : r.value.toLowerCase()) + ' homepage.';
     });
+  });
+
+  /* Mock photos for the other trades load on first contact with the picker. */
+  var build = $('.build'), seg = $('.seg');
+  if (build && seg) ['pointerdown', 'focusin', 'change', 'mouseover'].forEach(function (ev) {
+    seg.addEventListener(ev, function () { build.classList.add('is-picked'); }, { once: true, passive: true });
   });
 
   /* Typing: get the dock out of the keyboard's way. */
@@ -91,7 +98,8 @@
     doc.style.setProperty('--pin', T.P.toFixed(3));
     U = stage.offsetHeight || window.innerHeight;
     W = stage.clientWidth; H = U;
-    dpr = Math.min(window.devicePixelRatio || 1, wideQ.matches ? 2 : 1.75);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    pickSet();
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     var k = screen.clientWidth / 300;
@@ -100,47 +108,79 @@
     var r = slot.getBoundingClientRect();
     slotRect = { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
     lastActive = -2; lastDone = null; lastTone = ''; lastDock = null;
+    // Phones in the story hide the label to save room, so the placeholder carries it.
+    if (field) field.placeholder = wideQ.matches ? 'e.g. Cowtown Roofing…' : 'Try your business name…';
   }
 
-  /* ---------------- Drone frames (v4 loader, lighter on phones) ---------------- */
+  /* ---------------- Drone frames (Real-ESRGAN x4 masters) ---------------- */
+  /* Two sets of the same 36 frames (every other frame + the last):
+     fly/   1920x1080, full frame, for desktop and landscape screens;
+     fly-m/ 1080x1080 square crop centred at x 0.6 of the frame, for portrait screens. It covers the
+            whole 0.5 -> 0.7 focal drift on screens up to 0.64 wide-to-tall, at <= 1.6x upscale on DPR 2.
+     The last frame always comes from fly/ (full frame), because the narrowing ends on the whole picture.
+     Pass 1 (every 16th: 5 frames) loads when the page is idle; pass 2 brings the full-frame last frame,
+     then every 8th, 4th, 2nd, on the first scroll or after 4 s idle. Save-Data and 2g get pass 1 only;
+     their narrowing uses the mock's own roofing photo (the same picture) instead. */
   var COUNT = 72;
   var frames = new Array(COUNT);
-  var loadStarted = false;
-  function framePath(i) { return 'assets/fly/f' + ('00' + i).slice(-3) + '.webp'; }
-  function frameOrder() {
-    var phoneOnly = !wideQ.matches;
-    var saveData = navigator.connection && navigator.connection.saveData;
-    var seen = {}, list = [];
-    var add = function (i) { if (!seen[i]) { seen[i] = 1; list.push(i); } };
-    add(0); add(COUNT - 1);
-    [8, 4, 2, 1].forEach(function (step) {
-      if (saveData && step < 8) return;
-      if (phoneOnly && step === 1) return;   // every other frame on phones
-      for (var i = 0; i < COUNT; i += step) add(i);
-    });
-    return list;
+  var set = '', gen = 0;
+  function framePath(i) {
+    return 'assets/' + (i === COUNT - 1 ? 'fly' : set) + '/f' + ('00' + i).slice(-3) + '.webp';
   }
-  function loadFrames() {
-    if (loadStarted) return;
-    loadStarted = true;
-    var queue = frameOrder();
-    var running = 0;
-    var next = function () {
-      while (running < 4 && queue.length) {
-        (function (i) {
-          running++;
-          var img = new Image();
-          img.decoding = 'async';
-          img.onload = function () {
-            var ok = function () { frames[i] = img; running--; next(); if (on) request(); };
-            if (img.decode) img.decode().then(ok, ok); else ok();
+  function pickSet() {
+    var next = !wideQ.matches && W / H <= 0.64 ? 'fly-m' : 'fly';
+    if (next === set) return;
+    var had = !!set;
+    set = next;
+    if (!had) return;
+    var last = frames[COUNT - 1];             // full frame either way, keep it
+    frames = new Array(COUNT); frames[COUNT - 1] = last;
+    gen++; queue = []; running = 0;
+    var p1 = passDone[1], p2 = passDone[2];
+    passDone = { 1: false, 2: false };
+    if (p1) loadPass(1);
+    if (p2) loadPass(2);
+  }
+  var conn = navigator.connection || {};
+  var slow = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  var LAST = COUNT - 1;
+  function passList(pass) {
+    var list = [];
+    if (pass === 1) { for (var i = 0; i < LAST; i += 16) list.push(i); }
+    else { list.push(LAST); [8, 4, 2].forEach(function (st) { for (var i = 0; i < LAST - 1; i += st) if (i % 16) list.push(i); }); }
+    return list.filter(function (i, n, arr) { return arr.indexOf(i) === n; });
+  }
+  var queue = [], running = 0, passDone = { 1: false, 2: false };
+  function pump() {
+    while (running < 4 && queue.length) {
+      (function (i) {
+        if (frames[i]) return;
+        running++;
+        var g = gen;
+        var img = new Image();
+        img.decoding = 'async';
+        img.onload = function () {
+          var ok = function () {
+            if (g !== gen) return;               // the set changed (rotation); drop it
+            frames[i] = img; running--; pump(); if (on) request();
           };
-          img.onerror = function () { running--; next(); };
-          img.src = framePath(i);
-        })(queue.shift());
-      }
-    };
-    next();
+          if (img.decode) img.decode().then(ok, ok); else ok();
+        };
+        img.onerror = function () { if (g === gen) { running--; pump(); } };
+        img.src = framePath(i);
+      })(queue.shift());
+    }
+  }
+  function loadPass(pass) {
+    if (!on || passDone[pass] || (pass === 2 && slow)) return;
+    passDone[pass] = true;
+    if (pass === 2 && !passDone[1]) loadPass(1);
+    queue = queue.concat(passList(pass));
+    pump();
+  }
+  function loaded(i, dir) {   // nearest loaded frame index at or beyond i in direction dir
+    for (var j = i; j >= 0 && j < COUNT; j += dir) if (frames[j]) return j;
+    return -1;
   }
   function nearest(i) {
     if (frames[i]) return frames[i];
@@ -156,12 +196,20 @@
     return roof && roof.complete && roof.naturalWidth ? roof : nearest(COUNT - 1);
   }
 
-  /* Cover-crop source rect for an image drawn into a w x h box, keeping focal point fx/fy. */
+  /* Cover-crop source rect for an image drawn into a w x h box, keeping focal point fx/fy.
+     fx/fy are in full-frame (16:9) terms. A narrower image is a crop of that frame centred at CX
+     (the fly-m frames and the portrait still), so the maths runs on the virtual full frame and
+     shifts back into the crop. */
+  var CX = 0.6;
   function cover(img, w, h, fx, fy) {
     var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-    var s = Math.max(w / iw, h / ih);
+    var vw = ih * 16 / 9, ox = 0;
+    if (iw < vw * 0.98) ox = CX * vw - iw / 2; else vw = iw;
+    var s = Math.max(w / vw, h / ih);
     var sw = w / s, sh = h / s;
-    return { x: clamp(iw * fx - sw / 2, 0, iw - sw), y: clamp(ih * fy - sh / 2, 0, ih - sh), w: sw, h: sh, iw: iw, ih: ih };
+    if (sw > iw) { s = Math.max(w / iw, h / ih); sw = w / s; sh = h / s; vw = iw; ox = 0; }
+    var x = clamp(clamp(vw * fx - sw / 2, 0, vw - sw) - ox, 0, iw - sw);
+    return { x: x, y: clamp(ih * fy - sh / 2, 0, ih - sh), w: sw, h: sh, iw: iw, ih: ih };
   }
   function draw(img, src, dx, dy, dw, dh, alpha) {
     ctx.globalAlpha = alpha;
@@ -169,14 +217,18 @@
   }
   var FX0 = 0.5, FX1 = 0.7;   // drift the crop toward the crew as the drone comes down
   function drawFlight(t) {
-    var f = t * (COUNT - 1);
-    var a = Math.floor(f), b = Math.min(a + 1, COUNT - 1), mix = f - a;
+    var f = t * LAST;
     var fx = lerp(FX0, FX1, easeInOut(t));
-    var A = frames[a] || nearest(a) || (still.complete ? still : null);
+    var lo = loaded(Math.floor(f), -1), hi = loaded(Math.ceil(f), 1);
+    var A = lo >= 0 ? frames[lo] : hi >= 0 ? frames[hi] : (still.complete ? still : null);
     if (!A) return false;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     draw(A, cover(A, W, H, fx, 0.5), 0, 0, W, H, 1);
-    if (mix > 0.02 && frames[a] && frames[b] && b !== a) draw(frames[b], cover(frames[b], W, H, fx, 0.5), 0, 0, W, H, mix);
+    if (lo >= 0 && hi > lo) {
+      // Cross-fade only through the middle of each gap: a 50/50 blend of two sharp frames reads as a ghost.
+      var mix = easeInOut(ramp((f - lo) / (hi - lo), 0.3, 0.7));
+      if (mix > 0.02) draw(frames[hi], cover(frames[hi], W, H, fx, 0.5), 0, 0, W, H, mix);
+    }
     ctx.globalAlpha = 1;
     return true;
   }
@@ -249,6 +301,7 @@
       else if (i === 1) tf = 'translate3d(0,' + ((1 - easeOut(t)) * -14).toFixed(1) + 'px,0)';
       else tf = 'translate3d(0,' + ((1 - easeOut(t)) * 26).toFixed(1) + 'px,0) scale(' + lerp(0.96, 1, easeOut(t)).toFixed(4) + ')';
       p.style.opacity = (i === 4 ? clamp(t * 2.5, 0, 1) : easeOut(t)).toFixed(3);
+      if (ghosts[i - 1]) ghosts[i - 1].style.opacity = (1 - clamp(t * 1.6, 0, 1)).toFixed(3);
       p.style.transform = tf;
     }
     copy.style.opacity = ramp(q, 0.8, 1.05).toFixed(3);
@@ -276,13 +329,13 @@
     setDock(a.bottom < 0 || r.bottom < 0);
   }
   function setTone(t) { if (t !== lastTone) { lastTone = t; nav.setAttribute('data-tone', t); } }
-  function setDock(show) { if (show !== lastDock) { lastDock = show; dock.classList.toggle('is-hidden', !show); } }
+  function setDock(show) { if (show !== lastDock) { lastDock = show; dock.classList.toggle('is-hidden', !show); nav.classList.toggle('has-cta', show); } }
 
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 
   /* ---------------- Turning the story on and off ---------------- */
   function clearInline() {
-    [heroCopy, beat1, beat2, canvas, shade, aiTag, phone, copy].concat(pieces).filter(Boolean).forEach(function (el) {
+    [heroCopy, beat1, beat2, canvas, shade, aiTag, phone, copy].concat(pieces, ghosts).filter(Boolean).forEach(function (el) {
       el.style.opacity = ''; el.style.transform = ''; el.style.visibility = ''; el.style.pointerEvents = '';
     });
     items.forEach(function (li) { li.classList.remove('is-on', 'is-past'); });
@@ -290,6 +343,7 @@
     build.classList.remove('is-done');
     still.classList.remove('is-off');
     phone.style.removeProperty('--k');
+    if (field) field.placeholder = 'e.g. Cowtown Roofing…';
   }
   function setMode() {
     var want = !motionQ.matches && !!ctx;
@@ -299,6 +353,7 @@
     if (!on) { clearInline(); doc.style.removeProperty('--pin'); lastTone = ''; lastDock = null; request(); return; }
     measure();
     request();
+    if (document.readyState === 'complete') loadPass(1);
   }
 
   function storyY(v) { return story.getBoundingClientRect().top + window.scrollY + v * U; }
@@ -326,11 +381,15 @@
   setMode();
   if (on && location.hash === '#what') requestAnimationFrame(function () { jump(T.done + 0.12); });
 
-  // Frames after first paint: when the page is idle, or on the first scroll, whichever is first.
-  var kick = function () { if (on) loadFrames(); };
-  window.addEventListener('scroll', kick, { passive: true, once: true });
+  // Frames after first paint: a coarse pass when idle, the rest only on first scroll or touch.
+  var more = function () { loadPass(2); };
+  window.addEventListener('scroll', more, { passive: true, once: true });
+  window.addEventListener('touchstart', more, { passive: true, once: true });
+  window.addEventListener('wheel', more, { passive: true, once: true });
+  window.addEventListener('keydown', more, { once: true });
   window.addEventListener('load', function () {
-    if ('requestIdleCallback' in window) requestIdleCallback(kick, { timeout: 1200 }); else setTimeout(kick, 300);
+    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 300); };
+    idle(function () { loadPass(1); }, { timeout: 1500 });
     if (on) { measure(); request(); }
   });
 })();

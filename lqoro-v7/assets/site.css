@@ -90,6 +90,19 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .nav__links a, .nav__tel { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; font-size: 15px; text-decoration: none; }
 .nav__tel { font-weight: 600; font-variant-numeric: tabular-nums; }
 .nav__tel svg { width: 16px; height: 16px; }
+.nav__cta { display: none; }
+@media (min-width: 900px) {
+  .nav__cta {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; margin-left: 8px; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .nav__cta:hover { background: #ff7a2b; text-decoration: none !important; }
+  .js .nav:not(.has-cta) .nav__cta { opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden; }
+}
+@media (min-width: 900px) and (max-width: 1179px) {
+  .nav.has-cta .nav__links, .no-js .nav__links { display: none; }
+}
 .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 900px) {
   .nav { height: 56px; }
@@ -106,6 +119,8 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 }
 .scene { position: absolute; inset: 0; }
 .scene__still, .scene__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* Portrait phones get a square crop of the frame (centred at x 0.6); 17% puts the frame centre mid-screen. */
+@media (max-width: 899px) and (orientation: portrait) { .scene__still { object-position: 17% 50%; } }
 .scene__canvas { display: none; }
 .scene__shade {
   position: absolute; inset: 0;
@@ -180,7 +195,7 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .seg input:checked + label { background: var(--bg); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.06); } /* taste-skill-ignore: segmented control thumb */
 .seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 1px; }
 @media (prefers-color-scheme: dark) { .seg input:checked + label { background: #636366; } }
-.name label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.name label { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; }
 .field {
   width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 0;
   background: var(--bg); color: var(--label); font: inherit; font-size: 17px;
@@ -225,6 +240,13 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .m-id small { font-size: 10px; color: #6e6e73; }
 .m-menu { margin-left: auto; display: grid; gap: 4px; }
 .m-menu i { display: block; width: 16px; height: 2px; border-radius: 2px; background: #1d1d1f; }
+.m-ghost { display: none; }
+.story-on .m-ghost { display: block; inset: 0; }
+.m-ghost i { position: absolute; left: 12px; right: 12px; display: block; background: #efeff1; border-radius: 10px; }
+.m-ghost .g-name { left: 14px; right: auto; top: 37px; width: 132px; height: 20px; border-radius: 6px; }
+.m-ghost .g-review { top: 252px; height: 84px; border-radius: 12px; }
+.m-ghost .g-form { top: 346px; height: 168px; background: #f6f6f7; }
+.m-ghost .g-call { top: auto; bottom: 12px; height: 46px; border-radius: 23px; }
 .m-photo { top: 72px; height: 169px; background: #cfd3c8; overflow: hidden; }
 .m-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .m-photo::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0)); } /* taste-skill-ignore: scrim over photo */
@@ -233,6 +255,8 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .m-h span { position: absolute; left: 0; bottom: 0; }
 .tr { opacity: 0; transition: opacity 0.35s var(--ease); }
 .tr--roofing { opacity: 1; }
+/* With JS, the other three mock photos stay unrendered (so their lazy load never starts) until the picker is touched. */
+.js .build:not(.is-picked) .tr:not(.tr--roofing) { display: none; }
 .build:has(.seg input:not(#t-roofing):checked) .tr--roofing { opacity: 0; }
 .build:has(#t-fencing:checked) .tr--fencing,
 .build:has(#t-hvac:checked) .tr--hvac,
@@ -268,6 +292,8 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
   .head { grid-template-columns: 1fr auto; align-items: end; margin-bottom: 48px; }
   .head .ai-note { max-width: 24em; text-align: right; }
   .trade-grid { grid-template-columns: 1fr 1fr; }
+  .trade { aspect-ratio: 2 / 1; }   /* the photos are 2:1, so the whole frame and every face shows */
+  .trade img { object-position: 50% 30%; }
   .trade::after { background: linear-gradient(to top, rgba(6, 7, 8, 0.84) 0%, rgba(6, 7, 8, 0.5) 30%, rgba(6, 7, 8, 0) 56%); } /* taste-skill-ignore: scrim over photo */
   .trade__text { left: 36px; bottom: 30px; }
   .trade__text h3 { font-size: 32px; }
@@ -424,8 +450,8 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
   .story-on .pieces { pointer-events: none; }
   .story-on .try { position: relative; z-index: 1; }
   .story-on .try .seg legend, .story-on .try .note { display: none; }
-  .story-on .try .name label { font-size: 14px; margin-bottom: 4px; }
-  .story-on .try .more { justify-self: center; min-height: 40px; }
+  .story-on .try .name label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; min-height: 0; }
+  .story-on .try .more { justify-self: center; }
   .story-on .build__copy { margin-top: 14px; }
 }
 @media (max-width: 899px) and (max-height: 700px) {
