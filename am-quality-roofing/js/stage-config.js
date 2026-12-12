@@ -1,0 +1,52 @@
+// AM Quality Roofing: espresso-taupe shingles, clay-red ridge cap and door, hot hazy summer afternoon on an older ranch-house street.
+// The solar parts of house_solar.glb are hidden: this is a plain shingle roof.
+const phone = innerWidth <= 860 || matchMedia('(pointer: coarse)').matches;
+const metal = { color: 0x2a2220, roughness: 0.45, metalness: 0.55 };
+export const config = {
+  model: new URL('../models/house.glb.js', import.meta.url).href,
+  sky: 'img/sky-street-summer.webp', skyRot: 1.57, skyMode: 'far', skyBlur: 0.005,
+  skyFilter: 'sepia(0.16) saturate(0.92) brightness(1.04)',
+  shadowRadius: 7,
+  textures: {
+    shingles: { src: 'img/tex/shingles.webp', scale: 1.5, nstr: 6, rough: 0.84, filter: 'brightness(1.9) saturate(0)', color: 0x6a5a54 },
+    ridge: { src: 'img/tex/shingles.webp', scale: 1.2, nstr: 6, rough: 0.8, filter: 'brightness(1.7) saturate(0)', color: 0xb83a35 },
+    deck: { src: 'img/tex/cedar.webp', scale: 1.4, nstr: 2, rough: 0.8, filter: 'saturate(0.35) brightness(1.5)', color: 0xd8c4a0 },
+    brick: { src: 'img/tex/brick.webp', scale: 1.4, nstr: 5, rough: 0.92, filter: 'saturate(0) brightness(1.25)', color: 0xd9c9bf },
+    concrete: { src: 'img/tex/concrete.webp', scale: 2.0, nstr: 2.5, rough: 0.85, filter: 'saturate(0.2)', color: 0xd8d2cc },
+    grass: { src: 'img/tex/grass.webp', scale: 2.0, nstr: 3, rough: 0.95, filter: 'saturate(0.55) sepia(0.45) brightness(1.1)', color: 0xe6dcae },
+    leaves: { src: 'img/tex/grass.webp', scale: 0.5, nstr: 9, rough: 0.85, color: 0x5a7a3e, nscale: 2.5 },
+  },
+  materials: [
+    [/^(tree|bark|mount_|rail_|panel_|inverter|disconnect_solar|conduit_solar)/, 'hide'],
+    ...(phone ? [[/^roof_truss/, 'hide']] : []),
+    [/glass/, { color: 0x1d2735, roughness: 0.05, metalness: 0.2 }],
+    [/ridge_cap/, 'ridge'],
+    [/roof_course|starter_course/, 'shingles'],
+    [/^roof_truss/, { color: 0xa89878, roughness: 0.85 }],
+    [/roof_deck|osb/, 'deck'],
+    [/mortar/, { color: 0xc4bab2, roughness: 0.95 }],
+    [/walls_brick|brick/, 'brick'],
+    [/driveway|front_walk|concrete|foundation/, 'concrete'],
+    [/leaves|shrub/, 'leaves'],
+    [/gutter|downspout|drip_edge|vent|flashing|pipe_boot|metal/, metal],
+    [/front_door/, { color: 0xa3302e, roughness: 0.4 }],
+    [/garage_door/, { color: 0xd9cdc6, roughness: 0.55 }],
+    [/trim|fascia|soffit/, { color: 0xf2ece6, roughness: 0.55 }],
+  ],
+  steps: [
+    [/^roof_truss/, 0.02, 0.10, 1],
+    [/^roof_deck/, 0.10, 0.24, 1],
+    [/^(fascia|soffit)/, 0.14, 0.20, 1],
+    [/^underlayment/, 0.24, 0.34, 1],
+    [/^(drip_edge|starter_course)/, 0.34, 0.38, 1],
+    [/^roof_course_/, 0.38, 0.72, 1],
+    [/^ridge_cap/, 0.72, 0.77, 1],
+    [/^(valley_flashing|pipe_boot|roof_vent)/, 0.74, 0.81, 1],
+    [/^(gutter_|downspout_)/, 0.80, 0.90, 1],
+  ],
+  dusk: null, lamps: [],
+  sun: { color: 0xfff0d2, intensity: 3.4, pos: [-9, 15, 10] },
+  exposure: 1.2, envIntensity: 1.9, domeLevel: 1.3,
+  focus: [0, 2.0, 0], fitW: 34, fitWPhone: 26, lawn: { key: 'grass', radius: 75, tint: 0xe6dcae },
+  cam: { a0: -0.75, a1: 0.45, heroA: 0.1, elevHero: 0.1, elevBuild: 0.3, elevEnd: 0.16, fovDesk: 44, fovPhone: 44, shareDesk: 0.55, sharePhone: 0.9, offsetPhone: 0.4 },
+};
