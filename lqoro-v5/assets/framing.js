@@ -53,12 +53,18 @@
     const p = clamp(window.scrollY / box.travel);
     if (last === p) return;
     last = p;
-    // Both images must share the exact crop before the homepage type fades in.
     const travel = clamp(p / dockAt);
     framePhoto(travel);
     ladder.style.transform = `skewX(-17deg) translateY(${-p * 380}px)`;
     ladder.style.opacity = clamp(1 - p * 1.8);
     print.style.transform = `translateY(${(1 - travel) * 20}%)`;
+    // Swap both layers together so the ladder never shows through the phone.
+    if (box.mobile) {
+      const docked = p >= dockAt;
+      device.style.opacity = docked ? 1 : 0;
+      backdrop.style.opacity = docked ? 0 : 1;
+      return;
+    }
     device.style.opacity = clamp((travel - .72) / .28);
     backdrop.style.opacity = clamp((1 - p) / (1 - dockAt));
   }
