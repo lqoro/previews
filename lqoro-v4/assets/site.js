@@ -16,15 +16,33 @@
   cv.width = FW; cv.height = FH;
   const imgs = new Array(NF); let lastKey = -1;
   const ok = i => { const im = imgs[i]; return im && im.complete && im.naturalWidth > 0; };
-  function load() {
-    const order = [], seen = new Set();
-    for (const step of [8, 4, 2, 1]) for (let i = 0; i < NF; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
+  // Coarse pass (every 8th frame, ~0.3 MB) loads now; finer passes wait until the page is idle or the visitor scrolls.
+  // With Save-Data on, stop after every 4th frame.
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  function queue(steps) {
+    const order = [];
+    for (const step of steps) for (let i = 0; i < NF; i += step) if (!imgs[i] && !order.includes(i)) order.push(i);
+    return order;
+  }
+  function run(order, par) {
     let n = 0; const next = () => {
+      while (n < order.length && imgs[order[n]]) n++;
       if (n >= order.length) return; const i = order[n++], im = new Image(); im.decoding = 'async';
       im.onload = im.onerror = () => { lastKey = -1; requestAnimationFrame(paint); next(); };
       im.src = `assets/fly/f${String(i).padStart(3, '0')}.webp`; imgs[i] = im;
     };
-    for (let k = 0; k < 6; k++) next();
+    for (let k = 0; k < par; k++) next();
+  }
+  let fineStarted = false;
+  function fine() {
+    if (fineStarted) return; fineStarted = true;
+    run(queue(saveData ? [4] : [4, 2, 1]), 4);
+  }
+  function load() {
+    run(queue([8]), 4);
+    const idle = window.requestIdleCallback || (f => setTimeout(f, 1200));
+    addEventListener('load', () => idle(fine, { timeout: 3000 }), { once: true });
+    addEventListener('scroll', fine, { once: true, passive: true });
   }
   function nearest(i) { for (let d = 0; d < NF; d++) { if (i - d >= 0 && ok(i - d)) return i - d; if (i + d < NF && ok(i + d)) return i + d; } return -1; }
   function frame(i, alpha) {

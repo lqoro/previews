@@ -21,7 +21,7 @@ em{font-style:normal;color:var(--or)}
 
 /* bar */
 .bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:16px var(--pad);
-  background:linear-gradient(#0b0f12d9,#0b0f1200);font-weight:500}
+  background:#0b0f12b8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14;font-weight:500}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px/1 var(--disp);font-stretch:118%;letter-spacing:-.01em}
 .mark svg{color:var(--or)}
 .bar nav{display:flex;gap:24px;margin-left:auto;font-size:14px}
@@ -39,7 +39,7 @@ em{font-style:normal;color:var(--or)}
 :focus-visible{outline:2px solid var(--or);outline-offset:3px}
 
 /* 1. flight */
-.fly{height:520vh;position:relative}
+.fly{height:430vh;position:relative}
 .fly-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#1a1f22}
 #fly-canvas,.fly-still{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   width:max(100vw,calc(100svh*16/9));height:max(100svh,calc(100vw*9/16));object-fit:cover}
@@ -140,8 +140,8 @@ em{font-style:normal;color:var(--or)}
 
 /* phone layout */
 @media (max-width:820px){
-  .bar{gap:12px;padding:12px 16px}.bar nav{display:none}.bar-call{margin-left:auto;font-size:13px;padding:8px 12px}
-  .fly{height:440vh}
+  .bar{gap:12px;padding:12px 16px}.bar nav{display:none}.bar-call{margin-left:auto;font-size:13px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center}
+  .fly{height:380vh}
   .fly-shade{background:linear-gradient(#0b0f1200 25%,#0b0f12e0 78%)}
   .beat{left:20px;right:20px;width:auto;bottom:96px}
   .beat h1{font-size:clamp(40px,11.5vw,60px)}
@@ -158,3 +158,9 @@ em{font-style:normal;color:var(--or)}
   .cue{bottom:84px}
   .beat{bottom:150px}
 }
+
+/* AI labels (review 2026-12-12) */
+.ai-tag{position:absolute;right:var(--pad);top:84px;z-index:3;margin:0;font:500 12px/1.2 var(--body);letter-spacing:.04em;color:#f3efe8d9;background:#0b0f1299;border:1px solid #ffffff26;border-radius:999px;padding:7px 12px}
+.ai-note{margin-top:14px;font-size:14px;color:var(--dim)}
+.b3 .acts{margin-top:22px}
+@media (max-width:820px){.ai-tag{top:72px;right:16px;font-size:11px}}
