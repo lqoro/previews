@@ -221,7 +221,7 @@
     var fx = lerp(FX0, FX1, easeInOut(t));
     var lo = loaded(Math.floor(f), -1), hi = loaded(Math.ceil(f), 1);
     // One closest loaded frame at full opacity: any blend of two sharp frames reads as a ghost.
-    var k = lo < 0 ? hi : hi < 0 ? lo : (f - lo <= hi - f ? lo : hi);
+    var k = lo >= 0 ? lo : hi;   // never show a frame ahead of the scroll, so loading more frames can't jump backward
     var A = k >= 0 ? frames[k] : (still.complete ? still : null);
     if (!A) return false;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -315,7 +315,7 @@
     if (done !== lastDone) { lastDone = done; build.classList.toggle('is-done', done); }
 
     // Nav: transparent over the film, solid once the phone takes over.
-    setTone(v > F + 0.3 * N ? 'light' : 'dark');
+    setTone(v > F ? 'light' : 'dark');   // solid bar as soon as the picture starts narrowing
     setDock(v > 0.26);
   }
 
@@ -327,6 +327,11 @@
   }
   function setTone(t) { if (t !== lastTone) { lastTone = t; nav.setAttribute('data-tone', t); } }
   function setDock(show) { if (show !== lastDock) { lastDock = show; dock.classList.toggle('is-hidden', !show); nav.classList.toggle('has-cta', show); } }
+  // The closing section has its own Text and Call buttons: step the dock aside while they are on screen.
+  var closeActs = $('.close__actions');
+  if (closeActs && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { dock.classList.toggle('is-near', es[0].isIntersecting); }, { rootMargin: '0px 0px 120px 0px' }).observe(closeActs.parentNode);
+  }
 
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 

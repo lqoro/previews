@@ -382,6 +382,7 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .dock { display: none; }
 @media (max-width: 899px) {
   body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .foot { margin-bottom: calc(-80px - env(safe-area-inset-bottom)); padding-bottom: calc(48px + 80px + env(safe-area-inset-bottom)); }
   .dock {
     display: grid; grid-template-columns: 1fr 2fr; gap: 8px;
@@ -390,7 +391,7 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
     background: var(--bar); box-shadow: 0 -1px 0 var(--line); /* taste-skill-ignore: sticky bar edge */
     transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), visibility 0.35s;
   }
-  .js .dock.is-hidden, .dock.is-away { transform: translateY(110%); opacity: 0; pointer-events: none; visibility: hidden; }
+  .js .dock.is-hidden, .dock.is-away, .dock.is-near { transform: translateY(110%); opacity: 0; pointer-events: none; visibility: hidden; }
   .dock__btn { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 52px; border-radius: 14px; font-weight: 600; font-size: 16px; text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .dock__btn svg { width: 18px; height: 18px; }
   .dock__btn--call { background: var(--fill); color: var(--label); }
