@@ -1,0 +1,45 @@
+// 3 Pillars Mechanical: brick side yard on a Fort Worth bungalow street, late morning. Raspberry #d4145a lands on the unit cabinet, mint on the line set cover.
+const q = new URLSearchParams(location.search);
+export const config = {
+  model: new URL('../models/hvac_condenser.glb.js', import.meta.url).href,
+  sky: 'img/sky.webp',
+  skyMode: 'far', skyRot: +(q.get('rot') ?? 2.0), skyBlur: 0.004,
+  textures: {
+    brick: { src: 'img/tex/tex-brick.webp', scale: 1.6, nstr: 5, rough: 0.9, filter: 'saturate(0.9) brightness(0.92)' },
+    concrete: { src: 'img/tex/tex-concrete.webp', scale: 1.0, nstr: 3, rough: 0.88, color: 0xded9cf },
+    grass: { src: 'img/tex/tex-grass.webp', scale: 2.0, nstr: 3, rough: 0.95, color: 0xffffff, filter: 'saturate(0.42) brightness(1.2) hue-rotate(10deg)' },
+    leaves: { src: 'img/tex/tex-grass.webp', scale: 0.5, nstr: 9, rough: 0.85, color: 0x466a3a, nscale: 2.5 },
+  },
+  materials: [
+    [/wall_mortar/, { color: 0xbab3a6, roughness: 0.95 }],
+    [/wall_brick/, 'brick'],
+    [/^pad/, 'concrete'],
+    [/gravel/, { color: 0xa39d92, roughness: 0.95 }],
+    [/leaves|shrub/, 'leaves'],
+    [/garden_hose/, { color: 0x2fcaa0, roughness: 0.6 }],
+    [/soffit|fascia/, { color: 0x2a1220, roughness: 0.55 }],
+    [/window_1_glass/, { color: 0x9ab8d2, roughness: 0.06, metalness: 0.85 }],
+    [/window_1 /, { color: 0xf1ece2, roughness: 0.6 }],
+    [/condenser_corner/, { color: 0x1d0a16, roughness: 0.4, metalness: 0.35 }],
+    [/service_panel/, { color: 0x8ef0cf, roughness: 0.4, metalness: 0.3 }],
+    [/condenser_(base|top)/, { color: 0xd4145a, roughness: 0.34, metalness: 0.4 }],
+    [/lineset_cover/, { color: 0x8ef0cf, roughness: 0.4, metalness: 0.2 }],
+  ],
+  // pad and gravel, the unit goes together, line set, disconnect and whip, power on
+  steps: [
+    [/^pad$/, 0.02, 0.12, -1], [/^gravel_bed/, 0.07, 0.17, -1],
+    [/^condenser_base/, 0.19, 0.25, 1], [/^condenser_corner_/, 0.23, 0.31, 1], [/^compressor/, 0.29, 0.34, 1],
+    [/^condenser_coil_/, 0.32, 0.41, 1], [/^condenser_grille_/, 0.38, 0.45, 1], [/^condenser_top/, 0.42, 0.47, 1],
+    [/^fan_blade/, 0.45, 0.49, 1], [/^fan_grille/, 0.47, 0.51, 1], [/^service_panel/, 0.49, 0.53, 1],
+    [/^lineset_(liquid|suction)/, 0.54, 0.62, 1], [/^lineset_cover/, 0.60, 0.66, 1], [/^lineset_clamp_/, 0.64, 0.70, 1],
+    [/^disconnect_box/, 0.71, 0.76, 1], [/^conduit/, 0.75, 0.80, 1], [/^whip/, 0.79, 0.84, 1],
+  ],
+  spin: { name: /^fan_blade/, from: 0.88, rps: 1.2 },
+  coolSun: { color: 0xe8f2ff, from: 0.86, to: 1.0 }, coolExp: 0.06,
+  dusk: null, lamps: [],
+  focus: [0.0, 1.7, -0.1], focusEnd: [0.0, 1.45, 0.0], fitW: 8.5, fitWPhone: 9.6, lawn: { key: 'grass', radius: 75, tint: 0xeee6c2 },
+  sun: { color: 0xffeacb, intensity: 3.3, pos: [-9, 11, 10] },
+  exposure: 1.7, envIntensity: 1.35, domeLevel: 1.5,
+  cam: { flip: true, a0: 0.55, a1: -0.1, heroA: -0.12, radEnd: 0.96, elevHero: 0.09, elevBuild: 0.2, elevEnd: 0.3, fovDesk: 32, fovPhone: 44, shareDesk: 0.55, sharePhone: 1.2, offsetPhone: 0.22 },
+  camPhone: { a0: 0.38, a1: -0.08, heroA: -0.08, radEnd: 0.98, offsetPhone: 0.31 },
+};

@@ -1,0 +1,65 @@
+// Max Quality Plumbing & Drain: ChatGPT plumbing_water_heater.glb (garage-corner cut-away) in the sky-interior-garage
+// panorama. Old tank slides out, platform and pan, new gas heater (cold-cyan jacket), gas and vent, supply lines, T&P and straps, pilot lit.
+const PH = innerWidth <= 860 || matchMedia('(pointer: coarse)').matches;
+const Q = new URLSearchParams(location.search);
+const q = (k, d) => (Q.has(k) ? +Q.get(k) : d);
+
+export const config = {
+  model: new URL('../models/plumbing_water_heater.glb.js', import.meta.url).href,
+  sky: 'img/sky.webp',
+  skyRot: q('rot', 0.0),
+  skyMode: 'far',
+  skyBlur: 0.02,
+  textures: {
+    concrete: { src: 'img/tex/tex-concrete.webp', scale: 1.4, nstr: 2.5, rough: 0.8, color: 0xc9d3da },
+  },
+  materials: [
+    [/^heater_burner_door/, 'glow'],
+    [/^old_heater/, { color: 0x7d8387, roughness: 0.72, metalness: 0.35 }],
+    [/^new_heater_label/, { color: 0xe11d48, roughness: 0.4 }],
+    [/^new_heater/, { color: 0x2fa8e6, roughness: 0.26, metalness: 0.45 }],
+    [/^expansion_tank/, { color: 0xe11d48, roughness: 0.32, metalness: 0.3 }],
+    [/^floor_slab/, 'concrete'],
+    [/^wall_back/, { color: 0xe3ecf3, roughness: 0.8 }],
+    [/^wall_side/, { color: 0xd5e2ec, roughness: 0.8 }],
+    [/^baseboard/, { color: 0x13314e, roughness: 0.6 }],
+    [/^(platform|shelf)/, { color: 0x13314e, roughness: 0.6 }],
+  ],
+  steps: [
+    [/^(platform|drain_pan|pan_drain_line)/, 0.17, 0.30, 1],
+    [/^(new_heater|heater_burner_door)/, 0.27, 0.46, 1],
+    [/^(gas_control_valve|gas_line|flex_gas_connector)/, 0.44, 0.56, 1],
+    [/^vent_pipe_/, 0.52, 0.64, 1],
+    [/^(cold_supply|hot_supply|pex_line_)/, 0.60, 0.74, 1],
+    [/^pipe_strap_/, 0.70, 0.78, 1],
+    [/^(tp_valve|tp_discharge|expansion_tank)/, 0.74, 0.85, 1],
+    [/^seismic_strap_/, 0.84, 0.90, 1],
+  ],
+  exits: [[/^old_heater/, 0.07, 0.2, [4.6, 0, 0.6]]],
+  dusk: [0.9, 0.99],
+  duskK: 0.3,
+  glowBase: 0x6b7c88,
+  lamps: [[0.2, 2.3, 0.8]],
+  focus: [q('fx', 0), q('fy', 1.2), q('fz', 0)],
+  fitW: q('fit', 4.1),
+  fitWPhone: q('fitp', 4.4),
+  lawn: null,
+  sun: { color: 0xfff1de, intensity: 2.2, pos: [5, 9, 7] },
+  exposure: 1.1,
+  envIntensity: 1.1,
+  domeLevel: 1.0,
+  cam: {
+    flip: true,
+    a0: 0.05,
+    a1: 0.6,
+    heroA: 0.1,
+    elevHero: 0.12,
+    elevBuild: 0.2,
+    elevEnd: 0.1,
+    fovDesk: 32,
+    fovPhone: 44,
+    shareDesk: 0.55,
+    sharePhone: 1.05,
+    offsetPhone: 0.2,
+  },
+};
