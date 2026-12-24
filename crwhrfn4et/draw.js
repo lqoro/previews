@@ -1,0 +1,69 @@
+export const W=900,H=1125,VIEWS=72,COUNT=288;const LAMP=[2.6,2.25,1.84,1.55,1.35,1.19,1.06,.96,.89,.84,.8,.78,.77];const CORNERS=`#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0, 1); }`;const PAINT=`#version 300 es
+precision highp float; precision highp int;
+out vec4 color;
+uniform sampler2D near, far, knit, art0, art1, detail;
+uniform float between, night, pale, cloth, prints, sharp, edges;
+uniform vec3 cam; uniform vec2 size, edge; uniform float lamp[13];
+uniform vec4 zone; uniform vec3 zoned; 
+uniform vec4 place[2], cut[2]; uniform vec2 area[2]; 
+const vec2 FRAME = vec2(${W}., ${H}.);
+vec4 smoothly(sampler2D t, vec2 p) { 
+  p -= .5; vec2 f = fract(p), i = p - f, g = 1. - f;
+  vec2 a = g * g * g / 6., d = f * f * f / 6., b = (4. - 6. * f * f + 3. * f * f * f) / 6., c = 1. - a - b - d;
+  vec2 s = a + b, e = c + d, l = (i - .5 + b / s) / FRAME, r = (i + 1.5 + d / e) / FRAME;
+  return s.y * (s.x * texture(t, l) + e.x * texture(t, vec2(r.x, l.y))) + e.y * (s.x * texture(t, vec2(l.x, r.y)) + e.x * texture(t, r));
+}
+vec4 cloths(vec2 p) {
+  if (sharp > 0.) return mix(smoothly(near, p), smoothly(far, p), between);
+  return mix(texture(near, p / FRAME), texture(far, p / FRAME), between);
+}
+float softly(sampler2D t, vec2 p) { 
+  float s = 0.; for (int i = 0; i < 9; i++) { ivec2 o = ivec2(i % 3, i / 3) - 1; s += textureLod(t, (p + vec2(o) * 4.) / FRAME, 2.).a * float((2 - abs(o.x)) * (2 - abs(o.y))); }
+  return s / 16.;
+}
+float light(vec3 c) { return dot(c, vec3(.299, .587, .114)); }
+float gain(float x) { float p = clamp((x - edge.x) / edge.y, 0., 1.) * 12.; int i = min(int(p), 11); return mix(lamp[i], lamp[i + 1], p - float(i)); }
+vec4 printed(sampler2D art, vec2 uv, vec2 dx, vec2 dy) { 
+  if (any(lessThan(uv, vec2(-.01))) || any(greaterThan(uv, vec2(1.01)))) return vec4(0);
+  vec4 s = vec4(0);
+  for (int i = 0; i < 4; i++) { vec2 o = vec2[4](vec2(-.125, -.375), vec2(.375, -.125), vec2(.125, .375), vec2(-.375, .125))[i]; s += textureGrad(art, uv + o.x * dx + o.y * dy, dx * .6, dy * .6); }
+  return s / 4.;
+}
+void main() {
+  vec2 p = (vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) - size / 2.) / cam.z + cam.xy;
+  vec4 c = cloths(p);
+  if (edges > 0. && between > .002 && between < .998) { 
+    vec2 q = p / FRAME; float one = texture(near, q).a, two = texture(far, q).a;
+    if (abs(one - two) > .03) { float s = mix(softly(near, p), softly(far, p), between); c = vec4(c.rgb / max(c.a, .01), 1) * clamp((s - .5) * 14. * cam.z + .5, 0., 1.); }
+  }
+  float a = c.a, fine = smoothstep(1.4, 2.6, cam.z);
+  if (a < .004) { color = vec4(0); return; }
+  vec3 rgb = c.rgb / a;
+  a = clamp((a - .5) * mix(1., 3.2, fine) + .5, 0., 1.);
+  if (pale < .5) rgb = mix(vec3(light(rgb)), rgb, mix(1., .3, fine)); 
+  float soft = light(rgb), n = 1.; 
+  if (prints > 0.) { vec4 q = vec4(0); for (int i = 0; i < 4; i++) q += texture(near, (p + vec2[4](vec2(6, 0), vec2(-6, 0), vec2(0, 6), vec2(0, -6))[i]) / FRAME); soft = mix(soft, light(q.rgb / max(q.a, .01)), .8); }
+  if (fine > 0.) { 
+    float k = (p.x - place[0].x) / place[0].w, u = abs(k) < .9 ? asin(k) : sign(k) * (1.1198 + (abs(k) - .9) * 2.294);
+    n = mix(1., texture(knit, vec2((u - place[0].z) * place[0].w, p.y) / 76.923).r * 2.3182, fine);
+    if (zoned.z > 0.) { vec2 q = (p - zoned.xy - zone.xy) / zone.zw; if (all(greaterThan(q, vec2(0))) && all(lessThan(q, vec2(1)))) n = mix(n, texture(detail, q).r * 2.3182, zoned.z * smoothstep(.3, .44, q.y)); }
+    rgb *= mix(1., n, pale > .5 ? .35 : .95);
+  }
+  float side = clamp((p.x - edge.x) / edge.y, 0., 1.), lit = mix(1., pale > .5 ? mix(1., .44, smoothstep(.1, .95, side)) : gain(p.x), night);
+  for (int i = 0; i < 2; i++) {
+    if (float(i) >= prints) break;
+    float r = place[i].w, k = clamp((p.x - place[i].x) / r, -.999, .999);
+    vec2 uv = vec2((r * (asin(k) - place[i].z)) / area[i].x + .5, (p.y - place[i].y) / area[i].y);
+    vec2 dx = vec2(1. / (sqrt(1. - k * k) * area[i].x * cam.z), 0), dy = vec2(0, 1. / (area[i].y * cam.z));
+    if (cut[i].z <= 0.) continue;
+    vec4 s = i == 0 ? printed(art0, uv, dx, dy) : printed(art1, uv, dx, dy);
+    if (s.a <= .002) continue;
+    float day = soft / lit, shade = pale > .5 ? clamp(day / cloth, .7, 1.05) : clamp(.88 + (day - cloth) * 2.8333, .62, 1.08);
+    vec3 ink = s.rgb / s.a * shade * mix(1., clamp(n, .62, 1.32), .42);
+    ink *= mix(1., pale > .5 ? mix(1., .44, smoothstep(.1, .95, side)) : mix(1., .8, side), night);
+    float cover = s.a * .965 * cut[i].z * smoothstep(0., 22.5, p.x - cut[i].x) * smoothstep(0., 22.5, cut[i].y - p.x);
+    rgb = mix(rgb, ink, cover);
+  }
+  color = vec4(clamp(rgb, 0., 1.) * a, a);
+}`;const wrap=(i,n)=>(i%n+n)%n;export const mix=(a,b,t)=>a+(b-a)*t;const picture=async(url,priority="auto")=>{const r=await fetch(url,{priority});if(!r.ok)throw new Error(`${r.status} ${url}`);return createImageBitmap(await r.blob(),{premultiplyAlpha:"premultiply"})};export function placeAt(print,at){const t=wrap(at,COUNT)/(COUNT/VIEWS),i=Math.floor(t)%VIEWS,a=print.at[i],b=print.at[(i+1)%VIEWS],f=t-Math.floor(t);if(!a||!b)return null;return a.map((v,n)=>mix(v,b[n],f))}export class Drawer{cloths=new Map;arts=new Map;lost=false;constructor(canvas,keep=10,edges=false){this.canvas=canvas;this.keep=keep;this.edges=edges;this.gl=canvas.getContext("webgl2",{alpha:true,antialias:false,depth:false,stencil:false,powerPreference:"high-performance"});if(!this.gl)return;canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();this.lost=true});canvas.addEventListener("webglcontextrestored",()=>{this.cloths.clear();this.arts.clear();this.setUp();this.lost=false;this.fresh=true});try{this.setUp()}catch(e){console.error(e);this.gl=null}}setUp(){const{gl}=this,program=this.program=gl.createProgram();for(const[kind,text]of[[gl.VERTEX_SHADER,CORNERS],[gl.FRAGMENT_SHADER,PAINT]]){const s=gl.createShader(kind);gl.shaderSource(s,text);gl.compileShader(s);gl.attachShader(program,s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)&&!gl.isContextLost())throw new Error(gl.getShaderInfoLog(s))}gl.linkProgram(program);gl.useProgram(program);gl.bindVertexArray(gl.createVertexArray());this.at={};for(let i=0,n=gl.getProgramParameter(program,gl.ACTIVE_UNIFORMS);i<n;i++){const{name}=gl.getActiveUniform(program,i);this.at[name.replace("[0]","")]=gl.getUniformLocation(program,name)}["near","far","knit","art0","art1","detail"].forEach((name,i)=>gl.uniform1i(this.at[name],i));gl.uniform1fv(this.at.lamp,LAMP);this.empty=this.texture(new ImageData(1,1));this.knit=this.plain=this.texture(new ImageData(new Uint8ClampedArray([110,110,110,255]),1,1));if(this.woven){this.woven=false;this.weave()}}weave(){if(this.woven)return;this.woven=true;picture("img/knit.webp").then(p=>{this.knit=this.texture(p,true,true);this.fresh=true},()=>{this.woven=false})}texture(pic,small=false,repeat=false){const{gl}=this,t=gl.createTexture(),side=repeat?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pic);for(const[k,v]of[[gl.TEXTURE_WRAP_S,side],[gl.TEXTURE_WRAP_T,side],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_MIN_FILTER,small?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);if(small)gl.generateMipmap(gl.TEXTURE_2D);return t}art(url,first){if(!this.arts.has(url)){this.arts.set(url,null);picture(url,first?"high":"auto").then(p=>{if(!this.arts.has(url))return p.close();const most=this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE);this.arts.set(url,p.width>most||p.height>most?false:this.texture(p,true));p.close();this.fresh=true},()=>setTimeout(()=>{this.arts.delete(url);this.fresh=true},2e3))}return this.arts.get(url)}keepArt(folder){for(const[url,t]of this.arts)if(!url.startsWith(folder)){if(t)this.gl.deleteTexture(t);this.arts.delete(url)}}cloth(key,pic){let t=this.cloths.get(key);if(t)this.cloths.delete(key);else if(pic)t=this.texture(pic,this.edges);else return null;this.cloths.set(key,t);if(this.cloths.size>this.keep){const[old,tex]=this.cloths.entries().next().value;this.gl.deleteTexture(tex);this.cloths.delete(old)}return t}draw({near,far,between,cam,night,pale,cloth,edge,prints,zone,weave}){const{gl,at,canvas}=this;if(this.lost)return;gl.viewport(0,0,canvas.width,canvas.height);[near,far??near,weave===false?this.plain:this.knit,prints[0]?.tex??this.empty,prints[1]?.tex??this.empty,zone?.tex??this.empty].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});const place=[W/2,0,0,312.5,W/2,0,0,312.5],cut=[0,W,0,0,0,W,0,0],area=[1,1,1,1];prints.forEach(({wide,high,radius,now},i)=>{place.splice(i*4,4,now[0],now[1],now[2]*Math.PI/180,radius);cut.splice(i*4,3,now[3],now[4],now[5]);area.splice(i*2,2,wide,high)});gl.uniform4fv(at.place,place);gl.uniform4fv(at.cut,cut);gl.uniform2fv(at.area,area);gl.uniform4fv(at.zone,zone?.box??[0,0,1,1]);gl.uniform3fv(at.zoned,zone?.tex?zone.now:[0,0,0]);gl.uniform1f(at.prints,prints.length);gl.uniform1f(at.between,far?between:0);gl.uniform1f(at.sharp,cam.z>1.7?1:0);gl.uniform1f(at.edges,this.edges?1:0);gl.uniform1f(at.night,night?1:0);gl.uniform1f(at.pale,pale?1:0);gl.uniform1f(at.cloth,cloth/255);gl.uniform3f(at.cam,cam.x,cam.y,cam.z);gl.uniform2f(at.size,canvas.width,canvas.height);gl.uniform2fv(at.edge,edge);gl.drawArrays(gl.TRIANGLES,0,3)}}

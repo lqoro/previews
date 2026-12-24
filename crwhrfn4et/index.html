@@ -6,6 +6,7 @@
 <link rel="icon" href="kit/LQC-2-refined-small-black.svg" type="image/svg+xml" media="(prefers-color-scheme: light)"><link rel="icon" href="kit/LQC-2-refined-small-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <script src="mode.js"></script>
 <link rel="preload" href="kit/DMMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="modulepreload" href="draw.js"><link rel="modulepreload" href="turn.js"><link rel="modulepreload" href="path.js"><link rel="modulepreload" href="look.js"><link rel="modulepreload" href="assembly.js"><link rel="modulepreload" href="turns/hoodie/place.js"><link rel="modulepreload" href="turns/consejo/place.js"><link rel="modulepreload" href="turns/tee/place.js"><link rel="modulepreload" href="turns/cap/place.js">
 <link rel="stylesheet" href="a.css">
 </head>
 <body>
@@ -16,21 +17,21 @@
 <main>
 <div class="room">
   <h1 class="unseen">LQC, design preview</h1>
+  <a class="g" href="#hoodie"><i class="pic"><img class="light" src="img/hoodie.webp" width="900" height="1125" loading="lazy" alt=""><img class="dark" src="img/hoodie-night.webp" width="900" height="1125" loading="lazy" alt=""></i><span>Crescent Bird hoodie</span></a>
   <a class="g" href="#consejo"><i class="pic"><img class="light" src="img/consejo.webp" width="900" height="1125" loading="lazy" alt=""><img class="dark" src="img/consejo-night.webp" width="900" height="1125" loading="lazy" alt=""></i><span>Consejo tee</span></a>
-  <a class="g" href="#cap"><i class="pic"><img class="light" src="turns/cap/s/000.webp" width="400" height="500" loading="lazy" alt=""><img class="dark" src="turns/cap/ns/000.webp" width="400" height="500" loading="lazy" alt=""></i><span>Half Asleep cap</span></a>
-  <a class="g" href="#hoodie"><i class="pic"><img class="light" src="turns/hoodie/s/000.webp" width="400" height="500" loading="lazy" alt=""><img class="dark" src="turns/hoodie/ns/000.webp" width="400" height="500" loading="lazy" alt=""></i><span>Crescent Bird hoodie</span></a>
+  <a class="g" href="#tee"><i class="pic"><img class="light" src="img/tee.webp" width="900" height="1125" loading="lazy" alt=""><img class="dark" src="img/tee-night.webp" width="900" height="1125" loading="lazy" alt=""></i><span>Dark gray tee</span></a>
+  <a class="g" href="#cap"><i class="pic"><img class="light" src="img/cap.webp" width="900" height="1125" loading="lazy" alt=""><img class="dark" src="img/cap-night.webp" width="900" height="1125" loading="lazy" alt=""></i><span>Half Asleep cap</span></a>
   <a class="g" href="#perch"><i class="pic"><img class="light" src="img/perch.webp" width="453" height="1083" loading="lazy" alt=""><img class="dark" src="img/perch-night.webp" width="453" height="1083" loading="lazy" alt=""></i><span>Perch long sleeve</span></a>
   <a class="g" href="#longq"><i class="pic"><img class="light" src="img/longq.webp" width="924" height="1036" loading="lazy" alt=""><img class="dark" src="img/longq-night.webp" width="924" height="1036" loading="lazy" alt=""></i><span>Long Q crewneck</span></a>
-  <a class="g" href="#tee"><i class="pic"><img class="light" src="turns/tee/s/000.webp" width="400" height="500" loading="lazy" alt=""><img class="dark" src="turns/tee/ns/000.webp" width="400" height="500" loading="lazy" alt=""></i><span>Dark gray tee</span></a>
 </div>
 <nav class="sheet" aria-label="Pieces" hidden></nav>
 <section class="one" aria-labelledby="name" hidden>
-  <div class="hold"><div class="track"><div class="view"><i class="pic"></i><canvas class="close" aria-hidden="true" hidden></canvas></div></div></div>
+  <div class="hold"><i class="pic"></i><canvas class="near" aria-hidden="true"></canvas></div>
   <div class="marks" role="group" aria-label="Views" hidden></div>
   <h2 id="name"></h2><p class="unseen words"></p>
   <div class="buy">
     <button class="plus" aria-label="Select size" aria-expanded="false" aria-controls="panel"></button>
-    <p class="hint">Drag to turn</p>
+    <p class="hint">Swipe to look closer</p>
     <div id="panel" hidden>
       <div class="bar"><button class="alt" aria-label="Show S M L" aria-pressed="false">?</button><b>Select size</b><button class="shut" aria-label="Close sizes"></button></div>
       <div class="sizes" role="group" aria-label="Select size"></div>
