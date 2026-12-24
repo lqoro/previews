@@ -126,7 +126,7 @@ p { text-wrap: pretty; }
 .show-float .float-call { opacity: 1; transform: none; pointer-events: auto; }
 .show-float.float-yield .float-call { opacity: 0; transform: translateY(14px); pointer-events: none; }
 
-@media (max-width: 350px) { .mark-a { font-size: 17px; } .top-call { font-size: 13px; padding: 0 12px; } .top-call span { display: none; } .mark { padding: 0 12px; } }
+@media (max-width: 380px) { .mark-a { font-size: 17px; } .top-call { font-size: 13px; padding: 0 12px; } .top-call span { display: none; } .mark { padding: 0 12px; } }
 @media (max-width: 860px) {
   :root { --top-h: 48px; --banner-h: 42px; }
   .banner { min-height: var(--banner-h); }
