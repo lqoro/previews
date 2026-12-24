@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#f4f3f0">
+<title>LQC. Design preview</title>
+<link rel="icon" href="kit/LQC-2-refined-small-black.svg" type="image/svg+xml" media="(prefers-color-scheme: light)"><link rel="icon" href="kit/LQC-2-refined-small-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<script src="mode.js"></script>
+<link rel="preload" href="kit/DMMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="a.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#" aria-label="LQC home"><img class="light" src="kit/LQC-2-refined-small-black.svg" width="52" height="56" alt=""><img class="dark" src="kit/LQC-2-refined-small-white.svg" width="52" height="56" alt=""></a>
+  <button class="menu" aria-expanded="false">Shop</button>
+</header>
+<main>
+<div class="room">
+  <h1 class="unseen">LQC, design preview</h1>
+  <a class="g" href="#consejo"><i class="pic"><img class="light" src="img/consejo.webp" width="900" height="1125" loading="lazy" alt=""><img class="dark" src="img/consejo-night.webp" width="900" height="1125" loading="lazy" alt=""></i><span>Consejo tee</span></a>
+  <a class="g" href="#cap"><i class="pic"><img class="light" src="turns/cap/s/000.webp" width="400" height="500" loading="lazy" alt=""><img class="dark" src="turns/cap/ns/000.webp" width="400" height="500" loading="lazy" alt=""></i><span>Half Asleep cap</span></a>
+  <a class="g" href="#hoodie"><i class="pic"><img class="light" src="turns/hoodie/s/000.webp" width="400" height="500" loading="lazy" alt=""><img class="dark" src="turns/hoodie/ns/000.webp" width="400" height="500" loading="lazy" alt=""></i><span>Crescent Bird hoodie</span></a>
+  <a class="g" href="#perch"><i class="pic"><img class="light" src="img/perch.webp" width="453" height="1083" loading="lazy" alt=""><img class="dark" src="img/perch-night.webp" width="453" height="1083" loading="lazy" alt=""></i><span>Perch long sleeve</span></a>
+  <a class="g" href="#longq"><i class="pic"><img class="light" src="img/longq.webp" width="924" height="1036" loading="lazy" alt=""><img class="dark" src="img/longq-night.webp" width="924" height="1036" loading="lazy" alt=""></i><span>Long Q crewneck</span></a>
+  <a class="g" href="#tee"><i class="pic"><img class="light" src="turns/tee/s/000.webp" width="400" height="500" loading="lazy" alt=""><img class="dark" src="turns/tee/ns/000.webp" width="400" height="500" loading="lazy" alt=""></i><span>Dark gray tee</span></a>
+</div>
+<nav class="sheet" aria-label="Pieces" hidden></nav>
+<section class="one" aria-labelledby="name" hidden>
+  <div class="hold"><div class="track"><div class="view"><i class="pic"></i><canvas class="close" aria-hidden="true" hidden></canvas></div></div></div>
+  <div class="marks" role="group" aria-label="Views" hidden></div>
+  <h2 id="name"></h2><p class="unseen words"></p>
+  <div class="buy">
+    <button class="plus" aria-label="Select size" aria-expanded="false" aria-controls="panel"></button>
+    <p class="hint">Drag to turn</p>
+    <div id="panel" hidden>
+      <div class="bar"><button class="alt" aria-label="Show S M L" aria-pressed="false">?</button><b>Select size</b><button class="shut" aria-label="Close sizes"></button></div>
+      <div class="sizes" role="group" aria-label="Select size"></div>
+      <div class="more"><button class="info" aria-expanded="false" aria-controls="fact">Fabric</button></div>
+      <p id="fact" hidden></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><p>Design preview</p><button class="pause">Pause</button><button class="mode"></button></footer>
+<script type="module" src="a.js"></script>
+</body>
+</html>
