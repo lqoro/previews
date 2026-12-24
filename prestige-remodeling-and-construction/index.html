@@ -356,7 +356,8 @@ html.plan-on .rv.in{transform:none}
  window.addEventListener('resize',function(){layout();onScroll()});
  window.addEventListener('load',function(){layout();onScroll()});
  layout();onScroll();
- if(on&&'IntersectionObserver' in window){
+ if('IntersectionObserver' in window)[].forEach.call(document.querySelectorAll('.cp'),function(box){new IntersectionObserver(function(es){[].forEach.call(box.querySelectorAll('.gh'),function(el){el.style.animationPlayState=es[0].isIntersecting?'':'paused'})}).observe(box)});
+if(on&&'IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.15});
   $$('.rv').forEach(function(el){io.observe(el)});
  }else{$$('.rv').forEach(function(el){el.classList.add('in')})}

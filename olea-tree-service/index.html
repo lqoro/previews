@@ -265,7 +265,7 @@ h2{font:900 clamp(34px,9vw,58px)/1 var(--fd);letter-spacing:-.01em;margin-bottom
  }
  function frame(){
   raf=0; var y=scrollY;
-  root.style.setProperty('--sy',Math.min(y,vh));
+  hero.style.setProperty('--sy',Math.min(y,vh));
   var fq=faqEl.getBoundingClientRect();
   fcall.classList.toggle('on',y>actBottom-vh*.9 && y<closeTop-vh*.95 && !(fq.top<vh && fq.bottom>0));
   if(!pinned) return;
@@ -282,7 +282,7 @@ h2{font:900 clamp(34px,9vw,58px)/1 var(--fd);letter-spacing:-.01em;margin-bottom
  }
  function req(){ if(!raf) raf=requestAnimationFrame(frame); }
  addEventListener('scroll',req,{passive:true}); addEventListener('resize',layout);
- if(!rm) addEventListener('pointermove',function(e){root.style.setProperty('--px',((e.clientX/innerWidth-.5)*2).toFixed(3));root.style.setProperty('--py',((e.clientY/innerHeight-.5)*2).toFixed(3))},{passive:true});
+ if(!rm) addEventListener('pointermove',function(e){hero.style.setProperty('--px',((e.clientX/innerWidth-.5)*2).toFixed(3));hero.style.setProperty('--py',((e.clientY/innerHeight-.5)*2).toFixed(3))},{passive:true});
  layout(); addEventListener('load',layout);
  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout);
 })();

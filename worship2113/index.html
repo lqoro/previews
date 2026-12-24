@@ -688,7 +688,10 @@ h1, h2, h3 { font-family: var(--sc-font-display); font-weight: 400; letter-spaci
       maxX = (items.length - n) * step;
     }
     function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-    function frame() {
+    var kSeen='',kStill=0;addEventListener('load',function(){kSeen=''});
+function frame() {
+var k=sec.style.getPropertyValue('--sc-p')+'|'+innerWidth+'|'+step+'|'+maxX+'|'+gut;kStill=k===kSeen?kStill+1:0;kSeen=k;if(kStill>30){requestAnimationFrame(frame);return}
+
       var p = parseFloat(sec.style.getPropertyValue('--sc-p')) || 0;
       var s = Math.min(Math.max(p, 0), 1) * (pages - 1);
       var i = Math.floor(s), f = s - i;
@@ -705,6 +708,8 @@ h1, h2, h3 { font-family: var(--sc-font-display); font-weight: 400; letter-spaci
       requestAnimationFrame(frame);
     }
     layout(); addEventListener('resize', layout); requestAnimationFrame(frame);
+if('IntersectionObserver' in window)[].forEach.call(document.querySelectorAll('svg'),function(box){new IntersectionObserver(function(es){[].forEach.call(box.querySelectorAll('.swing'),function(el){el.style.animationPlayState=es[0].isIntersecting?'':'paused'})}).observe(box)});
+
   })();
 </script>
 </body>

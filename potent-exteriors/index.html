@@ -66,7 +66,7 @@ blockquote{margin:0}
 .roof__tilt{position:absolute;inset:0;transform:rotateX(36deg);transform-origin:50% 100%}
 .roof svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .hail{position:absolute;left:0;right:0;bottom:0;height:62%;overflow:hidden;pointer-events:none}
-.hail svg{position:absolute;left:0;top:0;width:100%;height:200%;max-width:none;animation:fall 7s linear infinite}
+.hail svg{will-change:transform;position:absolute;left:0;top:0;width:100%;height:200%;max-width:none;animation:fall 7s linear infinite}
 @keyframes fall{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 .gutter{position:absolute;left:0;right:0;bottom:-3vh;height:15vh}
 .gutter svg{width:100%;height:100%;max-width:none}
@@ -399,7 +399,7 @@ blockquote{margin:0}
   var fc=document.querySelector('.float-call'), drive=document.querySelector('.drive'), sweep=document.querySelector('.sweep');
   var c01=function(v){return v<0?0:v>1?1:v}, sm=function(t){t=c01(t);return t*t*(3-2*t)}, lerp=function(a,b,t){return a+(b-a)*t};
   function prog(sec){var r=sec.getBoundingClientRect(),vh=innerHeight,tr=Math.max(sec.offsetHeight-vh,1);return c01(-r.top/tr)}
-  var raf=0;
+  var raf=0,lastSplit='',splitEls=document.querySelectorAll('.divider,.half-l,.half-r');
   function frame(){
     raf=0; var vh=innerHeight, y=scrollY;
     var pp=prog(peak), phone=mob.matches;
@@ -411,7 +411,7 @@ blockquote{margin:0}
     cs.style.setProperty('--x',cx.toFixed(2)); cs.setAttribute('data-sc-verify-state',Math.round(cx));
     var pr=peak.getBoundingClientRect(), cr=close.getBoundingClientRect();
     var split = pr.top>vh*0.5 ? 50 : (pr.bottom>vh*0.5 ? px : (cr.top>vh*0.5 ? 12 : cx));
-    root.style.setProperty('--split',split.toFixed(2));
+    var s=split.toFixed(2);if(s!==lastSplit){lastSplit=s;[].forEach.call(splitEls,function(el){el.style.setProperty('--split',s)})}
     var inPeak = pr.top<vh*0.55 && pr.bottom>vh*0.45;
     div.classList.toggle('is-off', inPeak || cx<0.6 && cr.top<vh*0.5);
     div.classList.toggle('past-hero', y>hero.offsetHeight-vh*0.6);
@@ -422,6 +422,8 @@ blockquote{margin:0}
   }
   function req(){if(!raf)raf=requestAnimationFrame(frame)}
   addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); frame();
+if('IntersectionObserver' in window)[].forEach.call(document.querySelectorAll('.hail'),function(box){new IntersectionObserver(function(es){[].forEach.call(box.querySelectorAll('svg'),function(el){el.style.animationPlayState=es[0].isIntersecting?'':'paused'})}).observe(box)});
+
 })();
 </script>
 </body>

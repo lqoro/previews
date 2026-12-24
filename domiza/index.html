@@ -672,7 +672,8 @@ body { font-size: 1.0625rem; }
   }
   measure();
   window.addEventListener('resize', function () { measure(); paint(); });
-  (function loop() { paint(); requestAnimationFrame(loop); })();
+  var kSeen='',kStill=0;addEventListener('load',function(){kSeen=''});
+(function loop() { var k=coll.style.getPropertyValue('--sc-p')+'|'+innerWidth;kStill=k===kSeen?kStill+1:0;kSeen=k;if(kStill<=30)paint(); requestAnimationFrame(loop); })();
 
   // the index jumps to the scroll position where that object's card rests on the rail
   document.querySelectorAll('[data-jump]').forEach(function (a) {

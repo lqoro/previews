@@ -308,7 +308,10 @@ blockquote{margin:0}
   else {
     runAt(0);
     var last=-1;
-    (function loop(){
+    var kSeen='',kStill=0;addEventListener('load',function(){kSeen=''});
+(function loop(){
+var k=scrollY+'|'+innerWidth+'x'+innerHeight;kStill=k===kSeen?kStill+1:0;kSeen=k;if(kStill>30){requestAnimationFrame(loop);return}
+
       var hp=prog(hero);
       fence.style.scale=(1+hp*0.22).toFixed(4); fore.style.scale=(1+hp*0.42).toFixed(4); far.style.scale=(1+hp*0.06).toFixed(4);
       var p=prog(peak); var ft=24*clamp((p-0.04)/0.84);

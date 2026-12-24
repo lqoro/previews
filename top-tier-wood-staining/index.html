@@ -587,7 +587,10 @@ h1, h2, h3 { font-family: var(--sc-font-display); font-weight: 600; letter-spaci
     function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
     var qs = reduce ? [] : document.querySelectorAll('#coat .slot .q');
     var wash = document.getElementById('wash-strip'), washSec = document.getElementById('washed');
-    function frame() {
+    var kSeen='',kStill=0;addEventListener('load',function(){kSeen=''});
+function frame() {
+var k=peak.style.getPropertyValue('--sc-p')+'|'+scrollY+'|'+innerWidth+'x'+innerHeight;kStill=k===kSeen?kStill+1:0;kSeen=k;if(kStill>30){requestAnimationFrame(frame);return}
+
       var p = parseFloat(peak.style.getPropertyValue('--sc-p')) || 0;
       if (reduce) p = 1;
       var t = clamp(p / 0.8);

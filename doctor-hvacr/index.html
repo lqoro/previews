@@ -479,7 +479,10 @@ footer .mark { margin-top: 96px; }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cur = -1, shown = null;
   function ease(x) { return x * x * (3 - 2 * x); }
-  function tick() {
+  var kSeen='',kStill=0;addEventListener('load',function(){kSeen=''});
+function tick() {
+var k=story.style.getPropertyValue('--sc-p')+'|'+scrollY+'|'+innerWidth+'x'+innerHeight;kStill=k===kSeen?kStill+1:0;kSeen=k;if(kStill>30){requestAnimationFrame(tick);return}
+
     var p = parseFloat(story.style.getPropertyValue('--sc-p'));
     if (isNaN(p)) p = 0;
     var s = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
