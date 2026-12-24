@@ -142,7 +142,7 @@ p { text-wrap: pretty; }
   .faq details { grid-column: 1; }
   .faq h2 { grid-row: auto; }
   .close-img { aspect-ratio: 16 / 10; }
-  .close-num { font-size: clamp(2.2rem, 11.5vw, 3.6rem); }
+  .close-num { font-size: clamp(1.9rem, 10.4vw, 3.6rem); }
 }
 @media (max-width: 360px) { .top-call { font-size: 13px; padding: 9px 10px; } .mark-a { font-size: 21px; } .mark { padding: 8px 12px 7px; } }
 @media (max-width: 400px) { .hero h1 { font-size: 1.8rem; } .acts .btn { min-height: 44px; } }

@@ -138,7 +138,7 @@ p { text-wrap: pretty; }
   .foot { padding: 22px 110px calc(22px + env(safe-area-inset-bottom)) 16px; }
 }
 @media (max-width: 340px) { .mark-s { display: none; } }
-@media (max-width: 360px) { .mark { gap: 5px; } .mark-h { font-size: 17px; } .mark-s { font-size: 12.5px; } .top-call { font-size: 13px; padding: 9px 7px; } .top { gap: 6px; padding: 0 14px; } }
+@media (max-width: 380px) { .mark { gap: 5px; } .mark-h { font-size: 17px; } .mark-s { font-size: 12.5px; } .top-call { font-size: 13px; padding: 9px 7px; } .top { gap: 6px; padding: 0 14px; } }
 @media (max-width: 860px) and (max-height: 700px) { .hero-in { padding: 12px 16px 14px; } .hero h1 { font-size: 1.8rem; } .hero-rating { margin: 6px 0 10px; font-size: .95rem; } .acts { gap: 8px; } .acts .btn { min-height: 46px; font-size: 16px; } .card { padding: 34px 18px 14px; } .card h3 { font-size: 1.4rem; } .card blockquote p { font-size: .98rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media (prefers-reduced-motion: reduce) {
