@@ -104,7 +104,7 @@ export async function createStage(canvas, cfg, { phone, getState }) {
 
   const texKeys = Object.keys(C.textures || {});
   const [skyImg0, root, ...texImgs] = await Promise.all([img(C.sky), loadModel(C.model), ...texKeys.map((k) => img(C.textures[k].src))]);
-  const M = {}; texKeys.forEach((k, i) => { M[k] = pbr(texImgs[i], C.textures[k]); });
+  const M = {}; for (const [i, k] of texKeys.entries()) { M[k] = pbr(texImgs[i], C.textures[k]); await new Promise((next) => setTimeout(next)); } // smooth-1
 
   const skyImg = filtered(skyImg0, C.skyFilter);
   const sky = new THREE.Texture(skyImg); sky.mapping = THREE.EquirectangularReflectionMapping; sky.colorSpace = THREE.SRGBColorSpace; sky.needsUpdate = true;
@@ -163,7 +163,7 @@ export async function createStage(canvas, cfg, { phone, getState }) {
 
   const cam = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
   const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, cam));
-  if (!phone) { const ao = new GTAOPass(scene, cam, 2, 2); ao.blendIntensity = 0.85; ao.updateGtaoMaterial({ radius: 0.5, distanceExponent: 1.5, thickness: 1, scale: 1 }); composer.addPass(ao); }
+  const still = []; if (!phone) { const ao = new GTAOPass(scene, cam, 2, 2); ao.blendIntensity = 0.85; ao.updateGtaoMaterial({ radius: 0.5, distanceExponent: 1.5, thickness: 1, scale: 1 }); composer.addPass(ao); still.push(ao); }
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(2, 2), 0.5, 0.55, 0.85)); composer.addPass(new OutputPass());
 
   let W = 0, H = 0, fitD = 14;
@@ -201,12 +201,20 @@ export async function createStage(canvas, cfg, { phone, getState }) {
     const rad = fitD * (b > 0 ? lerp(1.0, 0.92, tb) : lerp(0.95, 1.0, lift));
     cam.position.set(fx0 + Math.sin(a) * rad * Math.cos(elev), rad * Math.sin(elev) + 1.0, fz0 + Math.cos(a) * rad * Math.cos(elev));
     cam.lookAt(fx0, fy0, fz0);
+    clearTimeout(sharpen);
+    for (const p of still) p.enabled = false;
     composer.render();
+    if (still.length) sharpen = setTimeout(() => { for (const p of still) p.enabled = true; composer.render(); }, 160);
   };
 
   let last = '';
-  const tick = () => { const s = getState(); const key = `${s.h.toFixed(4)}|${s.b.toFixed(4)}|${(s.px || 0).toFixed(3)}|${W}x${H}`; if (key !== last) { last = key; draw(s); } requestAnimationFrame(tick); };
+  let sharpen = 0, onScreen = true;
+  new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; }, { rootMargin: '25% 0px' }).observe(canvas);
+  const tick = () => { if (!onScreen) { requestAnimationFrame(tick); return; } const s = getState(); const key = `${s.h.toFixed(4)}|${s.b.toFixed(4)}|${(s.px || 0).toFixed(3)}|${W}x${H}`; if (key !== last) { last = key; draw(s); } requestAnimationFrame(tick); };
   resize(); addEventListener('resize', () => { resize(); last = ''; });
-  draw(getState()); requestAnimationFrame(tick);
+  renderer.setRenderTarget(composer.readBuffer); const ready = renderer.compileAsync(scene, cam); renderer.setRenderTarget(null); await ready;
+  draw(getState());
+  if (still.length) { clearTimeout(sharpen); for (const p of still) p.enabled = true; composer.render(); }
+  requestAnimationFrame(tick);
   return { draw, parts: parts.length, glow: glowCount };
 }
