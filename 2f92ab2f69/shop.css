@@ -38,35 +38,39 @@ main { flex: 1; display: flex; flex-direction: column; }
   .room { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; max-width: 1680px; width: 100%; margin: 0 auto; }
   .g .pic { aspect-ratio: 1; } .g .turnable > * { object-fit: cover; } .g .spin > * { width: 100%; margin: 0; }
 }
-.ship { text-align: center; padding: 4px var(--edge) 0; }
-.next { padding: 32px var(--edge) 40px; text-align: center; }
-.next div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; max-width: 720px; margin: 16px auto 0; } .next img { width: 100%; height: auto; }
 
 /* One piece: the garment, then what it is, then the cloth. */
 .one { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--edge) 48px; }
-.look { display: flex; flex-direction: column; align-items: center; min-width: 0; overflow-x: clip; }
-.hold { width: 100%; display: grid; place-items: center; touch-action: pan-y pinch-zoom; cursor: grab; } .hold:active { cursor: grabbing; }
-.hold .pic { width: min(100%, 46svh); min-width: 250px; } .hold .spin { margin: -2% 0; }
+.look { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+/* The stage is as wide as the phone. Its canvas shows the whole piece where the still picture was, then moves in. */
+.hold { position: relative; width: calc(100% + 2 * var(--edge)); display: grid; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; } .hold:active { cursor: grabbing; }
+.hold .pic { width: min(100% - 2 * var(--edge), 46svh); min-width: 250px; animation: none; }
+.near { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; } .live .near { opacity: 1; } .live .pic > * { opacity: 0; transition: none; }
+.hold:focus-visible { outline: 0; } .hold:focus-visible::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 2px solid var(--ink); }
 .marks { display: flex; } .marks button { display: grid; place-items: center; min-width: 48px; } .marks button::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .55; } .marks [aria-pressed=true]::before { height: 3px; opacity: 1; }
 .told { min-height: 1.45em; }
 .buy { text-align: center; margin: 20px auto 0; width: min(100%, 440px); } .buy h1 { font-size: clamp(16px, 4.8vw, 22px); } .price { margin-top: 4px; }
-.sizes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 16px; border: 1px solid var(--ink); } .sizes label { position: relative; display: grid; place-items: center; min-height: 48px; cursor: pointer; } .sizes label + label { border-left: 1px solid var(--line); }
-.sizes input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .sizes label:has(:checked) { background: var(--ink); color: var(--ground); } .sizes label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 1; }
+.pick { margin-top: 16px; } .pick span { margin-left: 1.5ch; }
+.sizes { display: grid; grid-template-columns: repeat(4, 1fr); } .sizes label { position: relative; display: grid; place-items: center; min-height: 48px; cursor: pointer; }
+.sizes input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .sizes:has(:checked) span { color: var(--quiet); } .sizes :checked + span { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; } .sizes label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
 .add { width: 100%; min-height: 48px; margin-top: 8px; background: var(--ink); color: var(--ground); } .add[aria-disabled] { background: none; color: var(--quiet); border: 1px solid var(--line); cursor: default; }
 .said { min-height: 1.45em; margin-top: 10px; } .said a, .link { text-decoration: underline; text-underline-offset: 5px; }
 
 .cloth { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--ink); }
 .weight { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .22em; font-size: clamp(66px, 23vw, 148px); line-height: .95; letter-spacing: -.03em; } .weight small { font-size: .3em; letter-spacing: -.02em; margin-left: .45em; } .weight .oz { margin-left: auto; }
-.feel { font-size: clamp(16px, 4.8vw, 22px); line-height: 1.35; margin-top: 14px; text-wrap: balance; } .what { margin-top: 10px; color: var(--quiet); text-transform: none; }
-.one h2 { margin-top: 36px; }
-dl { margin-top: 10px; border-top: 1px solid var(--line); } dl div { display: grid; grid-template-columns: 9.5ch minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } dt { color: var(--quiet); } dd { text-transform: none; }
-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; } th, td { font-weight: 400; padding: 10px 0 10px 4px; text-align: right; border-bottom: 1px solid var(--line); } th:first-child { text-align: left; padding-left: 0; color: var(--quiet); } thead th { border-top: 1px solid var(--line); }
+/* a few short lines, then folds that open on a tap */
+.lines { list-style: none; margin: 14px 0 0; } .lines, .verse { font-size: clamp(14px, 4.2vw, 18px); line-height: 1.6; }
+summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px; } summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; } [open] > summary::after { content: "\2212"; } details p { text-transform: none; }
+.cloth details:not(.verse) { border-bottom: 1px solid var(--line); } .cloth .lines + details:not(.verse), .verse + details { margin-top: 20px; border-top: 1px solid var(--line); } details > div { padding: 2px 0 18px; }
+.verse summary { justify-content: flex-start; gap: 1ch; min-height: 44px; margin-top: -7px; } .verse > div { padding: 0; font-size: var(--type); color: var(--quiet); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { font-weight: 400; padding: 10px 0 10px 4px; text-align: right; border-bottom: 1px solid var(--line); } th:first-child { text-align: left; padding-left: 0; color: var(--quiet); } 
 @media (max-width: 420px) { table { font-size: 12px; } }
 .note { margin-top: 10px; color: var(--quiet); text-transform: none; }
 @media (min-width: 901px) {
   .one { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; }
   .look { position: sticky; top: 0; height: min(100svh, 1000px); justify-content: center; align-self: start; margin-top: -80px; pointer-events: none; } .look > * { pointer-events: auto; }
-  .hold .pic { width: min(88%, 62svh); }
+  .hold { width: 100%; } .hold .pic { width: min(88%, 62svh); }
   .buy, .cloth { width: min(100%, 520px); margin-left: 0; margin-right: 0; } .buy { text-align: left; margin-top: 5vh; }
   .weight { font-size: clamp(90px, 9.4vw, 148px); }
 }

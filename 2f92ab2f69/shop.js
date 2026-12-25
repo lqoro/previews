@@ -1,9 +1,14 @@
 // LQC launch shop, design preview: a grid of garments, one page a piece, a bag that lives only in this tab. Checkout is off.
 import { PIECES } from './pieces.js';
 import { PRICES, DELIVERY } from './prices.js';
+import { SIZES } from './sizes.js';
 import { hoodie } from './spin.js';
+import { Flat } from './flat.js';
+import { Path } from './path.js';
+import { Look } from './look.js';
 
-const TURN = 24, REST = 4000, NEXT = { jacket: 'Black canvas jacket with a brown crescent panel', cardi: 'Pink button cardigan with a curved front', peplum: 'Cream ribbed top with a slanted ruffle hem' }, TITLE = document.title; // seconds for a full turn; how long the hoodie holds still after a touch
+const TURN = 24, TITLE = document.title; // seconds for a full turn of the hoodie
+const CALM = [{ name: 'Front', turn: 0 }, { name: 'Left sleeve', turn: 50 }, { name: 'Back', turn: 180 }, { name: 'Right sleeve', turn: 325 }]; // the hoodie's plain views when the device asks for less motion
 const $ = (q, from = document) => from.querySelector(q), main = $('main'), pause = $('.pause'), modeButton = $('.mode'), count = $('.bag span');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const money = (n) => `$${n}`;
@@ -17,67 +22,75 @@ let bag = [], paused = false;
 
 /* ---------- the hoodie: one canvas that moves between the grid and its own page ---------- */
 const canvas = el('canvas', { 'aria-hidden': 'true' });
-let draw = null, angle = 0, aim = null, held = 0, last = 0;
-hoodie(canvas).then((d) => { draw = d; }).catch((e) => console.warn('Still picture only:', e.message));
-const near = (to) => angle + ((to - angle + 540) % 360) - 180; // the short way round
+let gl = null, angle = 0, last = 0, look = null, close = () => {}; // look: the opened piece, if there is one
+hoodie(canvas).then((g) => { gl = g; }).catch((e) => console.warn('Still picture only:', e.message));
 requestAnimationFrame(function tick(now) {
   const dt = Math.min(now - last, 50) / 1000; last = now; requestAnimationFrame(tick);
-  if (!draw || !canvas.isConnected) return;
-  if (aim !== null) { angle += (aim - angle) * (calm.matches ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(aim - angle) < .1) { angle = aim; aim = null; held = now + REST; } } else if (!paused && !calm.matches && now > held) angle += dt * 360 / TURN;
-  canvas.parentNode.classList.toggle('live', draw(angle));
+  if (look) { look.tick(dt, now, paused); return; }
+  if (!gl || !canvas.isConnected) return;
+  if (!paused && !calm.matches) angle += dt * 360 / TURN;
+  canvas.parentNode.classList.toggle('live', gl.draw(angle));
 });
 
 /* ---------- pictures ---------- */
 const still = (id, side, set = {}) => el('img', { src: `img/${id}-${side}.webp`, width: 1000, height: 1250, alt: '', ...set });
-function picture(id, big) {
+function picture(id) {
   const p = PIECES[id];
-  if (p.spin) { const pic = el('div.pic.spin', { 'data-id': id }, el('img', { src: 'img/hoodie.webp', width: 1200, height: 1200, alt: '' }), canvas); return pic; }
-  const other = p.first === 'front' ? 'back' : 'front', on = still(id, p.first), off = still(id, other, big ? {} : { loading: 'lazy' }); on.className = 'on'; off.className = 'off';
+  if (p.spin) { const pic = el('div.pic.spin', { 'data-id': id }, el('img', { src: 'img/hoodie.webp', width: 1200, height: 1200, alt: '' })); return pic; }
+  const other = p.first === 'front' ? 'back' : 'front', on = still(id, p.first), off = still(id, other, { loading: 'lazy' }); on.className = 'on'; off.className = 'off';
   return el('div.pic.turnable', { 'data-id': id }, on, off);
 }
 
+/** A line that opens on a tap. */
+const fold = (name, title, ...inside) => el(`details${name && `.${name}`}`, {}, el('summary', {}, title), el('div', {}, ...inside));
+
 /* ---------- pages ---------- */
 function home() {
-  const tiles = Object.entries(PIECES).map(([id, p]) => el('a.g', { href: `#${id}` }, picture(id), el('h2', {}, p.name), el('p', {}, money(PRICES[id])), el('p.quiet', {}, `${p.gsm} gsm ${p.fabric.startsWith('100%') ? 'cotton' : 'cloth'}`)));
-  const later = Object.entries(NEXT).map(([n, alt]) => el('img', { src: `img/next/${n}.webp`, width: 720, height: 900, loading: 'lazy', alt }));
-  return [el('h1.unseen', {}, 'LQC shop, design preview'), el('p.ship.quiet', {}, 'All prices include shipping'), el('div.room', {}, ...tiles), el('section.next', { 'aria-label': 'Next drop' }, el('h2', {}, 'Next drop'), el('p.quiet', {}, 'Not for sale yet'), el('div', {}, ...later))];
+  const tiles = Object.entries(PIECES).map(([id, p]) => el('a.g', { href: `#${id}` }, picture(id), el('h2', {}, p.name), el('p', {}, money(PRICES[id])), el('p.quiet', {}, `${p.gsm} gsm ${p.lines[0].startsWith('100%') ? 'cotton' : 'cloth'}`)));
+  canvas.className = ''; tiles[0].querySelector('.spin').append(canvas);
+  return [el('h1.unseen', {}, 'LQC shop, design preview'), el('div.room', {}, ...tiles)];
 }
 function piece(id) {
-  const p = PIECES[id], pic = picture(id, true), hold = el('div.hold', { role: 'img' }, pic), told = el('p.told.quiet', { 'aria-hidden': 'true' }), views = p.spin ? p.views : [['Front', 'front'], ['Back', 'back']];
-  let at = p.spin ? 0 : views.findIndex((v) => v[1] === p.first);
-  const marks = el('div.marks', { role: 'group', 'aria-label': 'Views' }, ...views.map(([name], i) => el('button', { 'aria-label': name, onclick: () => show(i) })));
-  const mark = (i) => { [...marks.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))); };
-  function show(i) {
-    at = (i + views.length) % views.length; mark(at); told.textContent = views[at][0];
-    if (p.spin) { aim = near(views[at][1]); return; }
-    for (const img of pic.children) { const seen = img.src.includes(`-${views[at][1]}.`); img.classList.toggle('on', seen); img.classList.toggle('off', !seen); }
-    hold.setAttribute('aria-label', p.alt[views[at][1]]);
-  }
-  if (p.spin) { hold.setAttribute('aria-label', p.alt); mark(-1); told.textContent = `${matchMedia('(pointer: coarse)').matches ? 'Swipe' : 'Drag'} to turn`; angle = 0; aim = null; held = last + 1500; } else show(at);
-  let x = null, from = 0;
-  hold.addEventListener('pointerdown', (e) => { if (!e.isPrimary || e.button) return; x = e.clientX; from = angle; hold.setPointerCapture(e.pointerId); if (p.spin) { aim = null; held = Infinity; } });
-  hold.addEventListener('pointermove', (e) => { if (x === null || !p.spin) return; angle = from + (e.clientX - x) / hold.clientWidth * 270; if (Math.abs(e.clientX - x) > 6) mark(-1); });
-  const drop = (e) => { if (x === null) return; const far = e.clientX - x; x = null; if (p.spin) held = last + REST; else if (e.type === 'pointerup' && Math.abs(far) > 30) show(at + 1); };
-  hold.addEventListener('pointerup', drop); hold.addEventListener('pointercancel', drop);
+  const p = PIECES[id], pic = picture(id), near = p.spin ? canvas : el('canvas', { 'aria-hidden': 'true' }), alt = p.spin ? p.alt : `${p.alt.front}. ${p.alt.back}.`; near.className = 'near';
+  const hold = el('div.hold', { tabindex: '0', role: 'slider', 'aria-label': `Look closer at the ${p.name}`, 'aria-describedby': 'about', 'aria-valuemin': '0' }, pic, near), told = el('p.told.quiet', { 'aria-hidden': 'true' });
+  const plain = calm.matches, stops = plain ? (p.spin ? CALM : p.stops.filter((s) => !s.w)) : p.stops; hold.setAttribute('aria-valuemax', stops.length - 1);
+  const flat = p.spin ? null : new Flat(near, id, [p.first, p.first === 'front' ? 'back' : 'front'], plain ? {} : p.near, p.white);
+  const painter = flat ?? { fresh: false, near() { if (!plain) gl?.near().then((is) => { painter.fresh ||= is; }); }, paint: (cam, turned, view) => { const ok = !!gl?.draw(turned, { ...cam, ...view }); if (gl && !ok) hold.classList.remove('live'); return ok; } };
+  let hinted = false; const used = () => { hinted = true; told.textContent = stops[mine.stop].name; };
+  const marks = el('div.marks', { role: 'group', 'aria-label': 'Views' }, ...stops.map(({ name }, i) => el('button', { 'aria-label': name, onclick: () => { used(); mine.goTo(i); } })));
+  const tell = (i) => { hold.setAttribute('aria-valuenow', i); hold.setAttribute('aria-valuetext', `${stops[i].name}, ${i + 1} of ${stops.length}`); [...marks.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))); if (hinted) told.textContent = stops[i].name; };
+  const mine = new Look({ hold, painter, path: new Path(stops), whole: () => pic.clientWidth, seconds: p.spin ? TURN : 0, still: plain, tell, onfirst: () => { hold.classList.add('live'); setTimeout(() => { if (look === mine) painter.near(); }, 400); } });
+  mine.stop = 0; tell(0); told.textContent = `${matchMedia('(pointer: coarse)').matches ? 'Swipe' : 'Drag'} to look closer`;
+  flat?.start().catch((e) => console.warn('Still picture only:', e.message));
+  look = mine; close = () => { flat?.stop(); };
+  hold.addEventListener('pointerdown', (e) => { if (!e.isPrimary || e.button) return; hold.setPointerCapture(e.pointerId); mine.grab(e); });
+  hold.addEventListener('pointermove', (e) => { if (!mine.grip) return; if (!e.buttons) { mine.drop(e); return; } mine.drag(e); if (mine.grip.far > 6 && !hinted) used(); });
+  for (const n of ['pointerup', 'pointercancel']) hold.addEventListener(n, (e) => { if (mine.drop(e)) used(); });
+  hold.addEventListener('keydown', (e) => { const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!way || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); if (!e.repeat) { used(); mine.step(way); } });
+  let rolled = -1e3, went = 0;
+  hold.addEventListener('wheel', (e) => { // a sideways trackpad swipe: one swipe, one stop, and the browser does not go back a page
+    if (mine.grip || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); if (e.timeStamp - rolled > 150) went = 0; rolled = e.timeStamp;
+    const was = went; went += e.deltaX; if (Math.abs(was) < 20 && Math.abs(went) >= 20) { used(); mine.step(Math.sign(went)); }
+  }, { passive: false });
 
-  const said = el('p.said', { role: 'status' }), sizes = el('div.sizes', { role: 'radiogroup', 'aria-label': 'Size' }, ...p.sizes.map((s) => el('label', {}, el('input', { type: 'radio', name: 'size', value: s }), s)));
+  const said = el('p.said', { role: 'status' }), sizes = el('div.sizes', { role: 'radiogroup', 'aria-label': 'Size' }, ...Object.keys(SIZES).map((n) => el('label', {}, el('input', { type: 'radio', name: 'size', value: n, 'aria-label': `Size ${n}` }), el('span', {}, n))));
   sizes.onchange = () => { said.textContent = ''; };
   const add = el('button.add', { onclick: () => {
     const size = $(':checked', sizes)?.value;
     if (!size) { said.textContent = 'Choose a size first'; $('input', sizes).focus(); return; }
     bag = [...bag, { id, size }]; tally(); said.replaceChildren(`Size ${size} added. `, el('a', { href: '#bag' }, 'See bag'));
   } }, 'Add to bag');
-  const rows = [['Fabric', p.fabric], ['Weight', `${p.gsm} gsm (${p.oz} oz)`], ['Wash', p.wash], ['Fit', p.fit], ['Cut', p.cut], ['Color', p.color], ['Print', p.print], ['Verse', p.verse], ['Care', p.care], ['Delivery', DELIVERY[id]]].filter(([, v]) => v);
-  const chart = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...p.sizes.map((s) => el('th', { scope: 'col' }, s)))), el('tbody', {}, ...Object.entries(p.chart).map(([name, list]) => el('tr', {}, el('th', { scope: 'row' }, name), ...list.map((n) => el('td', {}, (n + 1e-6).toFixed(1)))))));
+  const chart = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...Object.keys(SIZES).map((n) => el('th', { scope: 'col' }, n)))), el('tbody', {}, ...Object.entries(p.chart).map(([name, list]) => el('tr', {}, el('th', { scope: 'row' }, name), ...Object.values(SIZES).map((letter) => list[letter]).map((n) => el('td', {}, (n + 1e-6).toFixed(1)))))));
   return [el('article.one', {},
-    el('div.look', {}, hold, marks, told),
+    el('div.look', {}, hold, marks, told, el('p.unseen', { id: 'about' }, alt)),
     el('div.words', {},
-      el('div.buy', {}, el('h1', {}, p.name), el('p.price', {}, `${money(PRICES[id])} `, el('span.quiet', {}, 'Shipping included')), sizes, add, said),
+      el('div.buy', {}, el('h1', {}, p.name), el('p.price', {}, `${money(PRICES[id])} `, el('span.quiet', {}, 'Shipping included')), el('p.pick', {}, 'Select size', p.small ? el('span.quiet', {}, 'Runs small') : ''), sizes, add, said),
       el('section.cloth', { 'aria-label': 'The cloth' },
         el('p.weight', {}, el('span', {}, String(p.gsm), el('small', {}, 'gsm')), el('small.oz', {}, `${p.oz} oz`)),
-        el('p.feel', {}, `${p.fabric}. ${p.feel}`), el('p.what', {}, 'Gsm is grams per square meter. A higher number means heavier cloth. Oz is per square yard.'),
-        el('h2', {}, 'Details'), el('dl', {}, ...rows.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
-        el('h2', {}, 'Size chart'), chart, el('p.note', {}, 'The garment laid flat, chest from armpit to armpit. Can vary by about 0.4 to 1.2 inches.'))))];
+        el('ul.lines', {}, ...p.lines.map((l) => el('li', {}, l))), p.verse ? fold('verse', ...p.verse) : '',
+        fold('', 'Size chart', chart, el('p.note', {}, `${Object.entries(SIZES).map(([n, letter]) => `${n} = ${letter}`).join(', ')}. Garment laid flat, chest armpit to armpit. Can vary 0.4 to 1.2 inches.`)),
+        fold('', 'Details and care', el('p', {}, p.more)), fold('', 'Shipping', el('p', {}, `${DELIVERY[id]}.`)))))];
 }
 function basket() {
   const total = bag.reduce((n, b) => n + PRICES[b.id], 0);
@@ -93,11 +106,13 @@ let first = true, place = 0, was = '';
 function page() {
   const id = location.hash.slice(1), known = Object.hasOwn(PIECES, id);
   if (!was) place = first ? 0 : scrollY;
+  close(); close = () => {}; look = null; angle = 0;
   main.replaceChildren(...(known ? piece(id) : id === 'bag' ? basket() : home()));
   was = known || id === 'bag' ? id : ''; $('.back').hidden = !was; document.title = known ? `${PIECES[id].name}. ${TITLE}` : id === 'bag' ? `Bag. ${TITLE}` : TITLE;
   scrollTo(0, was ? 0 : place); if (!first) main.focus({ preventScroll: true }); first = false;
 }
-addEventListener('hashchange', page);
+addEventListener('hashchange', page); calm.addEventListener('change', page);
+addEventListener('mode', () => { if (look) look.last = ''; }); // the edge of a white garment follows the page
 history.scrollRestoration = 'manual';
 
 pause.onclick = () => { paused = !paused; document.body.classList.toggle('paused', paused); pause.textContent = paused ? 'Play' : 'Pause'; };
