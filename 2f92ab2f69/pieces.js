@@ -2,13 +2,13 @@
 const CARE = 'Machine wash 30°C (86°F), gentle. No bleach. Tumble dry low. Iron low, not on the print. No dry cleaning.';
 const TEE = { chart: { Length: { S: 24.41, M: 25.2, L: 25.98, XL: 26.77 }, Chest: { S: 24.02, M: 24.8, L: 25.59, XL: 26.38 }, Shoulder: { S: 22.44, M: 23.23, L: 24.02, XL: 24.8 }, Sleeve: { S: 9.84, M: 10.24, L: 10.63, XL: 11.02 } } }; // two tees share one cut
 export const PIECES = {
-  hoodie: { cloth: 'Cotton and polyester', name: 'Pink zip hoodie', first: 'front', alt: { front: 'Front of a pink zip hoodie with a small LQC logo on the chest, a crescent on the left sleeve and a verse down the right sleeve', back: 'Back of a pink zip hoodie, plain' },
-    stops: [{ name: 'Front', turn: 0 }, { name: 'Logo', turn: 8, x: 615, y: 413, w: 150 }, { name: 'Crescent', turn: 22, x: 812, y: 668, w: 235 }, { name: 'Back', turn: 180 }, { name: 'Verse', turn: 342, x: 185, y: 818, w: 335 }],
-    calm: [{ name: 'Front', turn: 0 }, { name: 'Left sleeve', turn: 50 }, { name: 'Back', turn: 180 }, { name: 'Right sleeve', turn: 325 }], // the views when the device asks for less motion
+  hoodie: { cloth: 'Cotton and polyester', name: 'Pink zip hoodie', first: 'front', sides: { left: 78 }, alt: { front: 'Front of a pink zip hoodie with a small LQC logo on the chest, a crescent on the left sleeve and a verse down the right sleeve', back: 'Back of a pink zip hoodie, plain' },
+    stops: [{ name: 'Front', turn: 0 }, { name: 'Logo', turn: 8, x: 615, y: 413, w: 150 }, { name: 'Crescent', turn: 78, x: 574, y: 710, w: 270 }, { name: 'Back', turn: 180 }, { name: 'Verse', turn: 342, x: 185, y: 818, w: 335 }],
+    calm: [{ name: 'Front', turn: 0 }, { name: 'Left sleeve', turn: 75 }, { name: 'Back', turn: 180 }, { name: 'Right sleeve', turn: 325 }], // the views when the device asks for less motion
     gsm: 350, oz: 10.3, lines: ['85% cotton, 15% polyester', 'Loose, boxy fit', 'Crescent on the left sleeve'], verse: ['Proverbs 20:5 on the right', '“Counsel in the heart of man is like deep water.”'],
     more: `Drop shoulders, full zip, patch pockets, ribbed cuffs and hem. Mineral wash. ${CARE}`, chart: { Length: { S: 24.41, M: 25.2, L: 25.98, XL: 26.77 }, Chest: { S: 23.62, M: 24.41, L: 25.2, XL: 25.98 }, Shoulder: { S: 22.05, M: 22.83, L: 23.62, XL: 24.41 }, Sleeve: { S: 24.8, M: 25.2, L: 25.59, XL: 25.98 } } },
   ring: { cloth: '100% cotton', name: 'Verse Ring tee', first: 'back', alt: { front: 'Front of a washed black tee, plain', back: 'Back of a washed black tee: the LQC logo inside a ring of words' },
-    stops: [{ name: 'Back', turn: 0 }, { name: 'Verse', turn: 5, x: 500, y: 594, w: 325 }, { name: 'Logo', turn: 10, x: 500, y: 598, w: 175 }, { name: 'Front', turn: 180 }], near: { back: [335, 428, 665, 758] },
+    stops: [{ name: 'Back', turn: 0 }, { name: 'Verse', turn: 5, x: 500, y: 608, w: 325 }, { name: 'Logo', turn: 10, x: 500, y: 612, w: 175 }, { name: 'Front', turn: 180 }], near: { back: [335, 442, 665, 773] },
     gsm: 275, oz: 8.1, lines: ['100% cotton', 'Oversized, boxy fit', 'Logo in a ring of words on the back'], verse: ['Proverbs 11:14', '“In the multitude of counsellors there is safety.”'],
     more: `Drop shoulders, crew neck, short sleeves. Mineral wash. ${CARE}`, ...TEE },
   page: { cloth: '100% cotton', name: 'Hidden Page tee', first: 'front', alt: { front: 'Front of a white tee: a page of Proverbs verses with the LQC logo hidden in the words', back: 'Back of a white tee, plain' },
@@ -20,11 +20,11 @@ export const PIECES = {
     gsm: 360, oz: 10.6, lines: ['100% cotton', 'Loose, oversized fit', 'Small logo on the chest', 'Letters on the back, with a long Q'],
     more: `Drop shoulders, crew neck, long sleeves. Snow wash. ${CARE}`, chart: { Length: { S: 27.56, M: 28.35, L: 29.13, XL: 29.92 }, Chest: { S: 24.41, M: 25.2, L: 25.98, XL: 26.77 }, Shoulder: { S: 22.44, M: 23.23, L: 24.02, XL: 24.8 }, Sleeve: { S: 22.44, M: 22.83, L: 23.23, XL: 23.62 } } },
   corner: { cloth: '100% cotton', name: 'Parrot tee', first: 'back', alt: { front: 'Front of a rose pink tee with small letters LQC on the chest', back: 'Back of a rose pink tee with a large parrot drawn in flowing lines' },
-    stops: [{ name: 'Back', turn: 0 }, { name: 'Parrot', turn: 5, x: 420, y: 600, w: 215 }, { name: 'Front', turn: 180 }, { name: 'Letters', turn: 185, x: 500, y: 503, w: 150 }], near: { back: [308, 373, 685, 889], front: [404, 433, 596, 573] },
+    stops: [{ name: 'Back', turn: 0 }, { name: 'Parrot', turn: 5, x: 429, y: 646, w: 200 }, { name: 'Front', turn: 180 }, { name: 'Letters', turn: 185, x: 500, y: 503, w: 150 }], near: { back: [324, 434, 676, 915], front: [404, 433, 596, 573] },
     gsm: 275, oz: 8.1, lines: ['100% cotton', 'Oversized, boxy fit', 'Letters on the chest', 'Parrot in flowing lines on the back'],
     more: `Drop shoulders, crew neck, short sleeves. Mineral wash. ${CARE}`, ...TEE },
   baby: { cloth: 'Stretch cotton', name: 'Parrot baby tee', first: 'back', alt: { front: 'Front of a cropped pink women’s tee with small letters LQC on the chest', back: 'Back of a cropped pink women’s tee with a large parrot drawn in flowing lines' },
-    stops: [{ name: 'Back', turn: 0 }, { name: 'Parrot', turn: 5, x: 420, y: 597, w: 200 }, { name: 'Front', turn: 180 }, { name: 'Letters', turn: 185, x: 500, y: 523, w: 165 }], near: { back: [323, 391, 669, 865], front: [398, 454, 601, 593] },
+    stops: [{ name: 'Back', turn: 0 }, { name: 'Parrot', turn: 5, x: 443, y: 619, w: 150 }, { name: 'Front', turn: 180 }, { name: 'Letters', turn: 185, x: 500, y: 523, w: 165 }], near: { back: [367, 462, 632, 823], front: [398, 454, 601, 593] },
     gsm: 235, oz: 6.9, small: true, lines: ['93.2% cotton, 6.8% spandex', 'Cropped women’s fit', 'Letters on the chest', 'Parrot in flowing lines on the back'],
     more: `Drop shoulders, crew neck, short sleeves. Washed. ${CARE}`, chart: { Length: { S: 14.96, M: 15.35, L: 15.75, XL: 16.14 }, Chest: { S: 13.78, M: 14.57, L: 15.35, XL: 16.14 }, Shoulder: { S: 13.39, M: 13.78, L: 14.17, XL: 14.57 }, Sleeve: { S: 3.35, M: 3.54, L: 3.74, XL: 3.94 } } },
 };
