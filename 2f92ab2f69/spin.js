@@ -1,67 +1,103 @@
-// The hoodie in 3D: the same shape, cloth and light as the coming soon page. Plain WebGL2, no library.
-const SIZE = .81, FAR = 6; // how much of the square the hoodie fills; camera distance in half-widths
-const HALF = 580; // half of the hoodie's square, in units of the 1000 x 1250 picture
-const PRINTS = { // where each sharp print sits: in the front picture, and on its own sheet
-  logo: { at: [0.56169, 0.38429, 0.68276, 0.46902], on: [0.0, 0.0, 0.60059, 0.52539] },
-  crescent: { at: [0.7374, 0.50912, 0.88088, 0.6934], on: [0.0, 0.53223, 0.28955, 0.99707] },
-  verse: { at: [0.12698, 0.56233, 0.24956, 0.85032], on: [0.61035, 0.0, 0.94971, 0.99658] },
-};
+// The garments in 3D: one drawing engine for all six. Plain WebGL2, no library.
+import { GARMENTS } from './garments.js';
+const SIZE = .81, HALF = 580, STEP = 28; // how much of its square a garment fills; half of that square, in units of the 1000 x 1250 picture; bytes a point
 const VS = `#version 300 es
-uniform vec2 turn; uniform vec4 cam; layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec2 a; layout(location=3) in vec2 b; layout(location=4) in vec4 c; layout(location=5) in vec4 w;
-out vec3 N; out vec2 A, B; out vec4 C; out vec2 W; out vec3 O;
-vec3 spin(vec3 v) { v = vec3(turn.x*v.x - turn.y*v.z, v.y, turn.x*v.z + turn.y*v.x); return vec3(v.x, .998*v.y - .06*v.z, .06*v.y + .998*v.z); } // turn, then look down on it a little
-void main() { vec3 q = spin(p); N = spin(n); A = a; B = b; C = c; W = w.xy; O = p; float far = ${FAR.toFixed(1)} - q.z; gl_Position = vec4(q.xy*${(SIZE * FAR).toFixed(3)}*cam.xy + cam.zw*far, -q.z*1.5, far); }`; // cam: how large, how far aside
+uniform vec2 turn, lens; uniform vec4 cam; uniform float size; layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec2 a; layout(location=3) in vec2 b; layout(location=4) in vec4 c; layout(location=5) in vec4 w;
+out vec3 N; out vec2 A, B; out vec4 C, W; out vec3 O;
+vec3 spin(vec3 v) { v = vec3(turn.x*v.x - turn.y*v.z, v.y, turn.x*v.z + turn.y*v.x); float up = sqrt(1. - lens.y*lens.y); return vec3(v.x, up*v.y - lens.y*v.z, lens.y*v.y + up*v.z); } // turn, then look down on it a little
+void main() { vec3 q = spin(p)*size; N = spin(n); A = a; B = b; C = c; W = w; O = p; float far = lens.x - q.z; gl_Position = vec4(q.xy*${SIZE}*lens.x*cam.xy + cam.zw*far, -q.z*1.5, far); }`; // cam: how large, how far aside
 const FS = `#version 300 es
-precision highp float; uniform sampler2D front, back, sharp; uniform float close; uniform vec4 at[3], on[3]; in vec3 N; in vec2 A, B; in vec4 C; in vec2 W; in vec3 O; out vec4 o;
+precision highp float; uniform sampler2D front, back, nearFront, nearBack; uniform vec2 close, turn; uniform vec4 at[4], on[4], plain; uniform vec3 hue; uniform float rim; in vec3 N; in vec2 A, B; in vec4 C, W; in vec3 O; out vec4 o;
 vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
-// the logo, crescent and verse once more, several times larger, melted into the front picture when the camera is close
-vec3 nearer(vec3 c, vec2 uv, vec2 dx, vec2 dy) {
-  for (int i = 0; i < 3; i++) { vec2 size = at[i].zw - at[i].xy, t = (uv - at[i].xy)/size, k = (on[i].zw - on[i].xy)/size; if (all(greaterThan(t, vec2(0.))) && all(lessThan(t, vec2(1.)))) { vec4 s = textureGrad(sharp, on[i].xy + t*(on[i].zw - on[i].xy), dx*k, dy*k); c = mix(c, s.rgb, s.a*close); } }
+// a print once more, several times larger, melted into the cloth picture when the camera is close
+vec3 nearer(sampler2D sheet, vec3 c, vec2 uv, vec2 dx, vec2 dy, int from, int to, float much) {
+  for (int i = from; i < to; i++) { vec2 size = at[i].zw - at[i].xy, t = (uv - at[i].xy)/size, k = (on[i].zw - on[i].xy)/size; if (all(greaterThan(t, vec2(0.))) && all(lessThan(t, vec2(1.)))) { vec4 s = textureGrad(sheet, on[i].xy + t*(on[i].zw - on[i].xy), dx*k, dy*k); c = mix(c, s.rgb, s.a*much); } }
   return c;
 }
 void main() {
-  // sides no picture shows: the back picture's own cloth, small mirrored tiles
-  vec2 at = abs(fract(vec2(O.z + O.x*.5, O.y)*1.6)*2. - 1.); vec3 patch_ = lin(texture(back, vec2(.40, .52) + at*vec2(.2, .16)).rgb), weave = clamp(patch_/lin(textureLod(back, vec2(.5, .6), 7.).rgb), .6, 1.4);
-  vec2 w = W*W*W; float t = w.x + w.y;
-  vec3 face = texture(front, A).rgb; vec2 dx = dFdx(A), dy = dFdy(A); if (close > 0.) face = nearer(face, A, dx, dy);
-  vec3 photo = (lin(face)*w.x + lin(texture(back, B).rgb)*w.y)/max(t, 1e-5), cloth = mix(lin(C.rgb)*weave, photo, smoothstep(.002, .12, t));
+  bool tee = plain.z > 0., behind = plain.x > 1.; vec2 tile = abs(fract(vec2(O.z + O.x*.5, O.y)*1.6)*2. - 1.), spot = plain.xy - vec2(step(1., plain.x), 0.) + tile*plain.zw; vec3 weave;
+  // sides no picture shows: the garment's own bare cloth, small mirrored tiles
+  if (tee) weave = clamp(lin(behind ? texture(back, spot).rgb : texture(front, spot).rgb)/lin(behind ? textureLod(back, spot, 3.5).rgb : textureLod(front, spot, 3.5).rgb), .55, 1.7);
+  else weave = clamp(lin(texture(back, vec2(.40, .52) + tile*vec2(.2, .16)).rgb)/lin(textureLod(back, vec2(.5, .6), 7.).rgb), .6, 1.4);
+  vec2 w = tee ? W.xy*W.xy : W.xy*W.xy*W.xy; float t = w.x + w.y;
+  vec3 fa = texture(front, A, -.6).rgb, ba = texture(back, B, -.6).rgb; vec2 ax = dFdx(A), ay = dFdy(A), bx = dFdx(B), by = dFdy(B);
+  if (close.x > 0.) fa = nearer(nearFront, fa, A, ax, ay, 0, 3, close.x); if (close.y > 0.) ba = nearer(nearBack, ba, B, bx, by, 3, 4, close.y);
+  vec3 photo = (lin(fa)*w.x + lin(ba)*w.y)/max(t, 1e-5), cloth = mix(lin(C.rgb)*weave, photo, tee ? smoothstep(.02, .75, t) : smoothstep(.002, .12, t));
   vec3 n = normalize(gl_FrontFacing ? N : -N);
+  if (tee && (!gl_FrontFacing || W.w > .97)) { // inside: lit cloth, darker further in; through the neck the front picture's own collar
+    float aside = smoothstep(.996, .95, turn.x), own = smoothstep(mix(.3, .55, aside), mix(.45, .95, aside), W.z); // the picture's shadow along the collar is only right from the front
+    vec3 bare = lin(behind ? textureLod(back, plain.xy - vec2(1., 0.) + plain.zw*.5, 6.).rgb : textureLod(front, plain.xy + plain.zw*.5, 6.).rgb);
+    cloth = mix(bare*weave*pow(vec3(mix(.96, .5, W.w)), hue), lin(texture(front, A).rgb), own); n = W.w > .97 ? vec3(0., 0., 1.) : normalize(mix(n, vec3(0., 0., 1.), own));
+  }
   float key = max(dot(n, normalize(vec3(-.45, .55, .75))), 0.), soft = .5 + .5*dot(n, normalize(vec3(.5, .2, .8)));
   float light = (.34 + .42*key + .40*soft)*mix(.56, 1.06, smoothstep(.15, .95, C.a));
-  o = vec4(pow(min(cloth*pow(vec3(light), vec3(.72, 1.12, 1.02)), 1.), vec3(1./2.2)), 1.); // shade stays pink, not grey
+  light *= 1. - rim*pow(1. - abs(n.z), 2.5); // a white garment on a light page needs an edge
+  o = vec4(pow(min(cloth*pow(vec3(light), hue), 1.), vec3(1./2.2)), 1.);
 }`;
+const nextFrame = () => new Promise((r) => { requestAnimationFrame(() => r()); });
+const picture = async (src) => { const i = new Image(); i.src = src; await i.decode(); return createImageBitmap(i, { premultiplyAlpha: 'none' }); };
 
-/** Loads the hoodie into `canvas`. Gives back draw(angle in degrees, view), which returns false once the picture is lost, and near(), which fetches the sharp prints.
- * No view: the hoodie fills its square canvas. With one: { x, y, z } is the camera over the 1000 x 1250 picture. */
-export async function hoodie(canvas) {
-  const gl = canvas.getContext('webgl2', { antialias: true }); if (!gl) throw Error('no WebGL2');
-  const picture = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
-  const [bin, front, back] = await Promise.all([fetch('img/hoodie.bin').then((r) => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }), picture('img/hoodie-front.webp'), picture('img/hoodie-back.webp')]);
-  const prog = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); }
-  gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog)); gl.useProgram(prog);
-  const [points, corners] = new Uint32Array(bin, 0, 2), STEP = 28;
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(bin, 8, points * STEP), gl.STATIC_DRAW);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(bin, 8 + points * STEP), gl.STATIC_DRAW);
-  [[3, gl.SHORT, 0], [3, gl.BYTE, 8], [2, gl.UNSIGNED_SHORT, 12], [2, gl.UNSIGNED_SHORT, 16], [4, gl.UNSIGNED_BYTE, 20], [4, gl.UNSIGNED_BYTE, 24]].forEach(([n, type, at], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, true, STEP, at); });
-  const sharp = gl.getExtension('EXT_texture_filter_anisotropic');
-  [front, back].forEach((img, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 8); gl.uniform1i(gl.getUniformLocation(prog, i ? 'back' : 'front'), i); });
-  gl.enable(gl.DEPTH_TEST); const at = (name) => gl.getUniformLocation(prog, name), turn = at('turn'), cam = at('cam'), close = at('close'); gl.uniform1i(at('sharp'), 2);
-  for (const k of ['at', 'on']) gl.uniform4fv(at(k), Object.values(PRINTS).flatMap((p) => p[k]));
-  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-  let lost = false, sheet = null, sharpIn = false, asked = false; canvas.addEventListener('webglcontextlost', () => { lost = true; });
-  const upload = () => { gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 8); sheet.close?.(); sheet = null; sharpIn = true; };
-  const draw = (degrees, view = null) => {
-    if (lost) return false;
-    if (sheet && (!view || view.resting)) upload(); // never in the middle of a swipe
-    const k = view?.k ?? Math.min(devicePixelRatio, 2), wide = Math.round((view?.wide ?? canvas.clientWidth) * k), high = Math.round((view?.high ?? canvas.clientWidth) * k), a = degrees * Math.PI / 180;
-    if (wide && high && (canvas.width !== wide || canvas.height !== high)) { canvas.width = wide; canvas.height = high; gl.viewport(0, 0, wide, high); }
-    if (view) gl.uniform4f(cam, 2 * HALF * view.z / view.wide, 2 * HALF * view.z / view.high, 2 * (500 - view.x) * view.z / view.wide, 2 * (view.y - 625) * view.z / view.high); else gl.uniform4f(cam, 1, 1, 0, 0);
-    gl.uniform1f(close, sharpIn && view ? Math.min(1, Math.max(0, (view.close - 1.2) / .5)) : 0);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniform2f(turn, Math.cos(a), Math.sin(a)); gl.drawElements(gl.TRIANGLES, corners, gl.UNSIGNED_SHORT, 0); return true;
-  };
-  const near = async () => { if (asked) return false; asked = true; try { sheet = await createImageBitmap(await picture('img/near/hoodie.webp'), { premultiplyAlpha: 'none' }); return true; } catch { asked = false; return false; } }; // without it the first picture stays, only softer
-  return { draw, near };
+/** Draws any of the garments on its one canvas. Throws when the device has no WebGL2; `onlost` is called if the picture is taken away later. */
+export class Spin {
+  canvas = Object.assign(document.createElement('canvas'), { ariaHidden: 'true' }); lost = false; #models = {}; #at = {}; #line = Promise.resolve();
+  constructor(onlost) {
+    const gl = this.gl = this.canvas.getContext('webgl2', { antialias: false }); // edges are smoothed by drawing larger: the built-in way halves the speed with six garments
+    if (!gl) throw Error('no WebGL2');
+    const prog = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); }
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog)); gl.useProgram(prog);
+    for (const n of ['turn', 'lens', 'cam', 'size', 'close', 'at', 'on', 'plain', 'hue', 'rim']) this.#at[n] = gl.getUniformLocation(prog, n);
+    ['front', 'back', 'nearFront', 'nearBack'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(prog, n), i)); gl.enable(gl.DEPTH_TEST); this.fine = gl.getExtension('EXT_texture_filter_anisotropic');
+    this.canvas.addEventListener('webglcontextlost', () => { this.lost = true; onlost(); });
+  }
+  has(id) { return !this.lost && !!this.#models[id]?.ready; }
+  /** Fetches a garment once. The pieces go to the graphics chip one after the other, a frame apart, so nothing on the page stutters. */
+  load(id) {
+    const m = this.#models[id] ??= { ready: false, sheets: {}, come: {}, asked: false };
+    m.loading ??= (async () => {
+      const parts = Promise.all([fetch(`img/3d/${id}.bin`).then((r) => { if (!r.ok) throw Error(`${id} ${r.status}`); return r.arrayBuffer(); }), picture(`img/3d/${id}-front.webp`), picture(`img/3d/${id}-back.webp`)]), before = this.#line;
+      this.#line = parts.then(async ([bin, front, back]) => { await before; await nextFrame(); if (this.lost) throw Error('picture lost'); this.#shape(m, bin); for (const [k, p] of [['front', front], ['back', back]]) { await nextFrame(); m[k] = this.#texture(p); } m.ready = true; }).catch((e) => { m.failed = e; });
+      await this.#line; if (m.failed) { delete this.#models[id]; throw m.failed; }
+    })();
+    return m.loading;
+  }
+  #shape(m, bin) {
+    const { gl } = this, [points, corners] = new Uint32Array(bin, 0, 2); m.corners = corners; m.vao = gl.createVertexArray(); gl.bindVertexArray(m.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(bin, 8, points * STEP), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(bin, 8 + points * STEP), gl.STATIC_DRAW);
+    [[3, gl.SHORT, 0], [3, gl.BYTE, 8], [2, gl.UNSIGNED_SHORT, 12], [2, gl.UNSIGNED_SHORT, 16], [4, gl.UNSIGNED_BYTE, 20], [4, gl.UNSIGNED_BYTE, 24]].forEach(([n, type, at], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, true, STEP, at); }); this.last = null; // the next picture picks its own shape again
+  }
+  #texture(pic) {
+    const { gl } = this, t = gl.createTexture(); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic); gl.generateMipmap(gl.TEXTURE_2D); pic.close();
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    if (this.fine) gl.texParameterf(gl.TEXTURE_2D, this.fine.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t;
+  }
+  /** Fetches a garment's sharp prints once; `then` is called for each that arrives. Without them the first pictures stay, only softer. */
+  near(id, then) {
+    const m = this.#models[id]; if (!m?.ready || m.asked) return; m.asked = true;
+    for (const [side, { src }] of Object.entries(GARMENTS[id].near)) picture(`img/near/${src}.webp`).then((p) => { m.come[side] = p; then(); }).catch(() => { m.asked = false; });
+  }
+  /** One picture. wide, high: css pixels; k: dots for each. No cam: the garment fills its square. With one: { x, y, z } is the camera over the 1000 x 1250 picture. False when it cannot draw. */
+  draw(id, degrees, { wide, high, k, close = 0, resting = true }, cam = null) {
+    const w = Math.round(wide * k), h = Math.round(high * k); if (!this.has(id) || !w || !h) return false;
+    this.#clean(w, h); this.gl.viewport(0, 0, w, h); this.#one(id, degrees, { wide, high, close, resting }, cam); return true;
+  }
+  /** Several whole garments in one go, beside each other in squares of `side` dots: list = [[id, degrees], ...]. Gives back where each one is. One go, because handing a picture to the page is what takes time. */
+  sheet(list, side) {
+    const { gl } = this, wide = Math.min(3, list.length), high = Math.ceil(list.length / 3); this.#clean(wide * side, high * side);
+    return list.map(([id, degrees], i) => { const x = i % 3 * side, y = Math.floor(i / 3) * side; gl.viewport(x, (high * side) - y - side, side, side); this.#one(id, degrees, { wide: side, high: side }, null); return [x, y]; });
+  }
+  #clean(w, h) { const { gl, canvas } = this; if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); }
+  #one(id, degrees, { wide, high, close = 0, resting = true }, cam) {
+    const { gl } = this, m = this.#models[id], g = GARMENTS[id], u = this.#at, a = degrees * Math.PI / 180;
+    if (cam && resting) for (const s of Object.keys(m.come)) { m.sheets[s] = this.#texture(m.come[s]); delete m.come[s]; } // never in the middle of a swipe
+    if (m !== this.last) { // another garment than last time
+      const boxes = [...(g.near.front?.boxes ?? []), ...Array(3)].slice(0, 3).concat(g.near.back?.boxes[0]), all = (n) => boxes.flatMap((b) => b?.[n] ?? [2, 2, 3, 3]);
+      gl.bindVertexArray(m.vao); gl.uniform2fv(u.lens, g.lens); gl.uniform1f(u.size, g.size); gl.uniform3fv(u.hue, g.hue); gl.uniform1f(u.rim, g.rim ?? 0); gl.uniform4fv(u.plain, g.plain ?? [0, 0, 0, 0]); gl.uniform4fv(u.at, all('at')); gl.uniform4fv(u.on, all('on')); this.last = m;
+    }
+    [m.front, m.back, m.sheets.front ?? m.front, m.sheets.back ?? m.back].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
+    const much = cam ? Math.min(1, Math.max(0, (close - 1.2) / .5)) : 0; gl.uniform2f(u.close, m.sheets.front ? much : 0, m.sheets.back ? much : 0);
+    if (cam) gl.uniform4f(u.cam, 2 * HALF * cam.z / wide, 2 * HALF * cam.z / high, 2 * (500 - cam.x) * cam.z / wide, 2 * (cam.y - 625) * cam.z / high); else gl.uniform4f(u.cam, 1, 1, 0, 0);
+    gl.uniform2f(u.turn, Math.cos(a), Math.sin(a)); gl.drawElements(gl.TRIANGLES, m.corners, gl.UNSIGNED_SHORT, 0);
+  }
 }

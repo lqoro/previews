@@ -1,14 +1,18 @@
 // LQC launch shop, design preview: a grid of garments, one page a piece, a bag that lives only in this tab. Checkout is off.
 import { PIECES } from './pieces.js';
-import { PRICES, DELIVERY } from './prices.js';
+import { PRICES, DAYS, DELIVERY } from './prices.js';
+import { LINKS, CHECKOUT, WAITLIST } from './links.js';
 import { SIZES } from './sizes.js';
-import { hoodie } from './spin.js';
+import { Spin } from './spin.js';
+import { GARMENTS } from './garments.js';
+import { PACE } from './turn.js';
 import { Flat } from './flat.js';
 import { Path } from './path.js';
-import { Look } from './look.js';
+import { Look, short } from './look.js';
+import * as Bag from './bag.js';
+import { boxOf, fly, swap, appear } from './flow.js';
 
-const TURN = 24, TITLE = document.title; // seconds for a full turn of the hoodie
-const CALM = [{ name: 'Front', turn: 0 }, { name: 'Left sleeve', turn: 50 }, { name: 'Back', turn: 180 }, { name: 'Right sleeve', turn: 325 }]; // the hoodie's plain views when the device asks for less motion
+const TITLE = document.title;
 const $ = (q, from = document) => from.querySelector(q), main = $('main'), pause = $('.pause'), modeButton = $('.mode'), count = $('.bag span');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const money = (n) => `$${n}`;
@@ -18,27 +22,56 @@ const el = (what, set = {}, ...kids) => {
   for (const [k, v] of Object.entries(set)) if (k in e && typeof v !== 'string') e[k] = v; else e.setAttribute(k, v);
   e.append(...kids.filter((k) => k !== null)); return e;
 };
-let bag = [], paused = false;
+let paused = false;
+const FULL = 'The bag holds 5 of a size and 10 pieces in all';
 
-/* ---------- the hoodie: one canvas that moves between the grid and its own page ---------- */
-const canvas = el('canvas', { 'aria-hidden': 'true' });
-let gl = null, angle = 0, last = 0, look = null, close = () => {}; // look: the opened piece, if there is one
-hoodie(canvas).then((g) => { gl = g; }).catch((e) => console.warn('Still picture only:', e.message));
+/* ---------- the models: one drawing engine; the still pictures stay wherever it cannot draw ---------- */
+let ease = 1, late = 0, judge = 0, good = 0, again = 0; // a device that cannot keep up draws fewer dots while the garments turn; standing still they are always sharp
+let spin = null, look = null, angles = {}, tiles = [], last = 0, close = () => {}; // look: the opened piece, if there is one
+const without = (e) => { spin = null; console.warn('Still pictures only:', e.message); };
+try { spin = new Spin(() => { without(Error('the picture was taken away')); page(); }); } catch (e) { without(e); }
+const main3d = (id) => PIECES[id].first === 'back' ? 180 : 0; // the side with the main print
 requestAnimationFrame(function tick(now) {
-  const dt = Math.min(now - last, 50) / 1000; last = now; requestAnimationFrame(tick);
-  if (look) { look.tick(dt, now, paused); return; }
-  if (!gl || !canvas.isConnected) return;
-  if (!paused && !calm.matches) angle += dt * 360 / TURN;
-  canvas.parentNode.classList.toggle('live', gl.draw(angle));
+  const dt = Math.min(now - last, 50); last = now; requestAnimationFrame(tick);
+  if (tiles.some((t) => t.seen && !t.ready && !t.failed)) judge = now + 1500; // slow while something loads says nothing about the device
+  if (now > judge) { late = dt > 24 ? late + 1 : Math.max(0, late - .25); good = dt > 24 ? 0 : good + 1; }
+  if (late > 5 && ease > .5) { ease *= .75; late = 0; good = 0; } else if (good > 180 && ease < 1 && again < 3) { ease = Math.min(1, ease / .75); good = 0; again += 1; } // back up when it was only a busy moment, but no endless up and down
+  if (look) look.tick(dt / 1000, now, paused); else if (tiles.length && spin) turnAll(dt / 1000);
 });
 
+/** A garment on the front page: turns slowly for as long as it is on the screen. */
+class Tile {
+  seen = false; ready = false; sharp = 0;
+  constructor(id, pic) { Object.assign(this, { id, pic, canvas: el('canvas', { 'aria-hidden': 'true' }) }); this.ctx = this.canvas.getContext('2d'); pic.append(this.canvas); }
+  async load() { try { await spin?.load(this.id); this.ready = !!spin; } catch (e) { this.failed = true; console.warn('Still picture only:', e.message); } }
+}
+/** All the garments on the screen, drawn on one sheet and then each put in its place. */
+function turnAll(dt) {
+  const on = tiles.filter((t) => t.ready && t.seen && spin?.has(t.id)), wide = Math.max(0, ...on.map((t) => t.canvas.clientWidth)); if (!wide || (paused && on.every((t) => t.sharp === wide))) return;
+  if (!paused) for (const t of on) angles[t.id] = ((angles[t.id] ?? 0) + dt * PACE) % 360;
+  const dots = Math.min(3, devicePixelRatio || 1), k = paused ? dots + 1 : Math.max(1, (dots + 1) * ease); // drawn larger than shown, for smooth edges
+  const side = Math.min(1365, Math.round(wide * k)), show = paused ? Math.round(wide * dots) : side, at = spin.sheet(on.map((t) => [t.id, (angles[t.id] ?? 0) + main3d(t.id)]), side); // 1365: three beside each other fit every phone; while they turn the page itself shrinks them, which costs less
+  on.forEach((t, i) => {
+    if (t.canvas.width !== show) { t.canvas.width = show; t.canvas.height = show; } else t.ctx.clearRect(0, 0, show, show);
+    t.ctx.imageSmoothingQuality = 'high'; t.ctx.drawImage(spin.canvas, ...at[i], side, side, 0, 0, show, show); t.sharp = paused ? wide : 0; t.pic.classList.add('live');
+  });
+}
+/** Models load a little before their piece comes on the screen, and turn only while it is on it. */
+function watch(list) {
+  if (!spin || calm.matches) return () => {};
+  let line = Promise.resolve(); // one after the other, and no more once the page is left: a piece that is opened gets the connection
+  const find = (e) => list.find((t) => t.pic === e.target);
+  const soon = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { soon.unobserve(e.target); const t = find(e); line = line.then(() => tiles.includes(t) && t.load()); } }, { rootMargin: '300px 0px' });
+  const now = new IntersectionObserver((es) => { for (const e of es) find(e).seen = e.isIntersecting; });
+  for (const t of list) { soon.observe(t.pic); now.observe(t.pic); } return () => { soon.disconnect(); now.disconnect(); };
+}
+
 /* ---------- pictures ---------- */
-const still = (id, side, set = {}) => el('img', { src: `img/${id}-${side}.webp`, width: 1000, height: 1250, alt: '', ...set });
+const stills = {}, still = (id, side, set = {}) => stills[id + side] ??= el('img', { src: `img/${id}-${side}.webp`, width: 1000, height: 1250, alt: '', ...set }); // the same picture goes along from page to page, so it is never blank in between
 function picture(id) {
   const p = PIECES[id];
-  if (p.spin) { const pic = el('div.pic.spin', { 'data-id': id }, el('img', { src: 'img/hoodie.webp', width: 1200, height: 1200, alt: '' })); return pic; }
   const other = p.first === 'front' ? 'back' : 'front', on = still(id, p.first), off = still(id, other, { loading: 'lazy' }); on.className = 'on'; off.className = 'off';
-  return el('div.pic.turnable', { 'data-id': id }, on, off);
+  return el(`div.pic.turnable${p.white ? '.white' : ''}`, { 'data-id': id }, on, off);
 }
 
 /** A line that opens on a tap. */
@@ -46,24 +79,29 @@ const fold = (name, title, ...inside) => el(`details${name && `.${name}`}`, {}, 
 
 /* ---------- pages ---------- */
 function home() {
-  const tiles = Object.entries(PIECES).map(([id, p]) => el('a.g', { href: `#${id}` }, picture(id), el('h2', {}, p.name), el('p', {}, money(PRICES[id])), el('p.quiet', {}, `${p.gsm} gsm ${p.lines[0].startsWith('100%') ? 'cotton' : 'cloth'}`)));
-  canvas.className = ''; tiles[0].querySelector('.spin').append(canvas);
-  return [el('h1.unseen', {}, 'LQC shop, design preview'), el('div.room', {}, ...tiles)];
+  const links = Object.entries(PIECES).map(([id, p]) => el('a.g', { href: `#${id}` }, picture(id), el('h2', {}, p.name), el('p', {}, money(PRICES[id])), el('p.quiet', {}, p.cloth)));
+  if (spin && !calm.matches) tiles = links.map((a) => new Tile($('.pic', a).dataset.id, $('.pic', a))); close = watch(tiles);
+  return [el('h1.unseen', {}, 'LQC shop, design preview'), el('div.room', {}, ...links)];
 }
-function piece(id) {
-  const p = PIECES[id], pic = picture(id), near = p.spin ? canvas : el('canvas', { 'aria-hidden': 'true' }), alt = p.spin ? p.alt : `${p.alt.front}. ${p.alt.back}.`; near.className = 'near';
-  const hold = el('div.hold', { tabindex: '0', role: 'slider', 'aria-label': `Look closer at the ${p.name}`, 'aria-describedby': 'about', 'aria-valuemin': '0' }, pic, near), told = el('p.told.quiet', { 'aria-hidden': 'true' });
-  const plain = calm.matches, stops = plain ? (p.spin ? CALM : p.stops.filter((s) => !s.w)) : p.stops; hold.setAttribute('aria-valuemax', stops.length - 1);
-  const flat = p.spin ? null : new Flat(near, id, [p.first, p.first === 'front' ? 'back' : 'front'], plain ? {} : p.near, p.white);
-  const painter = flat ?? { fresh: false, near() { if (!plain) gl?.near().then((is) => { painter.fresh ||= is; }); }, paint: (cam, turned, view) => { const ok = !!gl?.draw(turned, { ...cam, ...view }); if (gl && !ok) hold.classList.remove('live'); return ok; } };
-  let hinted = false; const used = () => { hinted = true; told.textContent = stops[mine.stop].name; };
+function piece(id, arrived) {
+  const p = PIECES[id], pic = picture(id), alt = `${p.alt.front}. ${p.alt.back}.`, plain = calm.matches, model = !!spin && (!plain || !!p.calm); // with less motion the tees keep their still pictures
+  const hold = el('div.hold', { tabindex: '0', role: 'slider', 'aria-label': `Look closer: ${p.name}`, 'aria-describedby': 'about', 'aria-valuemin': '0' }, pic), told = el('p.told.quiet', { 'aria-hidden': 'true' });
+  const deep = (s) => { const a = (s.turn > 90 && s.turn < 270 ? s.turn - 180 : s.turn) * Math.PI / 180; return s.w ? { ...s, x: s.x - Math.sin(a) * GARMENTS[id].deep } : s; }; // on the model a print moves aside a little as it turns
+  const stops = plain ? (p.calm ?? p.stops.filter((s) => !s.w)) : p.stops; hold.setAttribute('aria-valuemax', stops.length - 1);
+  const painter = { fresh: false, near() { if (!plain) spin?.near(id, () => { painter.fresh = true; }); }, paint: (cam, at, view) => !!spin?.draw(id, at + main3d(id), { ...view, k: Math.max(1, (view.k + 1) * (view.loose ? ease : 1)) }, cam) };
+  /** The photos under the same camera: until the 3D is here, when there is none, and with less motion. */
+  const photos = () => { const near = el('canvas.near', { 'aria-hidden': 'true' }), flat = new Flat(near, id, [p.first, p.first === 'front' ? 'back' : 'front'], plain ? {} : p.near ?? {}, p.white); hold.append(near); mine.painter = flat; mine.path = new Path(stops); close = () => { flat.stop(); }; flat.start().catch((e) => console.warn('Still picture only:', e.message)); return { near, flat }; };
+  let hinted = false; const hint = `${matchMedia('(pointer: coarse)').matches ? 'Swipe' : 'Drag'} to look closer`, say = () => { told.textContent = hinted && !mine.loose ? stops[mine.stop].name : hint; }, used = () => { hinted = true; say(); };
   const marks = el('div.marks', { role: 'group', 'aria-label': 'Views' }, ...stops.map(({ name }, i) => el('button', { 'aria-label': name, onclick: () => { used(); mine.goTo(i); } })));
-  const tell = (i) => { hold.setAttribute('aria-valuenow', i); hold.setAttribute('aria-valuetext', `${stops[i].name}, ${i + 1} of ${stops.length}`); [...marks.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))); if (hinted) told.textContent = stops[i].name; };
-  const mine = new Look({ hold, painter, path: new Path(stops), whole: () => pic.clientWidth, seconds: p.spin ? TURN : 0, still: plain, tell, onfirst: () => { hold.classList.add('live'); setTimeout(() => { if (look === mine) painter.near(); }, 400); } });
-  mine.stop = 0; tell(0); told.textContent = `${matchMedia('(pointer: coarse)').matches ? 'Swipe' : 'Drag'} to look closer`;
-  flat?.start().catch((e) => console.warn('Still picture only:', e.message));
-  look = mine; close = () => { flat?.stop(); };
-  hold.addEventListener('pointerdown', (e) => { if (!e.isPrimary || e.button) return; hold.setPointerCapture(e.pointerId); mine.grab(e); });
+  const arrow = (way, name) => el('button.arrow', { 'aria-label': name, onclick: () => { used(); mine.step(way); } }, way > 0 ? '\u203a' : '\u2039'), row = el('div.row', {}, arrow(-1, 'Previous view'), marks, arrow(1, 'Next view'));
+  const tell = (i) => { hold.setAttribute('aria-valuenow', i); hold.setAttribute('aria-valuetext', `${stops[i].name}, ${i + 1} of ${stops.length}`); [...marks.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))); say(); };
+  const mine = new Look({ id, hold, painter, path: new Path(stops), whole: () => pic.clientWidth, still: plain, tell, onfirst: () => { hold.classList.add('live'); setTimeout(() => { if (look === mine) mine.painter.near(); }, 900); } });
+  mine.stop = 0; tell(0);
+  /** The 3D takes over in the same view; the photo, if there was one, melts away over it. */
+  const solid = (photo) => { spin.canvas.className = 'near'; hold.prepend(spin.canvas); mine.painter = painter; mine.path = new Path(stops.map(deep)); painter.fresh = true; mine.enter(arrived); if (photo) { mine.draw(); mine.painter.near(); photo.near.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished.catch(() => {}).then(() => { photo.near.remove(); photo.flat.stop(); }); } };
+  if (model && spin.has(id)) solid(); else { const photo = photos(); if (model) spin.load(id).then(() => { mine.incoming = () => { if (look === mine && spin?.has(id)) solid(photo); }; }).catch((e) => console.warn('No model:', e.message)); }
+  look = mine; const eye = new IntersectionObserver(([e]) => { mine.away = !e.isIntersecting; }); eye.observe(hold); const shut = close; close = () => { eye.disconnect(); shut(); };
+  hold.addEventListener('pointerdown', (e) => { if (!e.isPrimary || e.button || hold.classList.contains('flying')) return; hold.setPointerCapture(e.pointerId); mine.grab(e); });
   hold.addEventListener('pointermove', (e) => { if (!mine.grip) return; if (!e.buttons) { mine.drop(e); return; } mine.drag(e); if (mine.grip.far > 6 && !hinted) used(); });
   for (const n of ['pointerup', 'pointercancel']) hold.addEventListener(n, (e) => { if (mine.drop(e)) used(); });
   hold.addEventListener('keydown', (e) => { const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!way || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); if (!e.repeat) { used(); mine.step(way); } });
@@ -79,38 +117,71 @@ function piece(id) {
   const add = el('button.add', { onclick: () => {
     const size = $(':checked', sizes)?.value;
     if (!size) { said.textContent = 'Choose a size first'; $('input', sizes).focus(); return; }
-    bag = [...bag, { id, size }]; tally(); said.replaceChildren(`Size ${size} added. `, el('a', { href: '#bag' }, 'See bag'));
+    if (!Bag.add(id, size)) { said.textContent = FULL; return; }
+    tally(); said.replaceChildren(`Size ${size} added. `, el('a', { href: '#bag' }, 'See bag'));
   } }, 'Add to bag');
   const chart = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...Object.keys(SIZES).map((n) => el('th', { scope: 'col' }, n)))), el('tbody', {}, ...Object.entries(p.chart).map(([name, list]) => el('tr', {}, el('th', { scope: 'row' }, name), ...Object.values(SIZES).map((letter) => list[letter]).map((n) => el('td', {}, (n + 1e-6).toFixed(1)))))));
   return [el('article.one', {},
-    el('div.look', {}, hold, marks, told, el('p.unseen', { id: 'about' }, alt)),
+    el('div.look', {}, hold, row, told, el('p.unseen', { id: 'about' }, alt)),
     el('div.words', {},
-      el('div.buy', {}, el('h1', {}, p.name), el('p.price', {}, `${money(PRICES[id])} `, el('span.quiet', {}, 'Shipping included')), el('p.pick', {}, 'Select size', p.small ? el('span.quiet', {}, 'Runs small') : ''), sizes, add, said),
+      el('div.buy', {}, el('h1', {}, p.name), el('p.price', {}, `${money(PRICES[id])} `, el('span.quiet', {}, 'Shipping included')), el('p.pick', {}, 'Select size', p.small ? el('span.quiet', {}, 'Runs small') : ''), sizes, add, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), said),
       el('section.cloth', { 'aria-label': 'The cloth' },
         el('p.weight', {}, el('span', {}, String(p.gsm), el('small', {}, 'gsm')), el('small.oz', {}, `${p.oz} oz`)),
         el('ul.lines', {}, ...p.lines.map((l) => el('li', {}, l))), p.verse ? fold('verse', ...p.verse) : '',
         fold('', 'Size chart', chart, el('p.note', {}, `${Object.entries(SIZES).map(([n, letter]) => `${n} = ${letter}`).join(', ')}. Garment laid flat, chest armpit to armpit. Can vary 0.4 to 1.2 inches.`)),
-        fold('', 'Details and care', el('p', {}, p.more)), fold('', 'Shipping', el('p', {}, `${DELIVERY[id]}.`)))))];
+        fold('', 'Details and care', el('p', {}, p.more)), fold('', 'Shipping', el('p', {}, DELIVERY[id])))))];
 }
-function basket() {
-  const total = bag.reduce((n, b) => n + PRICES[b.id], 0);
-  return [el('section.basket', {}, el('h1', {}, 'Bag'), ...(bag.length ? [
-    el('ul', {}, ...bag.map((b, i) => el('li', {}, el('img', { src: b.id === 'hoodie' ? 'img/hoodie.webp' : `img/${b.id}-${PIECES[b.id].first}.webp`, alt: '' }),
-      el('div', {}, el('a', { href: `#${b.id}` }, PIECES[b.id].name), el('p.quiet', {}, `Size ${b.size}`), el('button', { 'aria-label': `Remove ${PIECES[b.id].name}, size ${b.size}`, onclick: () => { bag = bag.filter((_, n) => n !== i); tally(); page(); main.focus(); } }, 'Remove')), el('p', {}, money(PRICES[b.id]))))),
-    el('p.total', {}, el('span', {}, 'Total, shipping included'), el('span', {}, money(total))), el('button.add', { 'aria-disabled': 'true' }, 'Checkout'), el('p.note', {}, 'Design preview: checkout is off and nothing can be bought.')] : [el('p.said', {}, 'Your bag is empty. ', el('a', { href: '#' }, 'See the pieces'))]))];
+function basket(canceled) {
+  const bag = Bag.read(), total = bag.reduce((n, b) => n + PRICES[b.id] * b.qty, 0), said = el('p.said', { role: 'status' }, canceled && bag.length ? 'Checkout canceled. Nothing was charged and your bag is still here.' : '');
+  const pay = el('button.add', { onclick: async () => {
+    if (pay.hasAttribute('aria-disabled')) return;
+    pay.setAttribute('aria-disabled', 'true'); said.textContent = 'Opening checkout';
+    const problem = await Bag.checkout(); if (problem) { pay.removeAttribute('aria-disabled'); said.textContent = problem; }
+  } }, 'Checkout');
+  const wait = () => [el('p.said', {}, 'Not on sale yet. ', el('a', { href: WAITLIST }, 'Join the waitlist'))], end = el('div', {}, ...(CHECKOUT ? [] : wait()));
+  if (CHECKOUT) Bag.open().then((on) => end.replaceChildren(...(on ? [pay, el('p.note', {}, 'Test checkout: no real money is taken.')] : wait())));
+  /** Changes a line and draws the bag again in the same place; the same button keeps the focus. */
+  const change = (how, key) => { how(); tally(); main.replaceChildren(...basket()); const again = main.querySelector(`[data-key="${key}"]:not(:disabled)`) ?? main; again.focus({ preventScroll: true }); };
+  const row = (b) => {
+    const of = `${PIECES[b.id].name}, size ${b.size}`, key = `${b.id}-${b.size}`, button = (name, does, how, sign, off) => el('button', { 'data-key': `${key}-${does}`, 'aria-label': `${name} ${of}`, disabled: off, onclick: () => change(() => how(b.id, b.size), `${key}-${does}`) }, sign);
+    const size = el('select', { 'data-key': `${key}-size`, 'aria-label': `Size of ${PIECES[b.id].name}, now ${b.size}`, onchange: () => { const to = size.value; if (Bag.resize(b.id, b.size, to)) change(() => {}, `${b.id}-${to}-${matchMedia('(pointer: coarse)').matches ? 'line' : 'size'}`); /* on a phone the focus on a size list opens it */ else { size.value = b.size; said.textContent = FULL; } } }, ...Object.keys(SIZES).map((n) => el('option', { value: n }, n))); size.value = b.size;
+    return el('li', { tabindex: '-1', 'data-key': `${key}-line` }, el('img', { 'data-id': b.id, src: `img/${b.id}-${PIECES[b.id].first}.webp`, width: 72, height: 90, decoding: 'sync', alt: '' }),
+      el('div', {}, el('a', { href: `#${b.id}` }, PIECES[b.id].name), el('label.quiet.resize', {}, 'Size ', size), el('p.quiet.when', {}, `Usually ${DAYS[b.id]} days`),
+        el('div.steps', { role: 'group', 'aria-label': `Quantity of ${of}` }, button('One less', 'less', Bag.less, '\u2212', false), el('span', {}, String(b.qty)), button('One more', 'more', Bag.add, '+', !Bag.fits(b.id, b.size))), button('Remove', 'remove', Bag.remove, 'Remove', false)),
+      el('p', {}, money(PRICES[b.id] * b.qty)));
+  };
+  return [el('section.basket', {}, el('h1', {}, 'Bag'), ...(bag.length ? [el('ul', {}, ...bag.map(row)), el('p.total', {}, el('span', {}, 'Total, shipping included'), el('span', {}, money(total))),
+    new Set(bag.map((b) => DAYS[b.id])).size > 1 ? el('p.note', {}, 'Your order may arrive in two parcels.') : '', said, end] : [el('p.said', {}, 'Your bag is empty. ', el('a', { href: '#' }, 'See the pieces'))]))];
 }
-const tally = () => { count.textContent = bag.length; };
+function thanks() {
+  Bag.paid(); tally();
+  return [el('section.basket.done', {}, el('h1', {}, 'Thank you'), el('p.said', {}, 'If your payment went through, your order is in. ', el('a', { href: '#' }, 'See the pieces')), el('p.note', {}, 'Test checkout: no real money was taken.'))];
+}
+const tally = () => { count.textContent = Bag.count(); };
+const VIEWS = { bag: () => basket(false), ...(CHECKOUT ? { canceled: () => { Bag.backedOut(); return basket(true); }, thanks } : {}) };
 
 /* ---------- moving between them ---------- */
-let first = true, place = 0, was = '';
+let first = true, place = 0, was = '', slid = false; // slid: the browser itself already moved the page, as with a swipe from the edge
+/** Where the garment `id` is right now, on whichever page is showing, also in the middle of a flight. */
+const whereabouts = (id) => { if (look?.id === id) return look.box(); const pic = tiles.find((t) => t.id === id)?.pic ?? $(`main [data-id="${id}"]`); return pic ? boxOf(pic) : null; };
 function page() {
-  const id = location.hash.slice(1), known = Object.hasOwn(PIECES, id);
-  if (!was) place = first ? 0 : scrollY;
-  close(); close = () => {}; look = null; angle = 0;
-  main.replaceChildren(...(known ? piece(id) : id === 'bag' ? basket() : home()));
-  was = known || id === 'bag' ? id : ''; $('.back').hidden = !was; document.title = known ? `${PIECES[id].name}. ${TITLE}` : id === 'bag' ? `Bag. ${TITLE}` : TITLE;
-  scrollTo(0, was ? 0 : place); if (!first) main.focus({ preventScroll: true }); first = false;
+  const id = location.hash.slice(1), known = Object.hasOwn(PIECES, id), view = Object.hasOwn(VIEWS, id), plain = first || slid || calm.matches, flier = known ? id : Object.hasOwn(PIECES, was) ? was : null, from = !plain && flier ? whereabouts(flier) : null;
+  const tall = scrollY; if (!was) place = first ? 0 : scrollY;
+  if (spin?.canvas.isConnected && !view) spin.canvas.remove(); // the next page draws on it
+  if (look?.turning) angles[look.id] = (look.turned % 360 + 360) % 360;
+  if (known && was === 'bag') angles[id] = 0; // it comes out of its small picture there
+  const old = plain ? null : swap(main); close(); close = () => {}; look = null; const gone = tiles; tiles = [];
+  main.replaceChildren(...(known ? piece(id, !!from && !!spin?.has(id)) : view ? VIEWS[id]() : home()));
+  was = known || view ? id : ''; $('.back').hidden = !was; document.title = known ? `${PIECES[id].name}. ${TITLE}` : view ? `${id === 'thanks' ? 'Thank you' : 'Bag'}. ${TITLE}` : TITLE;
+  scrollTo(0, was ? 0 : place); if (!first) ((!was && flier && $(`main a.g[href="#${flier}"]`)) || main).focus({ preventScroll: true }); // back on the front page: on the piece you came from
+  for (const t of tiles) { const r = t.pic.getBoundingClientRect(); t.seen = r.bottom > 0 && r.top < innerHeight; t.ready = !!spin?.has(t.id); } if (tiles.length && spin) turnAll(0); // drawn before anyone sees the page
+  if (look && spin?.has(id)) { if (look.idle) look.extra = short(angles[id] ?? 0); look.tick(0, performance.now(), paused); }
+  const target = !from ? null : look ? $('.hold') : $(`main [data-id="${flier}"]`); if (target) { fly(target, from, look ? look.box() : boxOf(target)); if (!view) old.hide(flier); }
+  if (old && was && from && tall > 0) appear($('header')); // it was scrolled away, so it comes in with the words
+  if (old) old.leave(main, () => { for (const t of gone) t.canvas.width = 0; }); else for (const t of gone) t.canvas.width = 0; // gives the pictures' memory back
+  first = false; slid = false;
 }
+addEventListener('popstate', (e) => { slid = !!e.hasUAVisualTransition; });
 addEventListener('hashchange', page); calm.addEventListener('change', page);
 addEventListener('mode', () => { if (look) look.last = ''; }); // the edge of a white garment follows the page
 history.scrollRestoration = 'manual';
@@ -118,4 +189,6 @@ history.scrollRestoration = 'manual';
 pause.onclick = () => { paused = !paused; document.body.classList.toggle('paused', paused); pause.textContent = paused ? 'Play' : 'Pause'; };
 const dark = () => document.documentElement.dataset.mode === 'dark', nameMode = () => { modeButton.textContent = dark() ? 'Light' : 'Dark'; modeButton.setAttribute('aria-label', `Switch to ${dark() ? 'light' : 'dark'} mode`); };
 modeButton.onclick = () => switchMode(); addEventListener('mode', nameMode); nameMode();
-page();
+$('footer').append(...Object.entries(LINKS).filter(([, href]) => href).map(([name, href]) => el('a', { href }, name)));
+tally(); page();
+addEventListener('pageshow', (e) => { if (e.persisted) { tally(); page(); } });

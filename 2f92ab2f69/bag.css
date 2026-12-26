@@ -1,0 +1,14 @@
+.steps { display: inline-flex; align-items: center; gap: 4px; }
+.basket .steps button { display: grid; place-items: center; padding: 0; border: 1px solid var(--line); text-decoration: none; }
+.steps { margin-right: 12px; }
+.steps button:disabled { color: var(--quiet); cursor: default; }
+.steps span { min-width: 2.5em; text-align: center; }
+.done { text-align: center; }
+.when { text-transform: none; }
+.basket .said { text-align: center; }
+.resize { display: flex; align-items: center; gap: 8px; }
+.resize select { font: inherit; color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 0; min-width: var(--tap); min-height: var(--tap); text-align: center; }
+.policy { text-transform: none; }
+.policy h1, .policy h2, .policy p, .policy ul, .policy ol { margin-top: 14px; }
+.policy ul, .policy ol { padding-left: 20px; }
+.policy a { text-decoration: underline; text-underline-offset: 5px; }

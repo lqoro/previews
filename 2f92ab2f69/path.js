@@ -29,6 +29,8 @@ export class Path {
   leg(s) { const p = this.wrap(s); let i = this.stops.length - 1; while (p < this.marks[i]) i--; return [i, (p - this.marks[i]) / (this.marks[i + 1] - this.marks[i])]; }
   /** Leaving the last section for the long turn, the camera pulls back first and the turn follows. */
   turn(s) { const [i, t] = this.leg(s), a = this.stops[i], b = this.stops[i + 1]; return mix(a.turn, b?.turn ?? 360, a.w && this.long(i) ? Math.min(1, Math.max(0, t - HOLD) / (1 - (b?.w ? 2 : 1) * HOLD)) : t); }
+  /** The same, counted on over every round. */
+  total(s) { return this.turn(s) + 360 * Math.floor((s + 1e-9) / this.length); }
   long(i) { return this.marks[i + 1] - this.marks[i] > SECTION + 0.01; }
   camera(s, wide, high, whole) {
     const [i, t] = this.leg(s), a = frame(this.stops[i], wide, high, whole), b = frame(this.stops[(i + 1) % this.stops.length], wide, high, whole), least = Math.min(wide, high);

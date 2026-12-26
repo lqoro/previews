@@ -18,15 +18,15 @@ h1, h2, h3 { font: inherit; }
 header, footer { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px var(--edge); }
 header { padding-top: max(12px, env(safe-area-inset-top)); }
 nav { display: flex; margin-right: -12px; } nav a { display: flex; align-items: center; gap: 1ch; min-height: var(--tap); padding: 0 12px; }
-footer { justify-content: center; gap: clamp(10px, 4vw, 24px); color: var(--quiet); padding: 4px var(--edge) max(4px, env(safe-area-inset-bottom)); }
-main { flex: 1; display: flex; flex-direction: column; }
+footer a { display: flex; align-items: center; min-height: var(--tap); } footer { flex-wrap: wrap; justify-content: center; gap: clamp(10px, 4vw, 24px); color: var(--quiet); padding: 4px var(--edge) max(4px, env(safe-area-inset-bottom)); }
+main { flex: 1; display: flex; flex-direction: column; overflow-x: clip; } /* a garment on its way never widens the page */
 
 /* Every garment sits in the same 4:5 frame, so the row stays even. */
 .pic { position: relative; display: grid; grid-template: 100% / 100%; place-items: center; aspect-ratio: 4 / 5; animation: hover var(--t, 6s) ease-in-out var(--from, 0s) infinite alternate; }
 .pic > * { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; transition: opacity .35s; }
 .pic .off { opacity: 0; }
-.pic.spin { overflow: visible; } .pic.spin > * { width: 116%; height: auto; aspect-ratio: 1; justify-self: center; margin: 0 -8%; } .spin canvas { opacity: 0; transition: none; } .spin.live canvas { opacity: 1; } .spin.live img { opacity: 0; transition: none; }
-[data-mode=light] [data-id=page] img:not(.off) { filter: drop-shadow(0 0 1px #0000002e) drop-shadow(0 3px 5px #00000014); } /* a white tee on a near-white page needs an edge */
+.pic.turnable > canvas { width: 116%; height: auto; aspect-ratio: 1; margin: 0 -8%; } .pic > canvas { opacity: 0; transition: none; } .pic.live > canvas { opacity: 1; } .pic.live > img { opacity: 0 !important; transition: none; }
+[data-mode=light] .white img:not(.off) { filter: drop-shadow(0 0 1px #0000002e) drop-shadow(0 3px 5px #00000014); } /* a white tee on a near-white page needs an edge */
 @keyframes hover { from { transform: translateY(1.8%); } to { transform: translateY(-1.8%); } }
 .paused .pic { animation-play-state: paused; }
 
@@ -36,25 +36,26 @@ main { flex: 1; display: flex; flex-direction: column; }
 @media (hover: hover) { .g:is(:hover, :focus-visible) .turnable .on { opacity: 0; } .g:is(:hover, :focus-visible) .turnable .off { opacity: 1; } }
 @media (min-width: 701px) { /* three across in two rows; a square frame trims the empty space over and under each garment */
   .room { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; max-width: 1680px; width: 100%; margin: 0 auto; }
-  .g .pic { aspect-ratio: 1; } .g .turnable > * { object-fit: cover; } .g .spin > * { width: 100%; margin: 0; }
+  .g .pic { aspect-ratio: 1; } .g .turnable > * { object-fit: cover; }
 }
 
 /* One piece: the garment, then what it is, then the cloth. */
 .one { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--edge) 48px; }
 .look { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 /* The stage is as wide as the phone. Its canvas shows the whole piece where the still picture was, then moves in. */
-.hold { position: relative; width: calc(100% + 2 * var(--edge)); display: grid; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; } .hold:active { cursor: grabbing; }
-.hold .pic { width: min(100% - 2 * var(--edge), 46svh); min-width: 250px; animation: none; }
+.hold { position: relative; width: calc(100% + 2 * var(--edge)); display: grid; grid-template-rows: 100%; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; } .hold:active { cursor: grabbing; }
+.hold { --h: clamp(200px, 100svh - 378px, min((100vw - 2 * var(--edge)) * 1.06, 58svh)); height: var(--h); } .hold .pic { width: min(100% - 2 * var(--edge), var(--h) * .98); animation: none; } /* on a phone the button and the line under it stay above the browser's own bar */
 .near { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; } .live .near { opacity: 1; } .live .pic > * { opacity: 0; transition: none; }
 .hold:focus-visible { outline: 0; } .hold:focus-visible::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 2px solid var(--ink); }
-.marks { display: flex; } .marks button { display: grid; place-items: center; min-width: 48px; } .marks button::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .55; } .marks [aria-pressed=true]::before { height: 3px; opacity: 1; }
+.row { display: flex; margin: 0 -12px; } .arrow { color: var(--quiet); font-size: 1.25em; line-height: 1; } @media (hover: hover) { .arrow:hover { color: var(--ink); } }
+.marks { display: flex; } .marks button { display: grid; place-items: center; min-width: clamp(44px, 12vw, 48px); } .marks button::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .55; } .marks [aria-pressed=true]::before { height: 3px; opacity: 1; }
 .told { min-height: 1.45em; }
-.buy { text-align: center; margin: 20px auto 0; width: min(100%, 440px); } .buy h1 { font-size: clamp(16px, 4.8vw, 22px); } .price { margin-top: 4px; }
-.pick { margin-top: 16px; } .pick span { margin-left: 1.5ch; }
+.buy { text-align: center; margin: 8px auto 0; width: min(100%, 440px); } .buy h1 { font-size: clamp(16px, 4.8vw, 22px); } .price { margin-top: 4px; }
+.pick { margin-top: 8px; } .pick span { margin-left: 1.5ch; }
 .sizes { display: grid; grid-template-columns: repeat(4, 1fr); } .sizes label { position: relative; display: grid; place-items: center; min-height: 48px; cursor: pointer; }
 .sizes input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .sizes:has(:checked) span { color: var(--quiet); } .sizes :checked + span { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; } .sizes label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
-.add { width: 100%; min-height: 48px; margin-top: 8px; background: var(--ink); color: var(--ground); } .add[aria-disabled] { background: none; color: var(--quiet); border: 1px solid var(--line); cursor: default; }
-.said { min-height: 1.45em; margin-top: 10px; } .said a, .link { text-decoration: underline; text-underline-offset: 5px; }
+.add { width: 100%; min-height: 48px; margin-top: 8px; background: var(--ink); color: var(--ground); } .add:focus-visible { outline-color: var(--ink); } .add[aria-disabled] { background: none; color: var(--quiet); border: 1px solid var(--line); cursor: default; }
+.when { margin-top: 8px; color: var(--quiet); } .buy .when { text-transform: uppercase; } .said { min-height: 1.45em; margin-top: 8px; } .said a, .link { text-decoration: underline; text-underline-offset: 5px; }
 
 .cloth { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--ink); }
 .weight { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .22em; font-size: clamp(66px, 23vw, 148px); line-height: .95; letter-spacing: -.03em; } .weight small { font-size: .3em; letter-spacing: -.02em; margin-left: .45em; } .weight .oz { margin-left: auto; }
@@ -70,12 +71,15 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 @media (min-width: 901px) {
   .one { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; }
   .look { position: sticky; top: 0; height: min(100svh, 1000px); justify-content: center; align-self: start; margin-top: -80px; pointer-events: none; } .look > * { pointer-events: auto; }
-  .hold { width: 100%; } .hold .pic { width: min(88%, 62svh); }
+  .hold { width: 100%; height: auto; } .hold .pic { width: min(88%, 62svh); }
   .buy, .cloth { width: min(100%, 520px); margin-left: 0; margin-right: 0; } .buy { text-align: left; margin-top: 5vh; }
   .weight { font-size: clamp(90px, 9.4vw, 148px); }
 }
 
 .basket { width: min(100%, 640px); margin: 24px auto 48px; padding: 0 var(--edge); }
 .basket li { list-style: none; display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .basket ul { margin-top: 16px; border-top: 1px solid var(--ink); } .basket li img { width: 72px; height: 90px; object-fit: contain; } .basket li button { text-decoration: underline; text-underline-offset: 5px; color: var(--quiet); text-align: left; }
+.basket li:focus { outline: 0; }
 .total { display: flex; justify-content: space-between; margin-top: 16px; } .basket .note { text-align: center; }
+/* from one page to the next: the old page fades over the new one while the garment glides (flow.js) */
+.old { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; } .main { position: absolute; display: flex; flex-direction: column; } .flying { position: relative; z-index: 2; will-change: transform; } .look:has(.flying) { z-index: 2; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } .pause { display: none; } }
