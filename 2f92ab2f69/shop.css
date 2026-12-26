@@ -45,7 +45,7 @@ main { flex: 1; display: flex; flex-direction: column; overflow-x: clip; } /* a 
 .look { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 /* The stage is as wide as the phone. Its canvas shows the whole piece where the still picture was, then moves in. */
 .hold { position: relative; width: calc(100% + 2 * var(--edge)); display: grid; grid-template-rows: 100%; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; } .hold:active { cursor: grabbing; }
-.hold { --h: clamp(200px, 100svh - 378px, min((100vw - 2 * var(--edge)) * 1.06, 58svh)); height: var(--h); } .hold .pic { width: min(100% - 2 * var(--edge), var(--h) * .98); animation: none; } /* on a phone the button and the line under it stay above the browser's own bar */
+.hold { --h: clamp(200px, 100svh - 378px, min((100vw - 2 * var(--edge)) * max(1.06, var(--tall, 1.02)), 58svh)); height: var(--h); } .hold .pic { width: min(100% - 2 * var(--edge), var(--h) / var(--tall, 1.02)); animation: none; } /* on a phone the button and the line under it stay above the browser's own bar */
 .near { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; } .live .near { opacity: 1; } .live .pic > * { opacity: 0; transition: none; }
 .hold:focus-visible { outline: 0; } .hold:focus-visible::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 2px solid var(--ink); }
 .row { display: flex; margin: 0 -12px; } .arrow { color: var(--quiet); font-size: 1.25em; line-height: 1; } @media (hover: hover) { .arrow:hover { color: var(--ink); } }

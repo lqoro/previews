@@ -88,6 +88,7 @@ function home() {
 function piece(id, arrived) {
   const p = PIECES[id], pic = picture(id), alt = `${p.alt.front}. ${p.alt.back}.`, plain = calm.matches, model = !!spin && (!plain || !!p.calm); // with less motion the tees keep their still pictures
   const hold = el('div.hold', { tabindex: '0', role: 'slider', 'aria-label': `Look closer: ${p.name}`, 'aria-describedby': 'about', 'aria-valuemin': '0' }, pic), told = el('p.told.quiet', { 'aria-hidden': 'true' });
+  if (GARMENTS[id].tall) hold.style.setProperty('--tall', GARMENTS[id].tall); // room for its whole turn
   const deep = (s) => { const a = (s.turn > 90 && s.turn < 270 ? s.turn - 180 : s.turn) * Math.PI / 180; return s.w ? { ...s, x: s.x - Math.sin(a) * GARMENTS[id].deep } : s; }; // on the model a print moves aside a little as it turns
   const stops = plain ? (p.calm ?? p.stops.filter((s) => !s.w)) : p.stops; hold.setAttribute('aria-valuemax', stops.length - 1);
   const painter = { fresh: false, near() { if (!plain) spin?.near(id, () => { painter.fresh = true; }); }, paint: (cam, at, view) => !!spin?.draw(id, at + main3d(id), { ...view, k: Math.max(1, (view.k + 1) * (view.loose ? ease : 1)) }, cam) };
