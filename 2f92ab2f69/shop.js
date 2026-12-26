@@ -105,6 +105,11 @@ function piece(id, arrived) {
   if (model && spin.has(id)) solid(); else { const photo = photos(); if (model) spin.load(id).then(() => { mine.incoming = () => { if (look === mine && spin?.has(id)) solid(photo); }; }).catch((e) => console.warn('No model:', e.message)); }
   look = mine; const eye = new IntersectionObserver(([e]) => { mine.away = !e.isIntersecting; }); eye.observe(hold); const shut = close; close = () => { eye.disconnect(); shut(); };
   hold.addEventListener('pointerdown', (e) => { if (!e.isPrimary || e.button || hold.classList.contains('flying')) return; hold.setPointerCapture(e.pointerId); mine.grab(e); });
+  let early = null; // a swipe while the piece still flies in: remembered, and carried out when it lands
+  const soon = { onpointerdown: (e) => { early = e.isPrimary && !e.button && hold.classList.contains('flying') ? e : null; }, onpointercancel: () => { early = null; }, onpointerup: (e) => {
+    const from = early, x = e.clientX - from?.clientX, y = e.clientY - from?.clientY; early = null; if (from?.pointerId !== e.pointerId || Math.abs(x) < 20 || Math.abs(x) < Math.abs(y)) return;
+    const glide = hold.getAnimations().find((a) => a.id === 'glide'); Promise.resolve(glide?.finished).then(() => { if (look === mine && !mine.grip) { used(); mine.step(x < 0 ? 1 : -1); } }).catch(() => {});
+  } };
   hold.addEventListener('pointermove', (e) => { if (!mine.grip) return; if (!e.buttons) { mine.drop(e); return; } mine.drag(e); if (mine.grip.far > 6 && !hinted) used(); });
   for (const n of ['pointerup', 'pointercancel']) hold.addEventListener(n, (e) => { if (mine.drop(e)) used(); });
   hold.addEventListener('keydown', (e) => { const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!way || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); if (!e.repeat) { used(); mine.step(way); } });
@@ -131,7 +136,7 @@ function piece(id, arrived) {
   };
   const chart = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...Object.keys(SIZES).map((n) => el('th', { scope: 'col' }, n)))), el('tbody', {}, ...Object.entries(p.chart).map(([name, list]) => el('tr', {}, el('th', { scope: 'row' }, name), ...Object.values(SIZES).map((letter) => list[letter]).map((n) => el('td', {}, (n + 1e-6).toFixed(1)))))));
   return [el('article.one', {},
-    el('div.look', {}, hold, row, told, el('p.unseen', { id: 'about' }, alt)),
+    el('div.look', soon, hold, row, told, el('p.unseen', { id: 'about' }, alt)),
     el('div.words', {},
       el('div.buy', {}, el('h1', {}, p.name), el('p.price', {}, `${money(PRICES[id])} `, el('span.quiet', {}, 'Shipping included')), el('p.pick', {}, 'Select size', p.small ? el('span.quiet', {}, 'Runs small') : ''), sizes, add, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), said),
       el('section.cloth', { 'aria-label': 'The cloth' },

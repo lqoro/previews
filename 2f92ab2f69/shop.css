@@ -42,7 +42,7 @@ main { flex: 1; display: flex; flex-direction: column; overflow-x: clip; } /* a 
 
 /* One piece: the garment, then what it is, then the cloth. */
 .one { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--edge) 48px; }
-.look { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.look { display: flex; flex-direction: column; align-items: center; min-width: 0; touch-action: pan-y pinch-zoom; }
 /* The stage is as wide as the phone. Its canvas shows the whole piece where the still picture was, then moves in. */
 .hold { position: relative; width: calc(100% + 2 * var(--edge)); display: grid; grid-template-rows: 100%; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; } .hold:active { cursor: grabbing; }
 .hold { --h: clamp(200px, 100svh - 378px, min((100vw - 2 * var(--edge)) * max(1.06, var(--tall, 1.02)), 58svh)); height: var(--h); } .hold .pic { width: min(100% - 2 * var(--edge), var(--h) / var(--tall, 1.02)); animation: none; } /* on a phone the button and the line under it stay above the browser's own bar */
@@ -65,7 +65,7 @@ main { flex: 1; display: flex; flex-direction: column; overflow-x: clip; } /* a 
 summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px; } summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; } [open] > summary::after { content: "\2212"; } details p { text-transform: none; }
 .cloth details:not(.verse) { border-bottom: 1px solid var(--line); } .cloth .lines + details:not(.verse), .verse + details { margin-top: 20px; border-top: 1px solid var(--line); } details > div { padding: 2px 0 18px; }
-.verse summary:focus-visible { outline-offset: -2px; } .verse summary { justify-content: flex-start; gap: 1ch; min-height: 44px; margin-top: -7px; } .verse > div { padding: 0; font-size: var(--type); color: var(--quiet); }
+.verse { margin-inline: -6px; } .verse summary:focus-visible { outline-offset: -2px; } .verse summary { padding-inline: 6px; justify-content: flex-start; gap: 1ch; min-height: 44px; margin-top: -7px; } .verse > div { padding: 0 6px; font-size: var(--type); color: var(--quiet); }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { font-weight: 400; padding: 10px 0 10px 4px; text-align: right; border-bottom: 1px solid var(--line); } th:first-child { text-align: left; padding-left: 0; color: var(--quiet); } 
 @media (max-width: 420px) { table { font-size: 12px; } }
 .note { margin-top: 10px; color: var(--quiet); text-transform: none; }

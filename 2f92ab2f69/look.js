@@ -78,7 +78,8 @@ export class Look {
     this.turned = path.turn(this.s) + this.extra;
     this.held = this.draw() === false;
     if (this.held) { Object.assign(this, was); if (this.mode === 'go') this.ride.start += gone; if (this.unwind?.start) this.unwind.start += gone; return; } // its photo is not here yet: the movement waits, and so does the name
-    const i = path.index(this.s); if (i !== this.stop) { this.stop = i; this.tell(i); }
+    const i = path.index(this.s); if (i !== this.stop && this.painter.has?.(path.stops[i].turn) !== false) { // no name before its photo is here
+      this.stop = i; this.tell(i); }
   }
   /* ---------- drawing ---------- */
   /** False when the picture for this view is not here yet. */

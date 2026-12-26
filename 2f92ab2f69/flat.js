@@ -28,6 +28,8 @@ export class Flat {
     const on = part === 1 && this.#sharp[s] ? smooth((close - 1.15) / .4) : 0; if (!on) return;
     const [l, t, r, b] = this.boxes[s]; ctx.globalAlpha = on; ctx.drawImage(this.#sharp[s], l, t, r - l, b - t);
   }
+  /** Is the photo for the view at this angle here? */
+  has(degrees) { return !!this.#pics[this.sides[otherSide(degrees) > .5 ? 1 : 0]]; }
   paint(cam, turned, { wide, high, k, close, resting }) {
     const { ctx, canvas, sides } = this, w = Math.round(wide * k), h = Math.round(high * k), light = document.documentElement.dataset.mode !== 'dark', other = otherSide(turned); if ((other < 1 && !this.#pics[sides[0]]) || (other > 0 && !this.#pics[sides[1]])) return false;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
