@@ -1,4 +1,4 @@
-/* LQC launch shop, design preview. Same look as the shop the owner liked: one calm ground, one mono type, garments that hover, light and dark. */
+/* LQC shop: one calm ground, one mono type, garments that hover, light and dark. */
 @font-face { font-family: DM Mono; src: url(kit/DMMono.woff2) format("woff2"); font-display: swap; } /* OFL, kit/OFL-dmmono.txt */
 :root { --ground: #f4f3f0; --glow: none; --ink: #000; --quiet: #5f5f5f; --line: #0003; --edge: max(16px, env(safe-area-inset-left), env(safe-area-inset-right)); --type: clamp(12px, 3.6vw, 16px); --tap: 44px; --gap: 12px; }
 @media (min-width: 701px) { :root { --edge: max(24px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
