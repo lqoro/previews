@@ -10,6 +10,6 @@ export const GARMENTS = {
   ring: { ...TEE, near: { back: { src: 'ring-back', boxes: [box(335, 428, 665, 758)] } } },
   page: { ...TEE, rim: .55, plain: [1.35, .5, .3, .15], near: { front: { src: 'page-front', boxes: [box(337, 458, 662, 782)] } } }, // 1 more: from the back picture
   longq: { ...TEE, plain: [.36, .55, .28, .12], near: { front: { src: 'longq-front', boxes: [box(539, 436, 680, 581)] }, back: { src: 'longq-back', boxes: [box(362, 411, 653, 738)] } } },
-  corner: { ...TEE, hue: [.75, 1.1, 1.02], near: { front: { src: 'corner-front', boxes: [box(404, 433, 596, 573)] }, back: { src: 'corner-back', boxes: [box(204, 608, 469, 892)] } } },
-  baby: { ...TEE, hue: [.75, 1.1, 1.02], plain: [.36, .55, .28, .12], deep: 115, near: { front: { src: 'baby-front', boxes: [box(398, 454, 601, 593)] }, back: { src: 'baby-back', boxes: [box(246, 626, 493, 890)] } } },
+  corner: { ...TEE, hue: [.75, 1.1, 1.02], near: { front: { src: 'corner-front', boxes: [box(404, 433, 596, 573)] }, back: { src: 'corner-back', boxes: [box(308, 373, 685, 889)] } } },
+  baby: { ...TEE, hue: [.75, 1.1, 1.02], plain: [.36, .55, .28, .12], deep: 115, near: { front: { src: 'baby-front', boxes: [box(398, 454, 601, 593)] }, back: { src: 'baby-back', boxes: [box(323, 391, 669, 865)] } } },
 };
