@@ -10,7 +10,7 @@ import { Flat } from './flat.js';
 import { Path } from './path.js';
 import { Look, short } from './look.js';
 import * as Bag from './bag.js';
-import { boxOf, fly, swap, appear } from './flow.js';
+import { boxOf, fly, swap, appear, toBag, unfold } from './flow.js';
 
 const TITLE = document.title;
 const $ = (q, from = document) => from.querySelector(q), main = $('main'), pause = $('.pause'), modeButton = $('.mode'), count = $('.bag span');
@@ -43,7 +43,7 @@ requestAnimationFrame(function tick(now) {
 class Tile {
   seen = false; ready = false; sharp = 0;
   constructor(id, pic) { Object.assign(this, { id, pic, canvas: el('canvas', { 'aria-hidden': 'true' }) }); this.ctx = this.canvas.getContext('2d'); pic.append(this.canvas); }
-  async load() { try { await spin?.load(this.id); this.ready = !!spin; } catch (e) { this.failed = true; console.warn('Still picture only:', e.message); } }
+  async load() { try { await spin?.load(this.id); this.pic.classList.add('melt'); this.ready = !!spin; } catch (e) { this.failed = true; console.warn('Still picture only:', e.message); } }
 }
 /** All the garments on the screen, drawn on one sheet and then each put in its place. */
 function turnAll(dt) {
@@ -75,7 +75,9 @@ function picture(id) {
 }
 
 /** A line that opens on a tap. */
-const fold = (name, title, ...inside) => el(`details${name && `.${name}`}`, {}, el('summary', {}, title), el('div', {}, ...inside));
+const fold = (name, title, ...inside) => {
+  const d = el(`details${name && `.${name}`}`, {}, el('summary', { onclick: (e) => { if (calm.matches) return; e.preventDefault(); unfold(d, [...d.parentElement.children], [$('header'), $('.look'), $('.words'), $('footer')]); } }, title), el('div', {}, ...inside)); return d;
+};
 
 /* ---------- pages ---------- */
 function home() {
@@ -118,8 +120,14 @@ function piece(id, arrived) {
     const size = $(':checked', sizes)?.value;
     if (!size) { said.textContent = 'Choose a size first'; $('input', sizes).focus(); return; }
     if (!Bag.add(id, size)) { said.textContent = FULL; return; }
-    tally(); said.replaceChildren(`Size ${size} added. `, el('a', { href: '#bag' }, 'See bag'));
+    if (!plain) give(); tally(); said.replaceChildren(`Size ${size} added. `, el('a', { href: '#bag' }, 'See bag'));
   } }, 'Add to bag');
+  /** The piece goes softly to the bag: as it stands there now, or, close to a print, as its whole picture. */
+  const give = () => {
+    const r = hold.getBoundingClientRect(), side = pic.clientWidth; if (r.bottom < 0 || !hold.classList.contains('live')) return;
+    if (mine.box().frame) { const high = Math.min(side * 1.25, r.height) * .8; toBag(still(id, p.first).cloneNode(), { x: r.x + (r.width - high * .8) / 2, y: r.y + (r.height - high) / 2, width: high * .8, height: high }, $('.bag')); return; }
+    mine.last = ''; mine.draw(); const now = $('.near', hold), copy = el('canvas', { width: now.width, height: now.height }); copy.getContext('2d').drawImage(now, 0, 0); toBag(copy, r, $('.bag')); // copied in the same moment it is drawn
+  };
   const chart = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...Object.keys(SIZES).map((n) => el('th', { scope: 'col' }, n)))), el('tbody', {}, ...Object.entries(p.chart).map(([name, list]) => el('tr', {}, el('th', { scope: 'row' }, name), ...Object.values(SIZES).map((letter) => list[letter]).map((n) => el('td', {}, (n + 1e-6).toFixed(1)))))));
   return [el('article.one', {},
     el('div.look', {}, hold, row, told, el('p.unseen', { id: 'about' }, alt)),
@@ -141,7 +149,10 @@ function basket(canceled) {
   const wait = () => [el('p.said', {}, 'Not on sale yet. ', el('a', { href: WAITLIST }, 'Join the waitlist'))], end = el('div', {}, ...(CHECKOUT ? [] : wait()));
   if (CHECKOUT) Bag.open().then((on) => end.replaceChildren(...(on ? [pay, el('p.note', {}, 'Test checkout: no real money is taken.')] : wait())));
   /** Changes a line and draws the bag again in the same place; the same button keeps the focus. */
-  const change = (how, key) => { how(); tally(); main.replaceChildren(...basket()); const again = main.querySelector(`[data-key="${key}"]:not(:disabled)`) ?? main; again.focus({ preventScroll: true }); };
+  const change = (how, key) => { how(); tally(); const at = [...main.querySelectorAll('.basket li')].findIndex((e) => e.contains(document.activeElement)), find = (k) => $(`[data-key="${k}"]:not(:disabled)`, main);
+    main.replaceChildren(...basket()); const now = Bag.read(), left = [...main.querySelectorAll('[data-key$="-remove"]')], b = now.find((l) => key.startsWith(`${l.id}-${l.size}-`));
+    (find(key) ?? find(key.replace(/-more$/, '-less')) ?? left[Math.min(Math.max(at, 0), left.length - 1)] ?? $('.basket a', main)).focus({ preventScroll: true }); // the line is gone: on to the next one
+    news.textContent = `${b ? `${PIECES[b.id].name}, size ${b.size}, quantity ${b.qty}` : 'Removed'}. ${now.length ? `Total ${money(now.reduce((n, l) => n + PRICES[l.id] * l.qty, 0))}` : 'Your bag is empty'}`; };
   const row = (b) => {
     const of = `${PIECES[b.id].name}, size ${b.size}`, key = `${b.id}-${b.size}`, button = (name, does, how, sign, off) => el('button', { 'data-key': `${key}-${does}`, 'aria-label': `${name} ${of}`, disabled: off, onclick: () => change(() => how(b.id, b.size), `${key}-${does}`) }, sign);
     const size = el('select', { 'data-key': `${key}-size`, 'aria-label': `Size of ${PIECES[b.id].name}, now ${b.size}`, onchange: () => { const to = size.value; if (Bag.resize(b.id, b.size, to)) change(() => {}, `${b.id}-${to}-${matchMedia('(pointer: coarse)').matches ? 'line' : 'size'}`); /* on a phone the focus on a size list opens it */ else { size.value = b.size; said.textContent = FULL; } } }, ...Object.keys(SIZES).map((n) => el('option', { value: n }, n))); size.value = b.size;
@@ -158,6 +169,7 @@ function thanks() {
   return [el('section.basket.done', {}, el('h1', {}, 'Thank you'), el('p.said', {}, 'If your payment went through, your order is in. ', el('a', { href: '#' }, 'See the pieces')), el('p.note', {}, 'Test checkout: no real money was taken.'))];
 }
 const tally = () => { count.textContent = Bag.count(); };
+const news = el('p.unseen', { role: 'status' }); document.body.append(news); // read aloud after a change in the bag
 const VIEWS = { bag: () => basket(false), ...(CHECKOUT ? { canceled: () => { Bag.backedOut(); return basket(true); }, thanks } : {}) };
 
 /* ---------- moving between them ---------- */
@@ -166,7 +178,7 @@ let first = true, place = 0, was = '', slid = false; // slid: the browser itself
 const whereabouts = (id) => { if (look?.id === id) return look.box(); const pic = tiles.find((t) => t.id === id)?.pic ?? $(`main [data-id="${id}"]`); return pic ? boxOf(pic) : null; };
 function page() {
   const id = location.hash.slice(1), known = Object.hasOwn(PIECES, id), view = Object.hasOwn(VIEWS, id), plain = first || slid || calm.matches, flier = known ? id : Object.hasOwn(PIECES, was) ? was : null, from = !plain && flier ? whereabouts(flier) : null;
-  const tall = scrollY; if (!was) place = first ? 0 : scrollY;
+  news.textContent = ''; const tall = scrollY; if (!was) place = first ? 0 : scrollY;
   if (spin?.canvas.isConnected && !view) spin.canvas.remove(); // the next page draws on it
   if (look?.turning) angles[look.id] = (look.turned % 360 + 360) % 360;
   if (known && was === 'bag') angles[id] = 0; // it comes out of its small picture there

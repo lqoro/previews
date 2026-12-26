@@ -6,7 +6,7 @@ export const short = (degrees) => ((((degrees + 180) % 360) + 360) % 360) - 180;
 const give = (over) => 0.05 * (1 - Math.exp(-over / 0.25));
 
 export class Look {
-  s = 0; v = 0; mode = 'rest'; away = false; idle = null; incoming = null; loose = false; touched = false; extra = 0; unwind = null; clock = 0; lift = 0; last = ''; turned = 0;
+  s = 0; v = 0; mode = 'rest'; away = false; idle = null; incoming = null; loose = false; touched = false; extra = 0; unwind = null; clock = 0; lift = 0; last = ''; turned = 0; held = false; before = 0;
   /** painter draws one camera at one angle; whole() is the width of the whole piece in css pixels; tell(stop number) is called when the nearest stop changes. */
   constructor({ id, hold, painter, path, whole, still, tell, onfirst }) {
     Object.assign(this, { id, hold, painter, path, whole, still, tell, onfirst });
@@ -35,7 +35,8 @@ export class Look {
     g.far = Math.max(g.far, Math.abs(e.clientX - g.x)); this.trail = [...this.trail.filter(([t]) => e.timeStamp - t < TRAIL_MS), [e.timeStamp, e.clientX]];
     let s = g.s - (e.clientX - g.x) / g.wide; // one to one with the finger, up to the next stop; past it only a little gives
     if (s > g.high) s = g.high + give(s - g.high); else if (s < g.low) s = g.low - give(g.low - s);
-    g.now = s; if (!this.still) this.s = s; // with less motion the view changes once, when the finger lifts
+    g.now = s; if (this.onfirst) { g.early = true; return; } if (g.early) { g.early = false; g.x = e.clientX; return; } // nothing to move yet; once there is, it moves on from here
+    if (!this.still) this.s = s; // with less motion the view changes once, when the finger lifts
   }
   /** Lets go: a tap goes to the next stop, a flick one stop further, anything else softly to the nearest. */
   drop(e) {
@@ -61,7 +62,7 @@ export class Look {
   goTo(i) { this.go(this.path.to(i, this.s)); }
   tick(dt, now, paused) {
     if (this.away) return; // scrolled off the screen
-    const { path } = this;
+    const { path } = this, was = { mode: this.mode, s: this.s, v: this.v, extra: this.extra, unwind: this.unwind }, gone = Math.min(100, now - this.before); this.before = now;
     if (this.mode === 'go') { const t = (now - this.ride.start) / this.ride.ms; this.s = mix(this.ride.from, this.ride.to, smooth(t)); if (t >= 1) { this.s = this.ride.to; this.rest(); } }
     else if (this.mode === 'settle') { // a spring without bounce
       const k = Math.abs(this.goal - this.s) > 0.45 || Math.abs(this.extra) > 60 ? SOFT_TURN : SOFT, d = this.s - this.goal, c = this.v + k * d, x = Math.exp(-k * dt);
@@ -71,14 +72,16 @@ export class Look {
     if (this.unwind?.start) { const t = (now - this.unwind.start) / this.unwind.ms; this.extra = this.unwind.from * (1 - smooth(t)); if (t >= 1) { this.extra = 0; this.unwind = null; } }
     else if (this.unwind) { const { at, on, back } = this.unwind, w = this.s >= at ? on : back; this.extra = w.from * (1 - (Math.abs(w.far) > 45 ? Math.min(1, Math.max(0, (path.total(this.s) - path.total(at)) / w.far)) : Math.min(1, Math.abs(this.s - at) / w.long))); }
     const whole = this.mode === 'rest' && !path.stops[path.index(this.s)].w, free = whole && !this.unwind?.start; // close to a print it holds still, so the print stays in view
-    if (this.incoming && whole) { const take = this.incoming; this.incoming = null; take(); } // the 3D is here: it takes over where the photo and the model look the same
+    if (this.incoming && (whole || this.held)) { const take = this.incoming; this.incoming = null; take(); } // the 3D is here: it takes over where the photo and the model look the same
     if (this.idle && (!paused || !free)) { const by = this.idle.step(dt, free); if (by) { this.unwind = null; this.extra = short(this.extra + by); this.free(true); } }
     if (!paused && !this.still && !this.onfirst) this.clock += dt; // hovers from the moment it is drawn, so it starts where the still picture was
     this.turned = path.turn(this.s) + this.extra;
+    this.held = this.draw() === false;
+    if (this.held) { Object.assign(this, was); if (this.mode === 'go') this.ride.start += gone; if (this.unwind?.start) this.unwind.start += gone; return; } // its photo is not here yet: the movement waits, and so does the name
     const i = path.index(this.s); if (i !== this.stop) { this.stop = i; this.tell(i); }
-    this.draw();
   }
   /* ---------- drawing ---------- */
+  /** False when the picture for this view is not here yet. */
   draw() {
     const { hold, painter, path } = this, wide = hold.clientWidth, high = hold.clientHeight, whole = this.whole() / W, k = Math.min(3, devicePixelRatio || 1);
     if (!wide || !high || !whole) return;
@@ -86,6 +89,7 @@ export class Look {
     cam.y += this.lift = Math.sin((this.clock * Math.PI) / BOB_S) * BOB * H * calm; // hovers only while the whole piece shows
     const key = [cam.x, cam.y, cam.z, this.turned, wide, high, k].map((v) => v.toFixed(3)).join();
     if (key === this.last && !painter.fresh) return;
-    painter.fresh = false; if (painter.paint(cam, this.turned, { wide, high, k, close: cam.z / whole, resting: this.mode === 'rest', loose: this.loose })) { this.last = key; this.onfirst?.(); this.onfirst = null; }
+    painter.fresh = false; if (painter.paint(cam, this.turned, { wide, high, k, close: cam.z / whole, resting: this.mode === 'rest', loose: this.loose })) { this.last = key; this.onfirst?.(); this.onfirst = null; return true; }
+    return false;
   }
 }
