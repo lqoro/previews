@@ -23,6 +23,7 @@ const el = (what, set = {}, ...kids) => {
   e.append(...kids.filter((k) => k !== null)); return e;
 };
 let paused = false;
+const DOUBLE_TAP = 300; // ms: a second tap this soon belongs to the one that opened the piece
 const FULL = 'The bag holds 5 of a size and 10 pieces in all';
 
 /* ---------- the models: one drawing engine; the still pictures stay wherever it cannot draw ---------- */
@@ -105,10 +106,12 @@ function piece(id, arrived) {
   if (model && spin.has(id)) solid(); else { const photo = photos(); if (model) spin.load(id).then(() => { mine.incoming = () => { if (look === mine && spin?.has(id)) solid(photo); }; }).catch((e) => console.warn('No model:', e.message)); }
   look = mine; const eye = new IntersectionObserver(([e]) => { mine.away = !e.isIntersecting; }); eye.observe(hold); const shut = close; close = () => { eye.disconnect(); shut(); };
   hold.addEventListener('pointerdown', (e) => { if (!e.isPrimary || e.button || hold.classList.contains('flying')) return; hold.setPointerCapture(e.pointerId); mine.grab(e); });
-  let early = null; // a swipe while the piece still flies in: remembered, and carried out when it lands
-  const soon = { onpointerdown: (e) => { early = e.isPrimary && !e.button && hold.classList.contains('flying') ? e : null; }, onpointercancel: () => { early = null; }, onpointerup: (e) => {
-    const from = early, x = e.clientX - from?.clientX, y = e.clientY - from?.clientY; early = null; if (from?.pointerId !== e.pointerId || Math.abs(x) < 20 || Math.abs(x) < Math.abs(y)) return;
-    const glide = hold.getAnimations().find((a) => a.id === 'glide'); Promise.resolve(glide?.finished).then(() => { if (look === mine && !mine.grip) { used(); mine.step(x < 0 ? 1 : -1); } }).catch(() => {});
+  let early = null; // a swipe or a tap while the piece still flies in: remembered, and carried out when it lands. The flying piece itself lets every touch through, so they arrive at the page under it
+  const born = performance.now(), here = (e) => (e.target.matches('.one, .look')) && e.clientX < $('.look').getBoundingClientRect().right && e.clientY < row.getBoundingClientRect().top;
+  const soon = { onpointerdown: (e) => { early = e.isPrimary && !e.button && hold.classList.contains('flying') && here(e) ? e : null; }, onpointercancel: () => { early = null; }, onpointerup: (e) => {
+    const from = early, x = e.clientX - from?.clientX, y = e.clientY - from?.clientY; early = null; if (from?.pointerId !== e.pointerId) return;
+    const tap = Math.hypot(x, y) < 6 && e.timeStamp - from.timeStamp < 400 && from.timeStamp - born > DOUBLE_TAP; if (!tap && (Math.abs(x) < 20 || Math.abs(x) < Math.abs(y))) return;
+    const glide = hold.getAnimations().find((a) => a.id === 'glide'); Promise.resolve(glide?.finished).then(() => { if (look === mine && !mine.grip) { used(); mine.step(tap || x < 0 ? 1 : -1); } }).catch(() => {});
   } };
   hold.addEventListener('pointermove', (e) => { if (!mine.grip) return; if (!e.buttons) { mine.drop(e); return; } mine.drag(e); if (mine.grip.far > 6 && !hinted) used(); });
   for (const n of ['pointerup', 'pointercancel']) hold.addEventListener(n, (e) => { if (mine.drop(e)) used(); });
@@ -135,8 +138,8 @@ function piece(id, arrived) {
     mine.last = ''; mine.draw(); const now = $('.near', hold), copy = el('canvas', { width: now.width, height: now.height }); copy.getContext('2d').drawImage(now, 0, 0); toBag(copy, r, $('.bag')); // copied in the same moment it is drawn
   };
   const chart = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...Object.keys(SIZES).map((n) => el('th', { scope: 'col' }, n)))), el('tbody', {}, ...Object.entries(p.chart).map(([name, list]) => el('tr', {}, el('th', { scope: 'row' }, name), ...Object.values(SIZES).map((letter) => list[letter]).map((n) => el('td', {}, (n + 1e-6).toFixed(1)))))));
-  return [el('article.one', {},
-    el('div.look', soon, hold, row, told, el('p.unseen', { id: 'about' }, alt)),
+  return [el('article.one', soon,
+    el('div.look', {}, hold, row, told, el('p.unseen', { id: 'about' }, alt)),
     el('div.words', {},
       el('div.buy', {}, el('h1', {}, p.name), el('p.price', {}, `${money(PRICES[id])} `, el('span.quiet', {}, 'Shipping included')), el('p.pick', {}, 'Select size', p.small ? el('span.quiet', {}, 'Runs small') : ''), sizes, add, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), said),
       el('section.cloth', { 'aria-label': 'The cloth' },

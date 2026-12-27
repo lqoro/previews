@@ -3,6 +3,7 @@ import { W, H, smooth } from './path.js';
 const load = async (src) => { const i = new Image(); i.src = src; await i.decode(); return typeof createImageBitmap === 'function' ? createImageBitmap(i) : i; };
 const OVER = 40; // degrees over which one side melts into the next, halfway between the two; by then the camera is back out
 
+const most = (sides, degrees) => mixOf(sides, degrees).sort((a, b) => b[1] - a[1])[0][0]; // the photo that shows most there
 /** Which photos show at a place on the way round, and how much of each: [[side, part]], one or two that add up to 1. sides: [[name, its angle]], growing from 0. */
 export const mixOf = (sides, degrees) => {
   const d = ((degrees % 360) + 360) % 360, i = sides.findLastIndex(([, at]) => at <= d), [a, from] = sides[i], [b, to] = sides[i + 1] ?? [sides[0][0], 360];
@@ -12,7 +13,7 @@ export const mixOf = (sides, degrees) => {
 export class Flat {
   fresh = false; #pics = {}; #come = {}; #sharp = {}; #asked = false; #gone = false;
   /** sides: [['back', 0], ['front', 180]], each photo and its angle, the first one opens; any more between them are extras: the piece also works without. near: { back: [left, top, right, bottom] } in picture units. shade: a white garment gets a soft edge on the light page. */
-  constructor(canvas, id, sides, near, shade) { Object.assign(this, { canvas, id, sides, boxes: near, shade }); this.ctx = canvas.getContext('2d'); }
+  constructor(canvas, id, sides, near, shade) { Object.assign(this, { canvas, id, sides, all: sides, boxes: near, shade }); this.ctx = canvas.getContext('2d'); }
   async start() { if (!this.ctx) throw Error('no canvas'); await Promise.all(this.sides.map(async (side) => { const [s, at] = side; let p; try { p = await load(`img/${this.id}-${s}.webp`); } catch (e) { if (at % 180 === 0) throw e; this.sides = this.sides.filter((o) => o !== side); this.fresh = true; return; } if (this.#gone) { p.close?.(); return; } if (this.shade) this.#pics[`${s}-edge`] = this.#edge(p); this.#pics[s] = p; this.fresh = true; })); } // each side works as soon as it is here
   /** The sharp prints: fetched once, after the piece is on the screen. Without them the first pictures stay, only softer. */
   near() {
@@ -32,7 +33,9 @@ export class Flat {
     const [l, t, r, b] = this.boxes[s]; ctx.globalAlpha = on; ctx.drawImage(this.#sharp[s], l, t, r - l, b - t);
   }
   /** Is the photo for the view at this angle here? */
-  has(degrees) { return !!this.#pics[mixOf(this.sides, degrees).sort((a, b) => b[1] - a[1])[0][0]]; }
+  has(degrees) { return !!this.#pics[most(this.sides, degrees)]; }
+  /** Did that photo fail to come? Then another side stands in for it. */
+  lacks(degrees) { return !this.sides.some(([s]) => s === most(this.all, degrees)); }
   paint(cam, turned, { wide, high, k, close, resting }) {
     const { ctx, canvas } = this, w = Math.round(wide * k), h = Math.round(high * k), light = document.documentElement.dataset.mode !== 'dark', show = mixOf(this.sides, turned); if (show.some(([s]) => !this.#pics[s])) return false;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }

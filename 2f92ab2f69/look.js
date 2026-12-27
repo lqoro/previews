@@ -29,7 +29,9 @@ export class Look {
     const at = this.s, way = (to) => { const far = this.path.total(to) - this.path.total(at); return { far, from: far - short(far - this.extra), long: Math.abs(to - at) }; };
     this.unwind = { at, on: way(this.path.next(at, 1)), back: way(this.path.next(at, -1)) };
   }
-  grab(e) { const to = this.mode === 'go' ? this.ride.to : this.mode === 'settle' ? this.goal : null, at = to !== null && Math.abs(to - this.s) < 0.2 ? to : this.s; this.take(); this.mode = 'grip'; this.v = 0; this.grip = { id: e.pointerId, x: e.clientX, y: e.clientY, since: e.timeStamp, s: this.s, to, low: this.path.next(at, -1), high: this.path.next(at, 1), wide: Math.min(this.hold.clientWidth, this.hold.clientHeight * 0.78) || 1, far: 0 }; this.trail = [[e.timeStamp, e.clientX]]; }
+  /** Where it is on its way to; null when it stands still. */
+  get aim() { return this.mode === 'go' ? this.ride.to : this.mode === 'settle' ? this.goal : null; }
+  grab(e) { const to = this.aim, at = to !== null && Math.abs(to - this.s) < 0.2 ? to : this.s; this.take(); this.mode = 'grip'; this.v = 0; this.grip = { id: e.pointerId, x: e.clientX, y: e.clientY, since: e.timeStamp, s: this.s, to, low: this.path.next(at, -1), high: this.path.next(at, 1), wide: Math.min(this.hold.clientWidth, this.hold.clientHeight * 0.78) || 1, far: 0 }; this.trail = [[e.timeStamp, e.clientX]]; }
   drag(e) {
     const g = this.grip; if (g?.id !== e.pointerId) return;
     g.far = Math.max(g.far, Math.abs(e.clientX - g.x)); this.trail = [...this.trail.filter(([t]) => e.timeStamp - t < TRAIL_MS), [e.timeStamp, e.clientX]];
@@ -58,7 +60,7 @@ export class Look {
     const legs = Math.abs(to - this.s) / 0.6, turns = legs > 1.5 || Math.abs(this.extra) > 90 || Math.abs(this.path.turn(to) - this.path.turn(this.s)) > 90;
     this.mode = 'go'; this.ride = { from: this.s, to, start: performance.now(), ms: Math.max(STEP_MS + Math.max(0, legs - 1) * MORE_MS, turns ? TURN_MS : 0) };
   }
-  step(way) { this.go(this.path.next(this.mode === 'go' ? this.ride.to : this.path.nearest(this.s), way)); }
+  step(way) { this.go(this.path.next(this.aim ?? this.path.nearest(this.s), way)); } // counted from where it is going, so every quick tap is one view
   goTo(i) { this.go(this.path.to(i, this.s)); }
   tick(dt, now, paused) {
     if (this.away) return; // scrolled off the screen
@@ -72,7 +74,7 @@ export class Look {
     if (this.unwind?.start) { const t = (now - this.unwind.start) / this.unwind.ms; this.extra = this.unwind.from * (1 - smooth(t)); if (t >= 1) { this.extra = 0; this.unwind = null; } }
     else if (this.unwind) { const { at, on, back } = this.unwind, w = this.s >= at ? on : back; this.extra = w.from * (1 - (Math.abs(w.far) > 45 ? Math.min(1, Math.max(0, (path.total(this.s) - path.total(at)) / w.far)) : Math.min(1, Math.abs(this.s - at) / w.long))); }
     const whole = this.mode === 'rest' && !path.stops[path.index(this.s)].w, free = whole && !this.unwind?.start; // close to a print it holds still, so the print stays in view
-    if (this.incoming && (whole || this.held)) { const take = this.incoming; this.incoming = null; take(); } // the 3D is here: it takes over where the photo and the model look the same
+    if (this.incoming && (whole || this.held || (this.mode === 'rest' && this.painter.lacks?.(path.turn(this.s))))) { const take = this.incoming; this.incoming = null; take(); } // the 3D is here: it takes over where the photo and the model look the same
     if (this.idle && (!paused || !free)) { const by = this.idle.step(dt, free); if (by) { this.unwind = null; this.extra = short(this.extra + by); this.free(true); } }
     if (!paused && !this.still && !this.onfirst) this.clock += dt; // hovers from the moment it is drawn, so it starts where the still picture was
     this.turned = path.turn(this.s) + this.extra;
