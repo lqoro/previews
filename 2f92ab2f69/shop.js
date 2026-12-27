@@ -1,4 +1,4 @@
-// LQC launch shop, design preview: a grid of garments, one page a piece, a bag that lives only in this tab. Checkout is off.
+// LQC launch shop, design preview: a grid of garments, one page a piece, a bag that lives only in this tab. The server says whether checkout is on.
 import { PIECES } from './pieces.js';
 import { PRICES, DAYS, DELIVERY, ORIGIN, FREE_LINE, bill, money } from './prices.js';
 import { LINKS, CHECKOUT, WAITLIST } from './links.js';
@@ -12,6 +12,8 @@ import { Look, short } from './look.js';
 import * as Bag from './bag.js';
 import { fit } from './fit.js';
 import { notes } from './notes.js';
+import { altOf, artOf, colorsOf, inkOn, nameOf } from './colorway.js';
+import { SETTINGS } from './settings.js';
 import { boxOf, fly, swap, appear, toBag, unfold } from './flow.js';
 
 const TITLE = document.title;
@@ -26,7 +28,10 @@ const el = (what, set = {}, ...kids) => {
 let paused = false;
 const SAME_PLACE = 24; // css pixels between two taps of a double tap
 const DOUBLE_TAP = 300; // ms: a second tap this soon belongs to the one that opened the piece
-const FULL = 'The bag holds 5 of a size and 10 pieces in all';
+const FULL = 'The bag holds 5 of a size and 10 pieces in all', MORE = 2; // pieces suggested in the bag
+const LATE = 8000; // ms a new color's photos may take
+const SOON = 400; // ms a new color may take in 3D before its photos stand in
+const picked = {}; // the color each piece was last looked at in
 
 /* ---------- the models: one drawing engine; the still pictures stay wherever it cannot draw ---------- */
 let ease = 1, late = 0, judge = 0, good = 0, again = 0; // a device that cannot keep up draws fewer dots while the garments turn; standing still they are always sharp
@@ -71,11 +76,8 @@ function watch(list) {
 
 /* ---------- pictures ---------- */
 const stills = {}, still = (id, side, set = {}) => stills[id + side] ??= el('img', { src: `img/${id}-${side}.webp`, width: 1000, height: 1250, alt: '', ...set }); // the same picture goes along from page to page, so it is never blank in between
-function picture(id) {
-  const p = PIECES[id];
-  const other = p.first === 'front' ? 'back' : 'front', on = still(id, p.first), off = still(id, other, { loading: 'lazy' }); on.className = 'on'; off.className = 'off';
-  return el(`div.pic.turnable${p.white ? '.white' : ''}`, { 'data-id': id }, on, off);
-}
+const pair = (id, art) => { const p = PIECES[id], other = p.first === 'front' ? 'back' : 'front', on = still(art, p.first), off = still(art, other, { loading: 'lazy' }); on.className = 'on'; off.className = 'off'; return [on, off]; };
+const picture = (id, art = id) => el(`div.pic.turnable${PIECES[id].white ? '.white' : ''}`, { 'data-id': id }, ...pair(id, art)); // art: the piece in one color, as its files are called
 
 /** A line that opens on a tap. */
 const fold = (name, title, ...inside) => {
@@ -88,15 +90,17 @@ function home() {
   if (spin && !calm.matches) tiles = links.map((a) => new Tile($('.pic', a).dataset.id, $('.pic', a))); close = watch(tiles);
   return [el('h1.unseen', {}, 'LQC shop, design preview'), FREE_LINE ? el('p.free', {}, FREE_LINE) : '', el('div.room', {}, ...links)];
 }
-function piece(id, arrived, back) { // back: the piece and size of a "Buy now" that was canceled at Stripe
-  const p = PIECES[id], pic = picture(id), alt = `${p.alt.front}. ${p.alt.back}.`, plain = calm.matches, model = !!spin && (!plain || !!p.calm); // with less motion the tees keep their still pictures
-  const hold = el('div.hold', { tabindex: '0', role: 'slider', 'aria-label': `Look closer: ${p.name}`, 'aria-describedby': 'about', 'aria-valuemin': '0' }, pic), told = el('p.told.quiet', { 'aria-hidden': 'true' });
+function piece(id, arrived, back) { // back: the piece, size and color of a "Buy now" that was canceled at Stripe
+  const p = PIECES[id], colors = colorsOf(id), kept = back ?? Bag.tried(id); let color = (colors.find((c) => c.id === (back?.color ?? picked[id] ?? kept?.color)) ?? colors[0])?.id, art = artOf(id, color), want = art; // art: the color that shows; want: the one it is changing to
+  const pic = picture(id, art), plain = calm.matches, model = !!spin && (!plain || !!p.calm); // with less motion the tees keep their still pictures
+  const hold = el('div.hold', { tabindex: '0', role: 'slider', 'aria-describedby': 'about', 'aria-valuemin': '0' }, pic), told = el('p.told.quiet', { 'aria-hidden': 'true' });
   if (GARMENTS[id].tall) hold.style.setProperty('--tall', GARMENTS[id].tall); // room for its whole turn
   const deep = (s) => { const a = (s.turn > 90 && s.turn < 270 ? s.turn - 180 : s.turn) * Math.PI / 180; return s.w ? { ...s, x: s.x - Math.sin(a) * GARMENTS[id].deep } : s; }; // on the model a print moves aside a little as it turns
   const stops = plain ? (p.calm ?? p.stops.filter((s) => !s.w)) : p.stops; hold.setAttribute('aria-valuemax', stops.length - 1);
-  const painter = { fresh: false, near() { if (!plain) spin?.near(id, () => { painter.fresh = true; }); }, paint: (cam, at, view) => !!spin?.draw(id, at + main3d(id), { ...view, k: Math.max(1, (view.k + 1) * (view.loose ? ease : 1)) }, cam) };
+  const painter = { fresh: false, near() { if (!plain) spin?.near(art, () => { painter.fresh = true; }); }, paint: (cam, at, view) => !!spin?.draw(art, at + main3d(id), { ...view, k: Math.max(1, (view.k + 1) * (view.loose ? ease : 1)) }, cam) };
   /** The photos under the same camera: until the 3D is here, when there is none, and with less motion. */
-  const photos = () => { const near = el('canvas.near', { 'aria-hidden': 'true' }), flat = new Flat(near, id, [[p.first, 0], ...Object.entries(p.sides ?? {}), [p.first === 'front' ? 'back' : 'front', 180]], plain ? {} : p.near ?? {}, p.white); hold.append(near); mine.painter = flat; mine.path = new Path(stops.map((s) => ({ ...s, ...s.photo }))); close = () => { flat.stop(); }; flat.start().catch((e) => console.warn('Still picture only:', e.message)); return { near, flat }; };
+  const photos = (of) => { const near = el('canvas.near', { 'aria-hidden': 'true' }), flat = new Flat(near, of, [[p.first, 0], ...Object.entries(p.sides ?? {}), [p.first === 'front' ? 'back' : 'front', 180]], plain ? {} : p.near ?? {}, p.white); hold.append(near); return { near, flat }; };
+  let photo = null; const flatten = (next) => { photo = next; mine.painter = next.flat; mine.path = new Path(stops.map((s) => ({ ...s, ...s.photo }))); };
   let hinted = false; const hint = `${matchMedia('(pointer: coarse)').matches ? 'Swipe' : 'Drag'} to look closer`, say = () => { told.textContent = hinted && !mine.loose ? stops[mine.stop].name : hint; }, used = () => { hinted = true; say(); };
   const marks = el('div.marks', { role: 'group', 'aria-label': 'Views' }, ...stops.map(({ name }, i) => el('button', { 'aria-label': name, onclick: () => { used(); mine.goTo(i); } })));
   const arrow = (way, name) => el('button.arrow', { 'aria-label': name, onclick: () => { used(); mine.step(way); } }, way > 0 ? '\u203a' : '\u2039'), row = el('div.row', {}, arrow(-1, 'Previous view'), marks, arrow(1, 'Next view'));
@@ -104,9 +108,21 @@ function piece(id, arrived, back) { // back: the piece and size of a "Buy now" t
   const mine = new Look({ id, hold, painter, path: new Path(stops), whole: () => pic.clientWidth, still: plain, tell, onfirst: () => { hold.classList.add('live'); setTimeout(() => { if (look === mine) mine.painter.near(); }, 900); } });
   mine.stop = 0; tell(0);
   /** The 3D takes over in the same view; the photo, if there was one, melts away over it. */
-  const solid = (photo) => { spin.canvas.className = 'near'; hold.prepend(spin.canvas); mine.painter = painter; mine.path = new Path(stops.map(deep)); painter.fresh = true; mine.enter(arrived); if (photo) { mine.draw(); mine.painter.near(); photo.near.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished.catch(() => {}).then(() => { photo.near.remove(); photo.flat.stop(); }); } };
-  if (model && spin.has(id)) solid(); else { const photo = photos(); if (model) spin.load(id).then(() => { mine.incoming = () => { if (look === mine && spin?.has(id)) solid(photo); }; }).catch((e) => console.warn('No model:', e.message)); }
-  look = mine; const eye = new IntersectionObserver(([e]) => { mine.away = !e.isIntersecting; }); eye.observe(hold); const shut = close; close = () => { eye.disconnect(); shut(); };
+  const solid = () => { const was = photo; photo = null; spin.canvas.className = 'near'; hold.prepend(spin.canvas); mine.painter = painter; mine.path = new Path(stops.map(deep)); painter.fresh = true; mine.enter(arrived); if (was) { mine.draw(); mine.painter.near(); was.near.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished.catch(() => {}).then(() => { was.near.remove(); was.flat.stop(); }); } };
+  const rise = () => { const of = art; if (model) spin?.load(of).then(() => { mine.incoming = () => { if (look === mine && want === of && art === of && mine.painter !== painter && spin?.has(of)) solid(); }; }).catch((e) => console.warn('No model:', e.message)); };
+  if (model && spin.has(art)) solid(); else { flatten(photos(art)); photo.flat.start().catch((e) => console.warn('Still picture only:', e.message)); rise(); }
+  /** Another color in the same view: it takes over once it is here, until then the old one stays. False when it did not come. */
+  const wear = async (next) => {
+    want = next; const late = () => look !== mine || want !== next;
+    if (next === art) { if (mine.painter !== painter) rise(); return true; }
+    if (mine.painter === painter) try { await Promise.race([spin.load(next), new Promise((_, no) => { setTimeout(no, SOON, Error('not here yet')); })]); if (late()) return true; art = next; painter.fresh = true; painter.near(); pic.replaceChildren(...pair(id, art)); return true; } catch (e) { console.warn('Photos first:', e.message); if (late()) return true; }
+    const old = photo, now = photos(next), drop = (it) => { it?.near.remove(); it?.flat.stop(); };
+    try { await Promise.race([now.flat.start(), new Promise((_, no) => { setTimeout(no, LATE, Error('no answer')); })]); } catch { drop(now); if (late()) return true; want = art; if (mine.painter !== painter) rise(); return false; }
+    if (late()) { drop(now); return true; }
+    art = next; if (mine.painter === painter) { spin?.canvas.remove(); Object.assign(mine, { idle: null, extra: 0, unwind: null }); mine.free(false); }
+    flatten(now); drop(old); mine.draw(); pic.replaceChildren(...pair(id, art)); rise(); return true;
+  };
+  look = mine; const eye = new IntersectionObserver(([e]) => { mine.away = !e.isIntersecting; }); eye.observe(hold); close = () => { eye.disconnect(); photo?.flat.stop(); };
   hold.addEventListener('pointerdown', (e) => { if (!e.isPrimary || e.button || hold.classList.contains('flying') || e.timeStamp - born < DOUBLE_TAP) return; hold.setPointerCapture(e.pointerId); mine.grab(e); });
   let early = null; // a swipe or a tap while the piece still flies in: remembered, and carried out when it lands. The flying piece itself lets every touch through, so they arrive at the page under it
   const born = performance.now(), here = (e) => (e.target.matches('.one, .look')) && e.clientX < $('.look').getBoundingClientRect().right && e.clientY < row.getBoundingClientRect().top;
@@ -128,12 +144,12 @@ function piece(id, arrived, back) { // back: the piece and size of a "Buy now" t
 
   const said = el('p.said', { role: 'status' }), sizes = el('div.sizes', { role: 'radiogroup', 'aria-label': 'Size' }, ...Object.keys(SIZES).map((n) => el('label', {}, el('input', { type: 'radio', name: 'size', value: n, 'aria-label': `Size ${n}` }), el('span', {}, n))));
   sizes.onchange = () => { said.textContent = ''; };
-  const noSize = () => { said.textContent = 'Choose a size first'; $('input', sizes).focus(); }, kept = back?.size ?? Bag.tried(id); // back from Stripe: the size is still chosen
-  if (kept) $(`[value="${kept}"]`, sizes).checked = true; if (back) said.textContent = 'Checkout canceled. Nothing was charged.';
+  const noSize = () => { said.textContent = 'Choose a size first'; $('input', sizes).focus(); }; // back from Stripe: the size is still chosen
+  if (kept) $(`[value="${kept.size}"]`, sizes).checked = true; if (back) said.textContent = 'Checkout canceled. Nothing was charged.';
   const add = el('button.add', { onclick: () => {
     const size = $(':checked', sizes)?.value;
     if (!size) { noSize(); return; }
-    if (!Bag.add(id, size)) { said.textContent = FULL; return; }
+    if (!Bag.add({ id, size, color })) { said.textContent = FULL; return; }
     if (!plain) give(); tally(); said.replaceChildren(`Size ${size} added. `, el('a', { href: '#bag' }, 'See bag'));
   } }, 'Add to bag');
   /** This one piece straight to Stripe's page. The bag is neither sent nor changed. */
@@ -142,62 +158,86 @@ function piece(id, arrived, back) { // back: the piece and size of a "Buy now" t
     const size = $(':checked', sizes)?.value;
     if (!size) { noSize(); return; }
     if (!CHECKOUT) { said.replaceChildren(...offSale()); return; }
-    const lock = (on) => { sizes.inert = add.inert = on; if (on) buy.setAttribute('aria-disabled', 'true'); else buy.removeAttribute('aria-disabled'); };
+    const lock = (on) => { dots.inert = sizes.inert = add.inert = on; if (on) buy.setAttribute('aria-disabled', 'true'); else buy.removeAttribute('aria-disabled'); };
     lock(true); said.textContent = Bag.count() ? 'Opening checkout for this piece only' : 'Opening checkout';
-    const problem = await Bag.checkout({ id, size, qty: 1 }, () => look !== mine); if (problem) { lock(false); said.textContent = problem; }
+    if (!(await Bag.open())) { lock(false); said.replaceChildren(...offSale()); return; }
+    if (look !== mine) return; // the buyer has gone on to something else
+    const problem = await Bag.checkout({ id, size, qty: 1, color }, () => look !== mine); if (problem) { lock(false); said.textContent = problem; }
   } }, 'Buy now');
   /** The piece goes softly to the bag: as it stands there now, or, close to a print, as its whole picture. */
   const give = () => {
     const r = hold.getBoundingClientRect(), side = pic.clientWidth; if (r.bottom < 0 || !hold.classList.contains('live')) return;
-    if (mine.box().frame) { const high = Math.min(side * 1.25, r.height) * .8; toBag(still(id, p.first).cloneNode(), { x: r.x + (r.width - high * .8) / 2, y: r.y + (r.height - high) / 2, width: high * .8, height: high }, $('.bag')); return; }
+    if (mine.box().frame) { const high = Math.min(side * 1.25, r.height) * .8; toBag(still(art, p.first).cloneNode(), { x: r.x + (r.width - high * .8) / 2, y: r.y + (r.height - high) / 2, width: high * .8, height: high }, $('.bag')); return; }
     mine.last = ''; mine.draw(); const now = $('.near', hold), copy = el('canvas', { width: now.width, height: now.height }); copy.getContext('2d').drawImage(now, 0, 0); toBag(copy, r, $('.bag')); // copied in the same moment it is drawn
   };
+  /* The colors: only where there is a choice. The name, the button and the garment follow the dot. */
+  const title = el('h1'), about = el('p.unseen', { id: 'about' }), dots = el('div.dots', { role: 'radiogroup', 'aria-label': 'Color', hidden: colors.length < 2 }, ...(colors.length < 2 ? [] : colors.map((c) => { const spot = el('span'); spot.style.setProperty('--dye', c.dot); return el('label', {}, el('input', { type: 'radio', name: 'color', value: c.id, 'aria-label': c.name }), spot); })));
+  const name = () => { title.textContent = nameOf(id, color); about.textContent = altOf(id, color); hold.setAttribute('aria-label', `Look closer: ${title.textContent}`); if (colors.length < 2) return;
+    const { dot } = colors.find((c) => c.id === color); $(`[value="${color}"]`, dots).checked = true; add.classList.add('dyed'); add.style.setProperty('--dye', dot); add.style.setProperty('--on', inkOn(dot)); };
+  const choose = (c) => { picked[id] = color = c; name(); document.title = `${title.textContent}. ${TITLE}`; };
+  let asks = 0; dots.onchange = async (e) => { const ask = ++asks, before = colors.find((c) => artOf(id, c.id) === art).id, to = e.target.value; said.textContent = ''; choose(to); add.inert = buy.inert = true; const came = await wear(artOf(id, to)); if (ask !== asks) return; add.inert = buy.inert = false; if (!came) { choose(before); said.textContent = 'That color did not load. Please try again.'; } };
+  name();
   const help = fit(p, el);
   return [el('article.one', soon,
-    el('div.look', {}, hold, row, told, el('p.unseen', { id: 'about' }, alt)),
+    el('div.look', {}, hold, row, told, about),
     el('div.words', {},
-      el('div.buy', {}, el('h1', {}, p.name), el('p.price', {}, money(PRICES[id] * 100)), el('div.pick', {}, el('span', {}, 'Select size'), p.small ? el('span.quiet', {}, 'Runs small') : null, help.button), sizes, said, add, buy, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), ...notes(el), help.sheet),
+      el('div.buy', {}, title, el('p.price', {}, money(PRICES[id] * 100)), dots, el('div.pick', {}, el('span', {}, 'Select size'), p.small ? el('span.quiet', {}, 'Runs small') : null, help.button), sizes, said, add, SETTINGS.tax.on ? '' : buy /* there is nowhere here to answer the Texas question */, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), ...notes(el), help.sheet),
       el('section.cloth', { 'aria-label': 'The cloth' },
         el('p.weight', {}, el('span', {}, String(p.gsm), el('small', {}, 'gsm')), el('small.oz', {}, `${p.oz} oz`)),
         el('ul.lines', {}, ...[...p.lines, ORIGIN[id]].filter(Boolean).map((l) => el('li', {}, l))), p.verse ? fold('verse', ...p.verse) : '',
         fold('', 'Details and care', el('p', {}, p.more)), fold('', 'Shipping', el('p', {}, DELIVERY[id]), LINKS.Shipping ? el('p', {}, el('a.link', { href: LINKS.Shipping }, 'Shipping page')) : ''))))];
 }
 const offSale = () => [`${CHECKOUT ? '' : 'Design preview. '}Not on sale yet. `, el('a', { href: WAITLIST }, 'Join the waitlist')];
+let texas = null; // the answer to "Shipping to Texas?", while tax is on
+const taxOn = (total) => (SETTINGS.tax.on && texas ? Math.round(total * Math.round(SETTINGS.tax.percent * 100) / 10000) : 0); // cents
+const keyOf = (l) => `${artOf(l.id, l.color)}-${l.size}`; // names a bag line
 function basket(canceled) {
   const sum = (list) => bill(list.reduce((n, b) => n + PRICES[b.id] * b.qty, 0) * 100), bag = Bag.read(), { shipping, total, missing } = sum(bag), said = el('p.said', { role: 'status' }, canceled && bag.length ? 'Checkout canceled. Nothing was charged and your bag is still here.' : '');
   const pay = el('button.add', { onclick: async () => {
     if (pay.hasAttribute('aria-disabled')) return;
     pay.setAttribute('aria-disabled', 'true'); said.textContent = 'Opening checkout';
-    const problem = await Bag.checkout(); if (problem) { pay.removeAttribute('aria-disabled'); said.textContent = problem; }
+    if (SETTINGS.tax.on && texas === null) { pay.removeAttribute('aria-disabled'); said.textContent = 'Please say if it ships to Texas.'; return; }
+    const problem = await Bag.checkout(null, () => !main.contains(pay) /* the bag was changed or left meanwhile */, texas); if (problem) { pay.removeAttribute('aria-disabled'); said.textContent = problem; }
   } }, 'Checkout');
+  /* Tax is asked for before Stripe's page, where the address is typed. It is worked out on the pieces and shipping, as the server does. */
+  const ask = (yes, label) => el('label', {}, el('input', { type: 'radio', name: 'texas', 'data-key': `texas-${label}`, checked: texas === yes, onchange: () => change(() => { texas = yes; }, `texas-${label}`) }), ` ${label}`);
+  const tax = taxOn(total);
   const wait = () => [el('p.said', {}, ...offSale())], end = el('div', {}, ...(CHECKOUT ? [] : wait()));
-  if (CHECKOUT) Bag.open().then((on) => end.replaceChildren(...(on ? [...notes(el), pay, el('p.note', {}, 'Test checkout: no real money is taken.')] : wait())));
+  if (CHECKOUT) Bag.open().then((on) => end.replaceChildren(...(on ? [...notes(el), pay, ...(on === 'test' ? [el('p.note', {}, 'Test checkout: no real money is taken.')] : [])] : wait())));
   /** Changes a line and draws the bag again in the same place; the same button keeps the focus. */
   const change = (how, key) => { how(); tally(); const at = [...main.querySelectorAll('.basket li')].findIndex((e) => e.contains(document.activeElement)), find = (k) => $(`[data-key="${k}"]:not(:disabled)`, main);
-    main.replaceChildren(...basket()); const now = Bag.read(), left = [...main.querySelectorAll('[data-key$="-remove"]')], b = now.find((l) => key.startsWith(`${l.id}-${l.size}-`));
+    main.replaceChildren(...basket()); const now = Bag.read(), left = [...main.querySelectorAll('[data-key$="-remove"]')], b = now.find((l) => key.startsWith(`${keyOf(l)}-`));
     (find(key) ?? find(key.replace(/-more$/, '-less')) ?? left[Math.min(Math.max(at, 0), left.length - 1)] ?? $('.basket a', main)).focus({ preventScroll: true }); // the line is gone: on to the next one
-    news.textContent = `${b ? `${PIECES[b.id].name}, size ${b.size}, quantity ${b.qty}` : 'Removed'}. ${now.length ? `Total ${money(sum(now).total)}, ${sum(now).missing ? `${money(sum(now).missing)} more for free shipping` : 'free shipping'}` : 'Your bag is empty'}`; };
+    news.textContent = `${b ? `${nameOf(b.id, b.color)}, size ${b.size}, quantity ${b.qty}` : 'Removed'}. ${now.length ? `Total ${money(sum(now).total + taxOn(sum(now).total))}, ${sum(now).missing ? `${money(sum(now).missing)} more for free shipping` : 'free shipping'}` : 'Your bag is empty'}`; };
   const row = (b) => {
-    const of = `${PIECES[b.id].name}, size ${b.size}`, key = `${b.id}-${b.size}`, button = (name, does, how, sign, off) => el('button', { 'data-key': `${key}-${does}`, 'aria-label': `${name} ${of}`, disabled: off, onclick: () => change(() => how(b.id, b.size), `${key}-${does}`) }, sign);
-    const size = el('select', { 'data-key': `${key}-size`, 'aria-label': `Size of ${PIECES[b.id].name}, now ${b.size}`, onchange: () => { const to = size.value; if (Bag.resize(b.id, b.size, to)) change(() => {}, `${b.id}-${to}-${matchMedia('(pointer: coarse)').matches ? 'line' : 'size'}`); /* on a phone the focus on a size list opens it */ else { size.value = b.size; said.textContent = FULL; } } }, ...Object.keys(SIZES).map((n) => el('option', { value: n }, n))); size.value = b.size;
-    return el('li', { tabindex: '-1', 'data-key': `${key}-line` }, el('img', { 'data-id': b.id, src: `img/${b.id}-${PIECES[b.id].first}.webp`, width: 72, height: 90, decoding: 'sync', alt: '' }),
-      el('div', {}, el('a', { href: `#${b.id}` }, PIECES[b.id].name), el('label.quiet.resize', {}, 'Size ', size), el('p.quiet.when', {}, `Usually ${DAYS[b.id]} days`),
-        el('div.steps', { role: 'group', 'aria-label': `Quantity of ${of}` }, button('One less', 'less', Bag.less, '\u2212', false), el('span', {}, String(b.qty)), button('One more', 'more', Bag.add, '+', !Bag.fits(b.id, b.size))), button('Remove', 'remove', Bag.remove, 'Remove', false)),
+    const name = nameOf(b.id, b.color), of = `${name}, size ${b.size}`, key = keyOf(b), button = (says, does, how, sign, off) => el('button', { 'data-key': `${key}-${does}`, 'aria-label': `${says} ${of}`, disabled: off, onclick: () => change(() => how(b), `${key}-${does}`) }, sign);
+    const size = el('select', { 'data-key': `${key}-size`, 'aria-label': `Size of ${name}, now ${b.size}`, onchange: () => { const to = size.value; if (Bag.resize(b, to)) change(() => {}, `${keyOf({ ...b, size: to })}-${matchMedia('(pointer: coarse)').matches ? 'line' : 'size'}`); /* on a phone the focus on a size list opens it */ else { size.value = b.size; said.textContent = FULL; } } }, ...Object.keys(SIZES).map((n) => el('option', { value: n }, n))); size.value = b.size;
+    return el('li', { tabindex: '-1', 'data-key': `${key}-line` }, el('img', { 'data-id': b.id, src: `img/${artOf(b.id, b.color)}-${PIECES[b.id].first}.webp`, width: 72, height: 90, decoding: 'sync', alt: '' }),
+      el('div', {}, el('a', { href: `#${b.id}`, onclick: () => { picked[b.id] = b.color; } }, name), el('label.quiet.resize', {}, 'Size ', size), el('p.quiet.when', {}, `Usually ${DAYS[b.id]} days`),
+        el('div.steps', { role: 'group', 'aria-label': `Quantity of ${of}` }, button('One less', 'less', Bag.less, '\u2212', false), el('span', {}, String(b.qty)), button('One more', 'more', Bag.add, '+', !Bag.fits(b))), button('Remove', 'remove', Bag.remove, 'Remove', false)),
       el('p', {}, money(PRICES[b.id] * b.qty * 100)));
   };
-  return [el('section.basket', {}, el('h1', {}, 'Bag'), ...(bag.length ? [el('ul', {}, ...bag.map(row)), el('p.sum', {}, el('span', {}, shipping ? 'Shipping' : 'Free shipping'), el('span', {}, money(shipping))), missing ? el('p.quiet', {}, `${money(missing)} more for free shipping`) : null, el('p.total', {}, el('span', {}, 'Total'), el('span', {}, money(total))),
+  /* Up to two pieces that are not in the bag. First those that make shipping free, the cheapest of them before the others. */
+  const cents = (id) => PRICES[id] * 100, rest = Object.keys(PIECES).filter((id) => !bag.some((b) => b.id === id) && Bag.fits({ id })), frees = (id) => cents(id) >= missing;
+  const offer = [...rest.filter(frees).sort((a, b) => cents(a) - cents(b)), ...rest.filter((id) => !frees(id))].slice(0, MORE).map((id) => ({ id, color: colorsOf(id)[0]?.id }));
+  const more = (o) => { const name = nameOf(o.id, o.color); return el('li', {}, el('img', { 'data-id': o.id, src: `img/${artOf(o.id, o.color)}-${PIECES[o.id].first}.webp`, width: 72, height: 90, alt: '' }),
+    el('div', {}, el('a', { href: `#${o.id}`, onclick: () => { picked[o.id] = o.color; } }, name), PIECES[o.id].small ? el('p.quiet', {}, 'Runs small') : null), el('p', {}, money(cents(o.id))),
+    el('div.adds', { role: 'group', 'aria-label': `Add ${name}` }, el('span.quiet', {}, 'Add size'), ...Object.keys(SIZES).map((size) => el('button', { 'aria-label': `Add ${name}, size ${size}`, onclick: () => change(() => Bag.add({ ...o, size }), `${keyOf({ ...o, size })}-more`) }, size)))); };
+  return [el('section.basket', {}, el('h1', {}, 'Bag'), ...(bag.length ? [el('ul', {}, ...bag.map(row)), ...(offer.length ? [el('h2.also.quiet', {}, 'Also in the shop'), el('ul.more', {}, ...offer.map(more))] : []), el('p.sum', {}, el('span', {}, shipping ? 'Shipping' : 'Free shipping'), el('span', {}, money(shipping))), missing ? el('p.quiet', {}, `${money(missing)} more for free shipping`) : null, ...(SETTINGS.tax.on ? [el('fieldset.texas', {}, el('legend', {}, 'Shipping to Texas?'), ask(true, 'Yes'), ask(false, 'No')), ...(tax ? [el('p.sum', {}, el('span', {}, `${SETTINGS.tax.name} ${SETTINGS.tax.percent}%`), el('span', {}, money(tax)))] : [])] : []), el('p.total', {}, el('span', {}, 'Total'), el('span', {}, money(total + tax))),
     new Set(bag.map((b) => DAYS[b.id])).size > 1 ? el('p.note', {}, 'Your order may arrive in two parcels.') : '', said, end] : [el('p.said', {}, 'Your bag is empty. ', el('a', { href: '#' }, 'See the pieces'))]))];
 }
 function thanks() {
   Bag.paid(); tally();
-  return [el('section.basket.done', {}, el('h1', {}, 'Thank you'), el('p.said', {}, 'If your payment went through, your order is in. ', el('a', { href: '#' }, 'See the pieces')), el('p.note', {}, 'Test checkout: no real money was taken.'))];
+  const back = el('a', { href: '#' }, 'See the pieces'), said = el('p.said', {}, 'If your payment went through, your order is in. ', back);
+  Bag.order((o) => said.replaceChildren(`Your order number is ${o.order}. ${o.mailed ? 'We sent a confirmation to your email. ' : ''}`, ...(o.id ? [el('a', { href: `order.html#${o.id}` }, 'Follow your order'), '. '] : []), back));
+  return [el('section.basket.done', {}, el('h1', {}, 'Thank you'), said)];
 }
-/** The second half of a double tap on a link must not press what the new page shows at the same place. */
+/** The second half of a double tap on a link, or on a size in the bag's suggestions, must not press what then stands at the same place. */
 let opened = null;
 addEventListener('click', (e) => {
   if (!e.detail) return; // from the keyboard
-  if (opened && e.timeStamp - opened.timeStamp < DOUBLE_TAP && Math.hypot(e.clientX - opened.clientX, e.clientY - opened.clientY) < SAME_PLACE) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-  opened = e.target.closest('a[href^="#"]') ? e : null;
+  if (opened && e.timeStamp - opened.timeStamp < (opened.target.closest('.adds') ? 2 : 1) * DOUBLE_TAP && Math.hypot(e.clientX - opened.clientX, e.clientY - opened.clientY) < SAME_PLACE) { e.preventDefault(); e.stopImmediatePropagation(); opened = e; return; }
+  opened = e.target.closest('a[href^="#"], .adds button') ? e : null;
 }, true);
 const tally = () => { count.textContent = Bag.count(); };
 const news = el('p.unseen', { role: 'status' }); document.body.append(news); // read aloud after a change in the bag
@@ -216,7 +256,7 @@ function page() {
   if (known && was === 'bag') angles[id] = 0; // it comes out of its small picture there
   const old = plain ? null : swap(main); close(); close = () => {}; look = null; const gone = tiles; tiles = [];
   main.replaceChildren(...(known ? piece(id, !!from && !!spin?.has(id), back) : view ? VIEWS[id]() : home()));
-  was = known || view ? id : ''; $('.back').hidden = !was; document.title = known ? `${PIECES[id].name}. ${TITLE}` : view ? `${id === 'thanks' ? 'Thank you' : 'Bag'}. ${TITLE}` : TITLE;
+  was = known || view ? id : ''; $('.back').hidden = !was; document.title = known ? `${$('main h1').textContent}. ${TITLE}` : view ? `${id === 'thanks' ? 'Thank you' : 'Bag'}. ${TITLE}` : TITLE;
   scrollTo(0, was ? 0 : place); if (!first) ((!was && flier && $(`main a.g[href="#${flier}"]`)) || main).focus({ preventScroll: true }); // back on the front page: on the piece you came from
   for (const t of tiles) { const r = t.pic.getBoundingClientRect(); t.seen = r.bottom > 0 && r.top < innerHeight; t.ready = !!spin?.has(t.id); } if (tiles.length && spin) turnAll(0); // drawn before anyone sees the page
   if (look && spin?.has(id)) { if (look.idle) look.extra = short(angles[id] ?? 0); look.tick(0, performance.now(), paused); }
