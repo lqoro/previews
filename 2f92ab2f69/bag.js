@@ -46,22 +46,32 @@ export function open() {
 
 // Marks a tab that really left for Stripe, so a bare link to #thanks empties nothing.
 const WENT = 'lqc-went';
+// A trip with "Buy now": its one piece and size. It is never marked as WENT, so the bag stays as it is.
+const ONE = 'lqc-one';
+const one = () => { try { const l = JSON.parse(sessionStorage.getItem(ONE)); return valid(l) ? l : null; } catch { return null; } };
+/** The size this piece was last taken to Stripe in, for a buyer who comes back with the Back button. */
+export const tried = (id) => { const l = one(); return l?.id === id ? l.size : null; };
 export function paid() {
-  try { if (sessionStorage.getItem(WENT)) { empty(); sessionStorage.removeItem(WENT); } } catch { /* storage blocked: the bag was never saved */ }
+  try { sessionStorage.removeItem(ONE); if (sessionStorage.getItem(WENT)) { empty(); sessionStorage.removeItem(WENT); } } catch { /* storage blocked: the bag was never saved */ }
 }
+/** Back from Stripe without paying. Returns the piece of a "Buy now" trip, or null when it was the bag. */
 export function backedOut() {
-  try { sessionStorage.removeItem(WENT); } catch { /* storage blocked */ }
+  const was = one();
+  try { sessionStorage.removeItem(WENT); sessionStorage.removeItem(ONE); } catch { /* storage blocked */ }
+  return was;
 }
 
-/** Leaves for Stripe's page, or returns the sentence to show the buyer. */
-export async function checkout() {
+/** Leaves for Stripe's page, or returns the sentence to show the buyer. single: one piece bought by itself, { id, size, qty: 1 }.
+ * stay: asked when the answer is there; true when the buyer has gone on to something else. */
+export async function checkout(single = null, stay = () => false) {
   const sorry = 'Checkout did not open. Please try again.';
   try {
     const answer = await fetch('api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(25000),
-      body: JSON.stringify({ items: lines.map((l) => ({ piece: l.id, size: Number(l.size), qty: l.qty })) }) });
+      body: JSON.stringify({ items: (single ? [single] : lines).map((l) => ({ piece: l.id, size: Number(l.size), qty: l.qty })) }) });
     const { url, error } = await answer.json();
     if (answer.ok && typeof url === 'string' && url.startsWith('https://checkout.stripe.com/')) {
-      try { sessionStorage.setItem(WENT, '1'); } catch { /* storage blocked */ }
+      if (stay()) return null;
+      try { if (single) { sessionStorage.setItem(ONE, JSON.stringify(single)); sessionStorage.removeItem(WENT); } else { sessionStorage.setItem(WENT, '1'); sessionStorage.removeItem(ONE); } } catch { /* storage blocked */ }
       location.assign(url); return null;
     }
     return typeof error === 'string' ? error : sorry;

@@ -49,6 +49,7 @@ export class Look {
     this.v = e.type !== 'pointerup' || time < 0.008 ? 0 : Math.max(-4, Math.min(4, -(e.clientX - x) / g.wide / time));
     const on = this.still ? ON_STILL : ON, went = (g.now ?? this.s) - g.s, to = Math.abs(this.v) > FLICK ? this.path.next(this.s, this.v) : went > on ? g.high : went < -on ? g.low : this.path.nearest(this.s); // the same short swipe moves on, on every leg
     this.goal = this.still && e.type !== 'pointerup' ? this.path.nearest(g.s) : Math.max(g.low, Math.min(g.high, to)); // one drag, one stop; none when the page took the finger to scroll
+    if (g.to !== null && Math.abs(this.v) > FLICK && Math.sign(g.to - g.s) === Math.sign(this.v)) this.goal = this.path.next(g.to, this.v); // quick swipes one after the other: each is one more view
     if (this.still) { this.s = this.goal; this.rest(); return false; }
     this.mode = 'settle'; return false;
   }
