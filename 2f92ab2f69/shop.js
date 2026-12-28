@@ -29,7 +29,7 @@ const el = (what, set = {}, ...kids) => {
 let paused = false;
 const SAME_PLACE = 24; // css pixels between two taps of a double tap
 const DOUBLE_TAP = 300; // ms: a second tap this soon belongs to the one that opened the piece
-const FULL = 'The bag holds 5 of one kind and 10 pieces in all', MORE = 2; // pieces suggested in the bag
+const FULL = 'The bag holds 5 of one kind and 10 pieces in all.', MORE = 2; // pieces suggested in the bag
 const LATE = 8000; // ms a new color's photos may take
 const SOON = 400; // ms a new color may take in 3D before its photos stand in
 const SLUGS = { pink: '', 'dark-green': 'green', black: 'black', 'jujube-red': 'wine' };
@@ -107,8 +107,11 @@ function home() {
   return [el('h1.unseen', {}, 'LQC shop, design preview'), FREE_LINE ? el('p.free', {}, FREE_LINE) : '', el('div.room', {}, ...links)];
 }
 function piece(id, arrived, back, routeColor) { // back: the piece, size and color of a "Buy now" that was canceled at Stripe
-  const bagRow = fromBag?.id === id ? fromBag : null; fromBag = null;
-  const p = PIECES[id], colors = colorsOf(id), kept = back ?? Bag.tried(id); let color = (colors.find((c) => c.id === (back?.color ?? bagRow?.color ?? routeColor)) ?? colors[0])?.id, art = artOf(id, color), want = art; // art: the color that shows; want: the one it is changing to
+  const rawBag = fromBag?.id === id ? fromBag : history.state?.bagRow; fromBag = null;
+  const p = PIECES[id], colors = colorsOf(id), kept = back ?? Bag.tried(id); let color = (colors.find((c) => c.id === (back?.color ?? routeColor)) ?? colors[0])?.id, art = artOf(id, color), want = art; // art: the color that shows; want: the one it is changing to
+  const bagRow = !back && rawBag?.id === id && rawBag.color === color && Bag.read().some((l) => l.id === id && l.size === rawBag.size && l.color === color) ? rawBag : null;
+  if (bagRow) history.replaceState({ ...history.state, bagRow }, '', location.href);
+  else if (history.state?.bagRow) { const { bagRow: _, ...rest } = history.state; history.replaceState(rest, '', location.href); }
   const pic = picture(id, art), plain = calm.matches, model = !!spin && (!plain || !!p.calm); // with less motion the tees keep their still pictures
   const hold = el('div.hold', { tabindex: '0', role: 'slider', 'aria-describedby': 'about', 'aria-valuemin': '0' }, pic), told = el('p.told.quiet', { 'aria-hidden': 'true' }), about = el('p.unseen', { id: 'about' });
   if (GARMENTS[id].tall) hold.style.setProperty('--tall', GARMENTS[id].tall); // room for its whole turn
@@ -195,7 +198,7 @@ function piece(id, arrived, back, routeColor) { // back: the piece, size and col
     const size = fitting.chosen();
     if (!size) { noSize(add); return; }
     if (!Bag.add({ id, size, color })) { said.textContent = FULL; return; }
-    if (!plain) give(); tally(); said.replaceChildren(`Size ${size} added. `, el('a', { href: '#bag' }, 'See bag'));
+    if (!plain) give(); tally(); said.replaceChildren(`Size ${size} added. `, el('a', { href: '#bag' }, 'View bag'));
   } }, 'Add to bag');
   /** This one piece straight to Stripe's page. The bag is neither sent nor changed. */
   const buy = el('button.now', { onclick: async () => {
@@ -223,9 +226,9 @@ function piece(id, arrived, back, routeColor) { // back: the piece, size and col
     goes.replaceChildren(el('a', { href: hashOf(mate.id, mate.color) }, el('img', { 'data-id': mate.id, src: `img/${artOf(mate.id, mate.color)}-${PIECES[mate.id].first}.webp`, width: 72, height: 90, alt: '' }), el('span', {}, el('span.quiet', {}, 'Goes with '), nameOf(mate.id, mate.color), ' ', el('span.cost', {}, money(PRICES[mate.id] * 100))))); };
   const name = () => { partner(); title.textContent = nameOf(id, color); about.textContent = altOf(id, color, sideOf(stops[mine.stop])); hold.setAttribute('aria-label', `Look closer: ${title.textContent}`); if (colors.length < 2) { fitting.dye(null, null, title.textContent); return; }
     const { dot } = colors.find((c) => c.id === color); $(`[value="${color}"]`, dots).checked = true; add.classList.add('dyed'); add.style.setProperty('--dye', dot); add.style.setProperty('--on', inkOn(dot)); fitting.dye(dot, inkOn(dot), title.textContent); };
-  const choose = (c) => { color = c; name(); if (look === mine) history.replaceState(history.state, '', hashOf(id, c)); document.title = `${title.textContent}. ${TITLE}`; };
+  const choose = (c) => { color = c; name(); if (look === mine) { const state = history.state?.bagRow && history.state.bagRow.color !== c ? (({ bagRow: _, ...rest }) => rest)(history.state) : history.state; history.replaceState(state, '', hashOf(id, c)); } document.title = `${title.textContent}. ${TITLE}`; };
   let asks = 0;
-  const pickColor = async (to) => { if (to === color) return; const ask = ++asks, before = colors.find((c) => artOf(id, c.id) === art).id; said.textContent = ''; choose(to); add.inert = buy.inert = true; if (ring && !ring.ready) await Promise.race([ring.loadAll(), new Promise((r) => { setTimeout(r, SOON); })]); if (ask !== asks || look !== mine) return; ring?.to(colors.findIndex((c) => c.id === to)); const came = await wear(artOf(id, to)); if (ask !== asks) return; add.inert = buy.inert = false; if (!came) { lost(artOf(id, before)); return; } colorNews.textContent = `${id === 'hoodie' ? 'Jacket' : p.name} preview updated to ${colors.find((c) => c.id === to).name}`; };
+  const pickColor = async (to) => { if (to === color) return; const ask = ++asks, before = colors.find((c) => artOf(id, c.id) === art).id; said.textContent = ''; choose(to); add.inert = buy.inert = true; if (ring && !ring.ready) await Promise.race([ring.loadAll(), new Promise((r) => { setTimeout(r, SOON); })]); if (ask !== asks || look !== mine) return; ring?.to(colors.findIndex((c) => c.id === to)); const came = await wear(artOf(id, to)); if (ask !== asks) return; add.inert = buy.inert = false; if (!came) { lost(artOf(id, before)); return; } colorNews.textContent = `${id === 'hoodie' ? 'Zip hoodie' : p.name} preview updated to ${colors.find((c) => c.id === to).name}`; };
   /** The color did not come: back to the one before. */
   const lost = (of) => { const c = colors.findIndex((x) => artOf(id, x.id) === of); choose(colors[c].id); ring?.to(c); said.textContent = 'That color did not load. Please try again.'; };
   dots.onchange = (e) => pickColor(e.target.value);
@@ -239,7 +242,7 @@ function piece(id, arrived, back, routeColor) { // back: the piece, size and col
       el('div.buy', {}, title, el('p.price', {}, money(PRICES[id] * 100)), el('div.pick', {}, el('span', {}, 'Select size'), p.small ? el('span.quiet', {}, 'Runs small') : null, help.button, fitting.edit), fitting.slot, dots, add, SETTINGS.tax.on ? '' : buy /* there is nowhere here to answer the Texas question */, said, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), ...notes(el), goes, help.sheet, fitting.sheet),
       el('section.cloth', { 'aria-label': 'The cloth' },
         el('p.weight', {}, el('span', {}, String(p.gsm), el('small', {}, 'gsm')), el('small.oz', {}, `${p.oz} oz`)),
-        el('ul.lines', {}, ...[...p.lines, ORIGIN[id]].filter(Boolean).map((l) => el('li', {}, l))), p.verse ? fold('verse', ...p.verse) : '',
+        el('ul.lines', {}, ...[p.lines[0], ORIGIN[id], ...p.lines.slice(1)].filter(Boolean).map((l) => el('li', {}, l))), p.verse ? fold('verse', ...p.verse) : '',
         fold('', 'Details and care', el('p', {}, p.more)), fold('', 'Shipping', el('p', {}, DELIVERY[id]), LINKS.Shipping ? el('p', {}, el('a.link', { href: LINKS.Shipping }, 'Shipping page')) : ''))))];
 }
 const offSale = () => [`${CHECKOUT ? '' : 'Design preview. '}Not on sale yet. `, el('a', { href: WAITLIST }, 'Join the waitlist')];
@@ -248,7 +251,8 @@ const taxOn = (total) => (SETTINGS.tax.on && texas ? Math.round(total * Math.rou
 const keyOf = (l) => `${artOf(l.id, l.color)}-${l.size}`; // names a bag line
 function basket(canceled) {
   const sheets = []; // the finder and Size help of the pieces offered below the bag
-  const sum = (list) => bill(list.reduce((n, b) => n + PRICES[b.id] * b.qty, 0) * 100), bag = Bag.read(), { shipping, total, missing } = sum(bag), said = el('p.said', { role: 'status' }, canceled && bag.length ? 'Checkout canceled. Nothing was charged and your bag is still here.' : '');
+  const dropMsg = Bag.notice();
+  const sum = (list) => bill(list.reduce((n, b) => n + PRICES[b.id] * b.qty, 0) * 100), bag = Bag.read(), { shipping, total, missing } = sum(bag), said = el('p.said', { role: 'status' }, dropMsg || (canceled && bag.length ? 'Checkout canceled. Nothing was charged and your bag is still here.' : ''));
   const pay = el('button.add', { onclick: async () => {
     if (pay.hasAttribute('aria-disabled')) return;
     pay.setAttribute('aria-disabled', 'true'); said.textContent = 'Opening checkout';
@@ -282,7 +286,7 @@ function basket(canceled) {
     el('div', {}, el('a', { href: hashOf(o.id, o.color) }, name), PIECES[o.id].small ? el('p.quiet', {}, 'Runs small') : null), el('p', {}, money(cents(o.id))),
     joinOffer({ el, ...o, piece: PIECES[o.id], sizes: sizesOf(o.id), name, key, dye, ink: dye ? inkOn(dye) : null, onReady, sheets, onAdd: (size) => change(() => Bag.add({ ...o, size }), `${keyOf({ ...o, size })}-more`) })); };
   return [el('section.basket', {}, el('h1', {}, 'Bag'), ...(bag.length ? [el('ul', {}, ...bag.map(row)), el('p.sum', {}, el('span', {}, shipping ? 'Shipping' : 'Free shipping'), el('span', {}, money(shipping))), missing ? el('p.quiet', {}, `${money(missing)} more for free shipping`) : null, ...(SETTINGS.tax.on ? [el('fieldset.texas', {}, el('legend', {}, 'Shipping to Texas?'), ask(true, 'Yes'), ask(false, 'No')), ...(tax ? [el('p.sum', {}, el('span', {}, `${SETTINGS.tax.name} ${SETTINGS.tax.percent}%`), el('span', {}, money(tax)))] : [])] : []), el('p.total', {}, el('span', {}, 'Total'), el('span', {}, money(total + tax))),
-    new Set(bag.map((b) => DAYS[b.id])).size > 1 ? el('p.note', {}, 'Your order may arrive in two parcels.') : '', said, end, ...(offer.length ? [el('h2.also.quiet', {}, 'Also in the shop'), el('ul.more', {}, ...offer.map(more))] : [])] : [el('p.said', {}, 'Your bag is empty. ', el('a', { href: '#' }, 'See the pieces'))])), ...sheets];
+    new Set(bag.map((b) => DAYS[b.id])).size > 1 ? el('p.note', {}, 'Your order may arrive in two parcels.') : '', said, end, ...(offer.length ? [el('h2.also.quiet', {}, 'Also in the shop'), el('ul.more', {}, ...offer.map(more))] : [])] : [el('p.said', { role: 'status' }, ...(dropMsg ? [dropMsg + ' '] : []), 'Your bag is empty. ', el('a', { href: '#' }, 'See the pieces'))])), ...sheets];
 }
 function thanks() {
   Bag.paid(); tally();
@@ -337,3 +341,4 @@ modeButton.onclick = () => switchMode(); addEventListener('mode', nameMode); nam
 $('footer').append(...Object.entries(LINKS).filter(([, href]) => href).map(([name, href]) => el('a', { href }, name)));
 tally(); page();
 addEventListener('pageshow', (e) => { if (e.persisted) { tally(); page(); } });
+addEventListener('storage', (e) => { if (e.key !== null && e.key !== 'lqc-bag') return; tally(); if (was === 'bag') main.replaceChildren(...basket()); });

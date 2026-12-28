@@ -8,14 +8,31 @@ const hasSize = (id, s) => Object.hasOwn(SIZES, s) && Number(s) <= (LARGEST[id] 
 const valid = (l) => Object.hasOwn(PIECES, l?.id) && hasSize(l.id, l?.size) && Number.isInteger(l.qty) && l.qty >= 1 && l.qty <= MAX_LINE && sold(l);
 const same = (a) => (b) => a.id === b.id && a.size === b.size && a.color === b.color; // a line is a piece in one size and one color
 const whole = (l) => (Object.hasOwn(PIECES, l?.id) ? colored({ ...l, size: l?.size !== undefined ? String(l.size) : l?.size }) : null); // a line saved before there were colors gets the default one
+const NOTICE = 'Some items in your saved bag are no longer available and were removed.';
+let dropped = false;
 function load() {
-  try { const saved = JSON.parse(sessionStorage.getItem(KEY)); return Array.isArray(saved) ? saved.map(whole).filter(valid) : []; } catch { return []; }
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch { return { list: [], changed: false }; }
+  if (!Array.isArray(saved)) return { list: [], changed: false };
+  const list = [];
+  let total = 0, changed = false;
+  for (const raw of saved) {
+    const l = whole(raw);
+    if (!valid(l) || list.some(same(l)) || total + l.qty > MAX_ALL) { changed = true; continue; }
+    list.push({ id: l.id, size: l.size, qty: l.qty, color: l.color });
+    total += l.qty;
+  }
+  return { list, changed };
 }
-let lines = load();
+let { list: lines, changed: initChanged } = load();
+dropped = initChanged;
 function keep(next) {
   lines = next;
-  try { sessionStorage.setItem(KEY, JSON.stringify(lines)); } catch { /* storage blocked: the bag lasts until the page is left */ }
+  try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch { /* storage blocked: the bag lasts until the page is left */ }
 }
+if (initChanged) keep(lines);
+
+export const notice = () => { const msg = dropped ? NOTICE : ''; dropped = false; return msg; };
 
 export const read = () => lines;
 export const count = () => lines.reduce((n, l) => n + l.qty, 0);
@@ -39,7 +56,7 @@ export function resize(from, to) {
     : lines.map((l) => (l === line ? { ...l, size: to } : l)));
   return true;
 }
-export const empty = () => keep([]);
+export const empty = () => { dropped = false; keep([]); };
 
 /** Whether the server can sell at all: 'test', 'live' or false. Anything unclear counts as no. */
 let asked = null; // once a page load: each ask counts toward the daily request limit
@@ -76,8 +93,20 @@ settle();
 addEventListener('pageshow', (e) => {
   if (!e.persisted) return;
   // A kept page holds its old lines in memory; storage may have been emptied since.
-  try { if (sessionStorage.getItem(KEY) !== null) lines = load(); } catch { /* storage blocked: keep the bag in memory */ }
+  try {
+    if (localStorage.getItem(KEY) !== null) {
+      const res = load();
+      lines = res.list; dropped = res.changed;
+      if (res.changed) keep(lines);
+    }
+  } catch { /* storage blocked: keep the bag in memory */ }
   settle();
+});
+addEventListener('storage', (e) => {
+  if (e.key !== null && e.key !== KEY) return;
+  const res = load();
+  lines = res.list; dropped = res.changed;
+  if (res.changed) keep(lines);
 });
 /** Back from Stripe without paying. Returns the piece of a "Buy now" trip, or null when it was the bag. */
 export function backedOut() {

@@ -73,7 +73,7 @@ export function sizeHelp(el, id, piece, sizes) {
     const sheet = el('dialog.fit', { 'aria-labelledby': `fit-help-${id}` });
     sheet.append(el('div', {}, el('div.fit-top', {}, el('h2', { id: `fit-help-${id}` }, 'Size help'),
       el('button.link', { type: 'button', onclick: () => sheet.close() }, 'Close')),
-      el('p', {}, 'No measurements are available for this piece. All available sizes are shown.')));
+      el('p', {}, 'No measurements for this piece. All available sizes are shown.')));
     sheet.onclick = (e) => { if (e.target === sheet) sheet.close(); };
     help = { sheet, button: el('button.help', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => sheet.showModal() }, 'Size help') };
   }
@@ -90,7 +90,7 @@ export function joinOffer({ el, id, piece, sizes, name, key, dye, ink, onAdd, on
   const help = sizeHelp(el, id, piece, sizes);
   help.button.classList.add('fit-help');
   g.choose.setAttribute('aria-label', `Find my size for ${name}`);
-  g.edit.setAttribute('aria-label', `Edit my size for ${name}`);
+  g.edit.setAttribute('aria-label', `Edit fit for ${name}`);
   help.button.setAttribute('aria-label', `Size help for ${name}`);
   g.choose.setAttribute('data-key', `${key}-fit`);
   const options = el('div.fit-options');

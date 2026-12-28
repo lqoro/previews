@@ -9,5 +9,5 @@ export const bill = (goods) => { const free = goods >= FREE_FROM, shipping = fre
 export const FREE_LINE = STANDARD.cents ? (FREE_FROM < Infinity ? `Free shipping on orders ${money(FREE_FROM)}+` : '') : 'Free shipping'; // on the front page; the price of shipping stands in the bag and at Stripe
 const FROM = { us: 'Printed in the US.', abroad: 'Printed and shipped from abroad.' };
 export const DAYS = each((f) => f.days); // printing and delivery together
-export const DELIVERY = each((f) => `${FROM[f.from]} The days include printing and delivery.`);
+export const DELIVERY = each((f) => `${FROM[f.from]} Estimated days include printing and delivery.`);
 export const ORIGIN = each((f) => f.origin);

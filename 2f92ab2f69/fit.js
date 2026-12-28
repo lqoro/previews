@@ -24,7 +24,7 @@ export function fit(p, el, id) {
   const shut = el('button.link', { onclick: () => sheet.close() }, 'Close');
   const sheet = el('dialog.fit', { 'aria-labelledby': 'fit', onclick: (e) => { if (e.target === sheet) sheet.close(); } }, el('div', {},
     el('div.fit-top', {}, el('h2', { id: 'fit' }, 'Size help'), shut),
-    p.small ? el('p', {}, 'Runs small: smaller than standard sizes. Compare the numbers before you pick.') : null,
+    p.small ? el('p', {}, 'Runs small. Compare the numbers before you pick.') : null,
     chart, el('p.quiet', {}, `${nums.map((n) => `${n} = ${SIZES[n]}`).join(', ')}. Garment laid flat. Can vary 0.4 to 1.2 inches (1 to 3 cm).`),
     ...worn,
     el('h3', {}, 'Measure one you own'), el('p', {}, 'Lay a piece that fits you flat, measure it, and pick the closest size.'),

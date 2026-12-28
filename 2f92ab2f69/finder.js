@@ -9,7 +9,7 @@ const round = (n, d = 0) => Number(n.toFixed(d));
 const words = ['Size', 'Shape', 'Fit'];
 const noteWords = {
   small: (sizes) => `Size ${sizes.at(-1)} is our largest and may still sit tight.`,
-  stretch: () => 'The waistband stretches a good way here. Compare the waist in Size help first.',
+  stretch: () => 'The waistband has plenty of stretch. Compare the waist in Size help first.',
   large: (sizes) => `Size ${sizes[0]} is our smallest and may still sit loose.`,
 };
 // How a measured part compares with the designed room, in cm. Up to NEAR is within what garments vary by; more than FAR is a lot.
@@ -158,7 +158,7 @@ export function finder({ el, id, piece, sizes, load, save, forget, suggest, onPi
     const plus = button('+', () => set(shown() + 1), 'finder-nudge');
     minus.setAttribute('aria-label', 'Decrease ' + measure.toLowerCase());
     plus.setAttribute('aria-label', 'Increase ' + measure.toLowerCase());
-    const slider = make('input', { class: 'finder-range', type: 'range', min: low, max: high, step: 1, 'aria-label': measure + ' in ' + (metric ? height ? 'centimetres' : 'kilograms' : height ? 'inches' : 'pounds') });
+    const slider = make('input', { class: 'finder-range', type: 'range', min: low, max: high, step: 1, 'aria-label': measure + ' in ' + (metric ? height ? 'centimeters' : 'kilograms' : height ? 'inches' : 'pounds') });
     const fields = make('div', { class: 'finder-numbers' });
     const readout = make('span', { class: 'finder-range-note', id: noteId });
     slider.setAttribute('aria-describedby', noteId);
@@ -249,7 +249,7 @@ export function finder({ el, id, piece, sizes, load, save, forget, suggest, onPi
   function renderFit() {
     pane.append(heading('Fit'), make('p', { class: 'finder-intro quiet' }, 'How do you want this piece to sit?'), study(),
       group('Fit preference', [['Close', -1], ['As designed', 0], ['Relaxed', 1]], 'feel', live),
-      make('dl', { class: 'finder-fit-words' }, make('dt', {}, 'Close'), make('dd', {}, 'About one size down.'), make('dt', {}, 'As designed'), make('dd', {}, 'The room it was drawn with.'), make('dt', {}, 'Relaxed'), make('dd', {}, 'About one size up.')));
+      make('dl', { class: 'finder-fit-words' }, make('dt', {}, 'Close'), make('dd', {}, 'About one size down.'), make('dt', {}, 'As designed'), make('dd', {}, 'The room it was designed with.'), make('dt', {}, 'Relaxed'), make('dd', {}, 'About one size up.')));
     live(); actions(button('Back', () => move(1), 'finder-back'), nextButton('Compare sizes', () => move(3)));
   }
   function renderResult() {
