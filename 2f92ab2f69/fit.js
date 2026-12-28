@@ -16,7 +16,7 @@ const ORDER = ['Waist', 'Hip', 'Chest', 'Length', 'Sleeve', 'Shoulder'];
 
 /** The button and the sheet it opens. p: the piece; el: the maker of elements in shop.js. */
 export function fit(p, el, id) {
-  const rows = ORDER.filter((n) => p.chart[n]), nums = Object.keys(SIZES).filter((n) => Number(n) <= (LARGEST[id] ?? Infinity)), letters = nums.map((n) => SIZES[n]), seams = p.legs || !!p.chart.Shoulder;
+  const rows = (p.legs ? ['Length', 'Waist', 'Hip'] : ORDER).filter((n) => p.chart[n]), nums = Object.keys(SIZES).filter((n) => Number(n) <= (LARGEST[id] ?? Infinity)), letters = nums.map((n) => SIZES[n]), seams = p.legs || !!p.chart.Shoulder;
   const cell = (n) => el('td', {}, inches(n), el('small', {}, `${n} cm`));
   const chart = el('div.fit-scroll', { tabindex: '0', role: 'region', 'aria-label': 'Size chart' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...nums.map((n) => el('th', { scope: 'col' }, n)))),
     el('tbody', {}, ...rows.map((name) => el('tr', {}, el('th', { scope: 'row' }, name), ...letters.map((l) => cell(p.chart[name][l])))))));
@@ -25,6 +25,7 @@ export function fit(p, el, id) {
   const sheet = el('dialog.fit', { 'aria-labelledby': 'fit', onclick: (e) => { if (e.target === sheet) sheet.close(); } }, el('div', {},
     el('div.fit-top', {}, el('h2', { id: 'fit' }, 'Size help'), shut),
     p.small ? el('p', {}, 'Runs small. Compare the numbers before you pick.') : null,
+    p.legs ? el('p', {}, 'Check Length first. Wide and straight legs run long.') : null,
     chart, el('p.quiet', {}, `${nums.map((n) => `${n} = ${SIZES[n]}`).join(', ')}. Garment laid flat. Can vary 0.4 to 1.2 inches (1 to 3 cm).`),
     ...worn,
     el('h3', {}, 'Measure one you own'), el('p', {}, 'Lay a piece that fits you flat, measure it, and pick the closest size.'),

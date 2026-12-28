@@ -34,6 +34,7 @@ const LATE = 8000; // ms a new color's photos may take
 const SOON = 400; // ms a new color may take in 3D before its photos stand in
 const SLUGS = { pink: '', 'dark-green': 'green', black: 'black', 'jujube-red': 'wine' };
 const FROM_SLUG = { green: 'dark-green', black: 'black', wine: 'jujube-red', pink: 'pink', 'dark-green': 'dark-green', 'jujube-red': 'jujube-red' };
+const REPLACED = { joggers: 'green', washed: 'black' };
 const parseHash = (h = location.hash) => { const [id, slug] = h.slice(1).split('/'); return { id, color: FROM_SLUG[slug] }; };
 const hashOf = (id, color) => { const s = SLUGS[color]; return s ? `#${id}/${s}` : `#${id}`; };
 let fromBag = null; // one-shot { id, size, color } when opening a piece from a bag row
@@ -328,7 +329,10 @@ const whereabouts = (id) => { if (look?.id === id) return look.box(); const pic 
 function page() {
   const back = CHECKOUT && location.hash === '#canceled' ? Bag.backedOut() : null; if (back) history.replaceState(history.state, '', hashOf(back.id, back.color)); // a canceled "Buy now" goes back to its piece, not to the bag
   const sheets = [...main.querySelectorAll('dialog[open]')]; for (const sheet of sheets) sheet.close();
-  const { id, color: routeColor } = parseHash(), known = Object.hasOwn(PIECES, id), view = Object.hasOwn(VIEWS, id), plain = first || slid || calm.matches || sheets.length > 0, flier = known ? id : Object.hasOwn(PIECES, was) ? was : null, from = !plain && flier ? whereabouts(flier) : null;
+  const parsed = parseHash();
+  const id = Object.hasOwn(REPLACED, parsed.id) ? REPLACED[parsed.id] : parsed.id, routeColor = parsed.color;
+  if (Object.hasOwn(REPLACED, parsed.id)) history.replaceState(history.state, '', `#${id}`);
+  const known = Object.hasOwn(PIECES, id), view = Object.hasOwn(VIEWS, id), plain = first || slid || calm.matches || sheets.length > 0, flier = known ? id : Object.hasOwn(PIECES, was) ? was : null, from = !plain && flier ? whereabouts(flier) : null;
   news.textContent = ''; const tall = scrollY; if (!was) place = first ? 0 : scrollY;
   if (spin?.canvas.isConnected && !view) spin.canvas.remove(); // the next page draws on it
   if (look?.turning) angles[look.id] = (look.turned % 360 + 360) % 360;

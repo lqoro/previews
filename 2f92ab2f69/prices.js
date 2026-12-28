@@ -1,6 +1,6 @@
 // The one place for prices. Delivery days, print place and origin are in delivery.js; every page follows both.
 import { DELIVERY as FACTS, SHIPPING } from './delivery.js';
-export const PRICES = { hoodie: 55, joggers: 45, straight: 50, washed: 45, wide: 70, ring: 28, page: 36, longq: 42, corner: 32, baby: 30 }; // US dollars, before shipping
+export const PRICES = { hoodie: 55, green: 50, straight: 50, black: 50, wide: 70, ring: 28, page: 36, longq: 42, corner: 32, baby: 30 }; // US dollars, before shipping
 const each = (of) => Object.fromEntries(Object.entries(FACTS).map(([id, fact]) => [id, of(fact)]));
 const STANDARD = SHIPPING[0], FREE_FROM = STANDARD.free_from_cents ?? Infinity;
 export const money = (cents) => `$${cents % 100 ? (cents / 100).toFixed(2) : cents / 100}`;
