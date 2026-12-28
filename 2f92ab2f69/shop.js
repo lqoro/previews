@@ -199,7 +199,10 @@ function piece(id, arrived, back) { // back: the piece, size and color of a "Buy
   };
   /* The colors: only where there is a choice. The name, the button and the garment follow the dot. */
   const title = el('h1'), about = el('p.unseen', { id: 'about' }), colorNews = el('p.unseen', { role: 'status' }), dots = el('div.dots', { role: 'radiogroup', 'aria-label': 'Color', hidden: colors.length < 2 }, ...(colors.length < 2 ? [] : colors.map((c) => { const spot = el('span'); spot.style.setProperty('--dye', c.dot); return el('label', {}, el('input', { type: 'radio', name: 'color', value: c.id, 'aria-label': c.name }), spot); })));
-  const name = () => { title.textContent = nameOf(id, color); about.textContent = altOf(id, color); hold.setAttribute('aria-label', `Look closer: ${title.textContent}`); if (colors.length < 2) return;
+  /* What it goes with: the pants under the jacket in their color, the jacket under the pants. Below the buttons, so no color tap moves them. */
+  const goes = el('p.goes'), partner = () => { const mate = p.goes ?? Object.entries(PIECES).filter(([, o]) => o.goes?.id === id && o.goes.color === color).map(([other]) => ({ id: other }))[0]; goes.hidden = !mate; if (!mate) { goes.replaceChildren(); return; }
+    goes.replaceChildren(el('a', { href: `#${mate.id}`, onclick: () => { if (mate.color) picked[mate.id] = mate.color; } }, el('img', { 'data-id': mate.id, src: `img/${artOf(mate.id, mate.color)}-${PIECES[mate.id].first}.webp`, width: 72, height: 90, alt: '' }), el('span', {}, el('span.quiet', {}, 'Goes with '), nameOf(mate.id, mate.color), ' ', el('span.cost', {}, money(PRICES[mate.id] * 100))))); };
+  const name = () => { partner(); title.textContent = nameOf(id, color); about.textContent = altOf(id, color); hold.setAttribute('aria-label', `Look closer: ${title.textContent}`); if (colors.length < 2) return;
     const { dot } = colors.find((c) => c.id === color); $(`[value="${color}"]`, dots).checked = true; add.classList.add('dyed'); add.style.setProperty('--dye', dot); add.style.setProperty('--on', inkOn(dot)); };
   const choose = (c) => { picked[id] = color = c; name(); document.title = `${title.textContent}. ${TITLE}`; };
   let asks = 0;
@@ -214,7 +217,7 @@ function piece(id, arrived, back) { // back: the piece, size and color of a "Buy
   return [el('article.one', soon,
     el('div.look', {}, ring?.stage ?? null, hold, row, told, about, colorNews),
     el('div.words', {},
-      el('div.buy', {}, title, el('p.price', {}, money(PRICES[id] * 100)), el('div.pick', {}, el('span', {}, 'Select size'), p.small ? el('span.quiet', {}, 'Runs small') : null, help.button), sizes, dots, said, add, SETTINGS.tax.on ? '' : buy /* there is nowhere here to answer the Texas question */, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), ...notes(el), help.sheet),
+      el('div.buy', {}, title, el('p.price', {}, money(PRICES[id] * 100)), el('div.pick', {}, el('span', {}, 'Select size'), p.small ? el('span.quiet', {}, 'Runs small') : null, help.button), sizes, dots, said, add, SETTINGS.tax.on ? '' : buy /* there is nowhere here to answer the Texas question */, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), ...notes(el), goes, help.sheet),
       el('section.cloth', { 'aria-label': 'The cloth' },
         el('p.weight', {}, el('span', {}, String(p.gsm), el('small', {}, 'gsm')), el('small.oz', {}, `${p.oz} oz`)),
         el('ul.lines', {}, ...[...p.lines, ORIGIN[id]].filter(Boolean).map((l) => el('li', {}, l))), p.verse ? fold('verse', ...p.verse) : '',
@@ -286,7 +289,7 @@ function page() {
   news.textContent = ''; const tall = scrollY; if (!was) place = first ? 0 : scrollY;
   if (spin?.canvas.isConnected && !view) spin.canvas.remove(); // the next page draws on it
   if (look?.turning) angles[look.id] = (look.turned % 360 + 360) % 360;
-  if (known && was === 'bag') angles[id] = 0; // it comes out of its small picture there
+  if (known && was) angles[id] = 0; // it comes out of its small picture there: in the bag, or under what it goes with
   const old = plain ? null : swap(main); close(); close = () => {}; look = null; revolver = null; const gone = tiles; tiles = [];
   main.replaceChildren(...(known ? piece(id, !!from && !!spin?.has(id), back) : view ? VIEWS[id]() : home()));
   was = known || view ? id : ''; $('.back').hidden = !was; document.title = known ? `${$('main h1').textContent}. ${TITLE}` : view ? `${id === 'thanks' ? 'Thank you' : 'Bag'}. ${TITLE}` : TITLE;

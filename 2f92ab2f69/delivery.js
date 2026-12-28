@@ -1,6 +1,10 @@
 // The one place for delivery: days from order to door, where a piece is printed and sent from, and the country of origin (an empty one shows nothing).
 export const DELIVERY = {
   "hoodie": { "days": "13 to 23", "from": "abroad", "origin": "" },
+  "joggers": { "days": "13 to 23", "from": "abroad", "origin": "" },
+  "straight": { "days": "13 to 23", "from": "abroad", "origin": "" },
+  "washed": { "days": "13 to 23", "from": "abroad", "origin": "" },
+  "wide": { "days": "13 to 23", "from": "abroad", "origin": "" },
   "ring": { "days": "6 to 14", "from": "us", "origin": "" },
   "page": { "days": "13 to 23", "from": "abroad", "origin": "" },
   "longq": { "days": "6 to 14", "from": "us", "origin": "" },

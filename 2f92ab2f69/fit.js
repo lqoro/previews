@@ -8,12 +8,15 @@ const HOW = { // the maker's own way of measuring
   Chest: 'straight across, from seam to seam just below the armpits',
   Shoulder: 'from one sleeve seam to the other',
   Sleeve: 'from the shoulder seam to the cuff',
+  Waist: 'straight across the waistband, not stretched',
+  Hip: 'straight across the widest part',
 };
-const ORDER = ['Chest', 'Length', 'Sleeve', 'Shoulder'];
+const LEGS = 'from the top of the waistband to the hem'; // Length, for pants
+const ORDER = ['Waist', 'Hip', 'Chest', 'Length', 'Sleeve', 'Shoulder'];
 
 /** The button and the sheet it opens. p: the piece; el: the maker of elements in shop.js. */
 export function fit(p, el, id) {
-  const rows = ORDER.filter((n) => p.chart[n]), nums = Object.keys(SIZES).filter((n) => Number(n) <= (LARGEST[id] ?? Infinity)), letters = nums.map((n) => SIZES[n]), seams = !!p.chart.Shoulder;
+  const rows = ORDER.filter((n) => p.chart[n]), nums = Object.keys(SIZES).filter((n) => Number(n) <= (LARGEST[id] ?? Infinity)), letters = nums.map((n) => SIZES[n]), seams = p.legs || !!p.chart.Shoulder;
   const cell = (n) => el('td', {}, inches(n), el('small', {}, `${n} cm`));
   const chart = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...nums.map((n) => el('th', { scope: 'col' }, n)))),
     el('tbody', {}, ...rows.map((name) => el('tr', {}, el('th', { scope: 'row' }, name), ...letters.map((l) => cell(p.chart[name][l]))))));
@@ -25,7 +28,7 @@ export function fit(p, el, id) {
     chart, el('p.quiet', {}, `${nums.map((n) => `${n} = ${SIZES[n]}`).join(', ')}. Garment laid flat. Can vary 0.4 to 1.2 inches (1 to 3 cm).`),
     ...worn,
     el('h3', {}, 'Measure one you own'), el('p', {}, 'Lay a piece that fits you flat, measure it, and pick the closest size.'),
-    el('dl', {}, ...rows.filter((n) => seams || n !== 'Sleeve').flatMap((n) => [el('dt', {}, n), el('dd', {}, HOW[n])])),
+    el('dl', {}, ...rows.filter((n) => seams || n !== 'Sleeve').flatMap((n) => [el('dt', {}, n), el('dd', {}, p.legs && n === 'Length' ? LEGS : HOW[n])])),
     seams ? null : el('p', {}, 'This tee has no shoulder seam, so compare chest and length first.')));
   return { button: el('button.help', { 'aria-haspopup': 'dialog', onclick: () => sheet.showModal() }, 'Size help'), sheet };
 }
