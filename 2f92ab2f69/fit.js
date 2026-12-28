@@ -18,8 +18,8 @@ const ORDER = ['Waist', 'Hip', 'Chest', 'Length', 'Sleeve', 'Shoulder'];
 export function fit(p, el, id) {
   const rows = ORDER.filter((n) => p.chart[n]), nums = Object.keys(SIZES).filter((n) => Number(n) <= (LARGEST[id] ?? Infinity)), letters = nums.map((n) => SIZES[n]), seams = p.legs || !!p.chart.Shoulder;
   const cell = (n) => el('td', {}, inches(n), el('small', {}, `${n} cm`));
-  const chart = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...nums.map((n) => el('th', { scope: 'col' }, n)))),
-    el('tbody', {}, ...rows.map((name) => el('tr', {}, el('th', { scope: 'row' }, name), ...letters.map((l) => cell(p.chart[name][l]))))));
+  const chart = el('div.fit-scroll', { tabindex: '0', role: 'region', 'aria-label': 'Size chart' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...nums.map((n) => el('th', { scope: 'col' }, n)))),
+    el('tbody', {}, ...rows.map((name) => el('tr', {}, el('th', { scope: 'row' }, name), ...letters.map((l) => cell(p.chart[name][l])))))));
   const worn = (p.worn ?? []).map(({ who, cm, size }) => el('p', {}, `${who}, ${tall(cm)}, wears size ${size}.`));
   const shut = el('button.link', { onclick: () => sheet.close() }, 'Close');
   const sheet = el('dialog.fit', { 'aria-labelledby': 'fit', onclick: (e) => { if (e.target === sheet) sheet.close(); } }, el('div', {},

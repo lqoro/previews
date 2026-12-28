@@ -41,6 +41,19 @@ void main() {
 const nextFrame = () => new Promise((r) => { requestAnimationFrame(() => r()); });
 const picture = async (src) => { const i = new Image(); i.src = src; await i.decode(); return createImageBitmap(i, { premultiplyAlpha: 'none' }); };
 
+// The compressed file contains the exact original mesh. Keep the raw file for older browsers and failed downloads.
+async function mesh(id) {
+  if (typeof DecompressionStream === 'function') {
+    try {
+      const packed = await fetch(`img/3d/gzip/${id}.bin`);
+      if (packed.ok && packed.body) return await new Response(packed.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    } catch { /* the original file is the fallback */ }
+  }
+  const raw = await fetch(`img/3d/${id}.bin`);
+  if (!raw.ok) throw Error(`${id} ${raw.status}`);
+  return raw.arrayBuffer();
+}
+
 /** Draws any of the garments on its one canvas. Throws when the device has no WebGL2; `onlost` is called if the picture is taken away later. */
 export class Spin {
   canvas = Object.assign(document.createElement('canvas'), { ariaHidden: 'true' }); lost = false; #models = {}; #at = {}; #line = Promise.resolve();
@@ -59,7 +72,7 @@ export class Spin {
   load(id) {
     const m = this.#models[id] ??= { ready: false, sheets: {}, come: {}, asked: false };
     m.loading ??= (async () => {
-      const parts = Promise.all([fetch(`img/3d/${id}.bin`).then((r) => { if (!r.ok) throw Error(`${id} ${r.status}`); return r.arrayBuffer(); }), picture(`img/3d/${id}-front.webp`), picture(`img/3d/${id}-back.webp`), GARMENTS[id].wrap ? picture(`img/3d/${id}-wrap.webp`) : null]), before = this.#line;
+      const parts = Promise.all([mesh(id), picture(`img/3d/${id}-front.webp`), picture(`img/3d/${id}-back.webp`), GARMENTS[id].wrap ? picture(`img/3d/${id}-wrap.webp`) : null]), before = this.#line;
       this.#line = parts.then(async ([bin, front, back, around]) => { await before; await nextFrame(); if (this.lost) throw Error('picture lost'); this.#shape(m, bin); for (const [k, p] of [['front', front], ['back', back], ['around', around]]) if (p) { await nextFrame(); m[k] = this.#texture(p); } m.ready = true; }).catch((e) => { m.failed = e; });
       await this.#line; if (m.failed) { delete this.#models[id]; throw m.failed; }
     })();

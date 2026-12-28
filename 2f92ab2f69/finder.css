@@ -89,7 +89,7 @@ html:has(.finder[open]) { overflow: hidden; }
 .fit-choose:focus-visible { outline-color: var(--ink); }
 .fit-edit, .fit-help { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 .fit-slot { min-height: 48px; }
-.fit-suggestions { min-width: 0; } .fit-suggestions button { min-height: 44px; }
+.fit-suggestions { min-width: 0; column-gap: 16px; row-gap: 4px; } .fit-suggestions button { min-height: 44px; }
 @media (min-width: 701px) {
   .finder { margin: auto; height: min(760px, 90vh); height: min(760px, 90dvh); }
   .finder-opening[open], .finder-closing[open] { transform: translateY(16px); opacity: 0; }
@@ -101,7 +101,7 @@ html:has(.finder[open]) { overflow: hidden; }
   .finder-step-in { animation: none; }
 }
 
-.fit-suggestions .fit-options { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; } .fit-suggestions .fit-options button { min-width: 44px; min-height: 44px; } .fit-suggestions .fit-suggested { border: 1px solid var(--ink); }
+.fit-suggestions .fit-options { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; } .fit-suggestions .fit-options button { min-width: 44px; min-height: 44px; } .fit-suggestions .fit-suggested { border: 1px solid var(--ink); }
 
 .finder-stage { scroll-padding-block: 8px; }
 .finder button, .finder input { scroll-margin-block: 8px; }

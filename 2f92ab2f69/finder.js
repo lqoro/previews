@@ -40,10 +40,11 @@ export function finder({ el, id, piece, sizes, load, save, forget, suggest, onPi
   const foot = make('div', { class: 'finder-footer' });
   const progress = make('ol', { class: 'finder-progress', 'aria-label': 'Progress' });
   const sheet = make('dialog', { class: 'finder', 'aria-labelledby': uid }, make('div', { class: 'finder-top' }, title, close), progress, pane, foot);
-  let draft = null, step = 0, compare = null, busy = false, opener = null, edits = [], drawing = null, estimate = null, error = null, valid = true, spoken = null, announceTimer = null, previousEstimate = null, touched = new Set(), confirmed = false; // 'cm' and 'kg' once the visitor set or confirmed them; until both are in, no size is shown
+  let draft = null, step = 0, compare = null, busy = false, opener = null, edits = [], drawing = null, estimate = null, error = null, valid = true, spoken = null, announceTimer = null, previousEstimate = null, touched = new Set(), confirmed = false, pieceLabel = piece.name || 'This piece'; // 'cm' and 'kg' once the visitor set or confirmed them; until both are in, no size is shown
   const fresh = () => ({ v: 1, cut: id === 'baby' ? 'women' : 'men', cm: 170, kg: 70, chest: 0, stomach: 0, hips: 0, feel: 0, units: 'in' });
   const result = () => draft && suggest(id, draft, piece, sizes);
-  function dye(color, ink) {
+  function dye(color, ink, label) {
+    if (label) pieceLabel = label;
     if (color && ink) { sheet.style.setProperty('--dye', color); sheet.style.setProperty('--on', ink); sheet.classList.add('finder-dyed'); }
     else { sheet.style.removeProperty('--dye'); sheet.style.removeProperty('--on'); sheet.classList.remove('finder-dyed'); }
   }
@@ -101,7 +102,7 @@ export function finder({ el, id, piece, sizes, load, save, forget, suggest, onPi
       if (!confirmed) { confirmed = true; error.textContent = 'Set your height and weight, or tap Next again if these are right.'; error.scrollIntoView?.({ block: 'nearest' }); return; }
       touched = new Set(['cm', 'kg']);
     }
-    if (step === 0 && !check()) { confirmed = false; error.textContent = 'Enter height and weight within the ranges shown.'; error.focus(); return; }
+    if (step === 0 && !check()) { confirmed = false; error.textContent = edits.map((e) => e.message()).filter(Boolean).join(' ') || 'Enter height and weight within the ranges shown.'; error.focus(); return; }
     step = n; compare = null; render(true);
   }
   function forgetNow() { if (busy) return; forget(); complete(() => onForget()); }
@@ -151,7 +152,7 @@ export function finder({ el, id, piece, sizes, load, save, forget, suggest, onPi
     const unit = metric ? (height ? 'cm' : 'kg') : (height ? 'in' : 'lb');
     const measure = height ? 'Height' : 'Weight';
     const shown = () => clamp(Math.round(draft[key] * factor), [low, high]);
-    const noteId = uid + '-' + key + '-range';
+    const noteId = uid + '-' + key + '-range', errorId = uid + '-error';
     const row = make('div', { class: 'finder-dimension', role: 'group', 'aria-label': measure });
     const minus = button('−', () => set(shown() - 1), 'finder-nudge');
     const plus = button('+', () => set(shown() + 1), 'finder-nudge');
@@ -161,12 +162,12 @@ export function finder({ el, id, piece, sizes, load, save, forget, suggest, onPi
     const fields = make('div', { class: 'finder-numbers' });
     const readout = make('span', { class: 'finder-range-note', id: noteId });
     slider.setAttribute('aria-describedby', noteId);
-    let inputs = [], good = true;
+    let inputs = [], good = true, fieldError = '';
     const sync = (fromText = false) => {
       const n = shown();
       slider.value = String(n);
       if (!fromText) { if (both) { inputs[0].value = String(Math.floor(n / 12)); inputs[1].value = String(n % 12); } else inputs[0].value = String(n); }
-      inputs.forEach((e) => e.removeAttribute('aria-invalid'));
+      inputs.forEach((e) => { e.removeAttribute('aria-invalid'); e.setAttribute('aria-describedby', noteId); });
       minus.disabled = n <= low; plus.disabled = n >= high;
       readout.textContent = both ? Math.floor(low / 12) + ' ft ' + low % 12 + ' in – ' + Math.floor(high / 12) + ' ft ' + high % 12 + ' in' : low + '–' + high + ' ' + unit;
     };
@@ -174,15 +175,29 @@ export function finder({ el, id, piece, sizes, load, save, forget, suggest, onPi
       touched.add(key); confirmed = false;
       if (!Number.isFinite(n)) return;
       n = clamp(Math.round(n), [low, high]);
-      draft[key] = round(n === low ? bounds[0] : n === high ? bounds[1] : clamp(n / factor, bounds), 4); good = true;
+      draft[key] = round(n === low ? bounds[0] : n === high ? bounds[1] : clamp(n / factor, bounds), 4); good = true; fieldError = '';
       sync(fromText); valid = edits.every((e) => e.good()); if (valid && error) error.textContent = '';
       live();
     }
     function read(update = true) {
       const values = inputs.map((e) => e.value.trim() === '' ? NaN : Number(e.value));
       const n = both ? values[0] * 12 + values[1] : values[0];
-      good = values.every(Number.isInteger) && (!both || (values[1] >= 0 && values[1] <= 11)) && within(n, [low, high]);
-      inputs.forEach((e) => { if (good) e.removeAttribute('aria-invalid'); else e.setAttribute('aria-invalid', 'true'); });
+      let bad = [false, false];
+      fieldError = '';
+      if (both) {
+        const fLo = Math.floor(low / 12), fHi = Math.floor(high / 12);
+        if (!Number.isInteger(values[0]) || !within(values[0], [fLo, fHi])) { bad[0] = true; fieldError = `Enter feet from ${fLo} to ${fHi}.`; }
+        if (!Number.isInteger(values[1]) || values[1] < 0 || values[1] > 11) { bad[1] = true; fieldError = fieldError ? `Enter feet from ${fLo} to ${fHi} and inches from 0 to 11.` : 'Enter inches from 0 to 11.'; }
+        if (!bad[0] && !bad[1] && !within(n, [low, high])) { bad = [true, true]; fieldError = `Enter height from ${fLo} ft ${low % 12} in to ${fHi} ft ${high % 12} in.`; }
+        good = !bad[0] && !bad[1];
+      } else {
+        good = Number.isInteger(values[0]) && within(values[0], [low, high]);
+        if (!good) { bad[0] = true; fieldError = `Enter ${measure.toLowerCase()} from ${low} to ${high} ${unit}.`; }
+      }
+      inputs.forEach((e, i) => {
+        if (bad[i]) { e.setAttribute('aria-invalid', 'true'); e.setAttribute('aria-describedby', `${noteId} ${errorId}`); }
+        else { e.removeAttribute('aria-invalid'); e.setAttribute('aria-describedby', noteId); }
+      });
       valid = good && edits.every((e) => e.good());
       if (good && update) set(n, true);
       else { if (update) confirmed = false; live(); }
@@ -200,7 +215,7 @@ export function finder({ el, id, piece, sizes, load, save, forget, suggest, onPi
     slider.addEventListener('input', () => set(Number(slider.value)));
     sync();
     row.append(make('div', { class: 'finder-measure-top' }, make('h4', {}, measure), readout), make('div', { class: 'finder-measure-controls' }, minus, slider, plus), fields);
-    edits.push({ read: () => read(false), good: () => good });
+    edits.push({ read: () => read(false), good: () => good, message: () => fieldError });
     return row;
   }
   function actions(...buttons) { foot.append(...buttons); }
@@ -208,15 +223,15 @@ export function finder({ el, id, piece, sizes, load, save, forget, suggest, onPi
   /** The figure and the size beside it, on every step in the same place; live() keeps both current. */
   function study() {
     drawing = figure(); estimate = make('p', { class: 'finder-estimate-value' });
-    return make('div', { class: 'finder-study' }, drawing.node, make('div', { class: 'finder-estimate' }, make('p', { class: 'quiet' }, 'Estimated size'), estimate, make('p', { class: 'finder-piece' }, piece.name || 'This piece')));
+    return make('div', { class: 'finder-study' }, drawing.node, make('div', { class: 'finder-estimate' }, make('p', { class: 'quiet' }, 'Estimated size'), estimate, make('p', { class: 'finder-piece' }, pieceLabel)));
   }
   function renderSize() {
     const toggle = button(draft.units === 'in' ? 'cm / kg' : 'ft / in / lb', () => {
-      if (!check()) { error.textContent = 'Enter height and weight within the ranges shown.'; error.focus(); return; }
+      if (!check()) { error.textContent = edits.map((e) => e.message()).filter(Boolean).join(' ') || 'Enter height and weight within the ranges shown.'; error.focus(); return; }
       draft.units = draft.units === 'in' ? 'cm' : 'in'; render(false);
       pane.querySelector('.finder-units')?.focus({ preventScroll: true });
     }, 'finder-units');
-    error = make('p', { class: 'finder-error', role: 'status', tabindex: '-1' });
+    error = make('p', { id: uid + '-error', class: 'finder-error', role: 'status', tabindex: '-1' });
     pane.append(make('div', { class: 'finder-line' }, heading('Size'), toggle), study(),
       group('Cut', [['Womenswear', 'women'], ['Menswear', 'men']], 'cut', live),
       make('p', { class: 'finder-micro quiet' }, 'Only sets how we estimate. Every piece is for everyone.'),
@@ -245,7 +260,7 @@ export function finder({ el, id, piece, sizes, load, save, forget, suggest, onPi
       pane.append(make('p', {}, 'No size estimate is available for this piece. Choose a size from the measurements.'));
       compare = compare || sizes[0];
     } else {
-      pane.append(make('div', { class: 'finder-study' }, drawing.node, make('div', { class: 'finder-estimate' }, make('p', { class: 'finder-answer-number' }, 'Size ' + r.size), make('p', { class: 'finder-piece' }, piece.name || 'This piece'), r.between ? make('p', { class: 'quiet' }, `Between ${r.between.join(' and ')}: ${r.between[0]} sits closer, ${r.between[1]} roomier`) : null)));
+      pane.append(make('div', { class: 'finder-study' }, drawing.node, make('div', { class: 'finder-estimate' }, make('p', { class: 'finder-answer-number' }, 'Size ' + r.size), make('p', { class: 'finder-piece' }, pieceLabel), r.between ? make('p', { class: 'quiet' }, `Between ${r.between.join(' and ')}: ${r.between[0]} sits closer, ${r.between[1]} roomier`) : null)));
       if (r.note && noteWords[r.note]) pane.append(make('p', { class: 'finder-warning' }, noteWords[r.note](sizes)));
       compare = sizes.includes(compare) ? compare : r.size;
     }

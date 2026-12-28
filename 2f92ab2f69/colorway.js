@@ -14,7 +14,7 @@ export const artOf = (id, color) => (!find(id, color) || color === all(id)[0].id
 /** Words about the default color, said of another one. The name of a piece in several colors must have its default color in it. */
 const swap = (words, id, color) => { const to = find(id, color), from = all(id)[0]; return to ? words.replaceAll(from.name, to.name).replaceAll(from.name.toLowerCase(), to.name.toLowerCase()) : words; };
 export const nameOf = (id, color) => swap(PIECES[id].name, id, color);
-export const altOf = (id, color) => swap(`${PIECES[id].alt.front}. ${PIECES[id].alt.back}.`, id, color);
+export const altOf = (id, color, side) => swap(side ? PIECES[id].alt[side] : `${PIECES[id].alt.front}. ${PIECES[id].alt.back}.`, id, color);
 /** Black or white, whichever reads better on a color; that is always at least 4.5 to 1. */
 export function inkOn(dot) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(dot.slice(i, i + 2), 16) / 255).map((v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));

@@ -6,8 +6,8 @@ const STANDARD = SHIPPING[0], FREE_FROM = STANDARD.free_from_cents ?? Infinity;
 export const money = (cents) => `$${cents % 100 ? (cents / 100).toFixed(2) : cents / 100}`;
 /** What an order comes to, all in cents. goods: its pieces. missing: how much more makes shipping free, 0 when it is. The server works it out again and decides. */
 export const bill = (goods) => { const free = goods >= FREE_FROM, shipping = free ? 0 : STANDARD.cents; return { goods, shipping, total: goods + shipping, missing: shipping && FREE_FROM < Infinity ? FREE_FROM - goods : 0 }; };
-export const FREE_LINE = STANDARD.cents ? (FREE_FROM < Infinity ? `Free shipping on orders ${money(FREE_FROM)}+` : '') : 'Free shipping'; // on the front page; the price of shipping stands in the bag, at Stripe and on the shipping page
+export const FREE_LINE = STANDARD.cents ? (FREE_FROM < Infinity ? `Free shipping on orders ${money(FREE_FROM)}+` : '') : 'Free shipping'; // on the front page; the price of shipping stands in the bag and at Stripe
 const FROM = { us: 'Printed in the US.', abroad: 'Printed and shipped from abroad.' };
 export const DAYS = each((f) => f.days); // printing and delivery together
-export const DELIVERY = each((f) => `${FROM[f.from]} The days count printing and delivery.`);
+export const DELIVERY = each((f) => `${FROM[f.from]} The days include printing and delivery.`);
 export const ORIGIN = each((f) => f.origin);

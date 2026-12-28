@@ -22,17 +22,19 @@ function gate({ el, id, piece, sizes, onPick, onForget }) {
   const open = () => panel?.open();
   const fromButton = (e) => { e.currentTarget.focus({ preventScroll: true }); open(); };
   const choose = el('button.fit-choose', { type: 'button', 'aria-haspopup': 'dialog', onclick: fromButton }, 'Find my size');
-  const edit = el('button.fit-edit.link', { type: 'button', 'aria-haspopup': 'dialog', onclick: fromButton }, 'Edit');
-  const dye = (color, ink) => {
-    panel?.dye(color, ink);
-    choose.style.setProperty('--dye', color); choose.style.setProperty('--on', ink);
-    choose.classList.add('dyed');
+  const edit = el('button.fit-edit.link', { type: 'button', 'aria-haspopup': 'dialog', onclick: fromButton }, 'Edit fit');
+  const dye = (color, ink, label) => {
+    panel?.dye(color, ink, label);
+    if (color && ink) {
+      choose.style.setProperty('--dye', color); choose.style.setProperty('--on', ink);
+      choose.classList.add('dyed');
+    }
   };
   return { guided, recommendation, choose, edit, open, dye, sheet: panel?.sheet ?? null };
 }
 
 /** Product: the radios never carry a hidden checked value. The gate and the row share their place. */
-export function joinSize({ el, id, piece, sizes, radios, kept, onChange }) {
+export function joinSize({ el, id, piece, sizes, radios, kept, bagSize, onChange }) {
   const inputs = [...radios.querySelectorAll('input[type=radio]')];
   const g = gate({ el, id, piece, sizes,
     onPick(size) { if (slot.closest('main')) { taken.set(id, size); render(size); onChange(); focus(); } },
@@ -46,7 +48,7 @@ export function joinSize({ el, id, piece, sizes, radios, kept, onChange }) {
   }
   const focus = () => (g.choose.hidden ? inputs.find((n) => n.checked) ?? inputs[0] : g.choose)?.focus({ preventScroll: true });
   // The checkout return only wins over the suggested size when numbers still exist.
-  render(kept ?? taken.get(id));
+  render(bagSize ?? kept ?? taken.get(id));
   radios.addEventListener('change', (e) => { taken.set(id, e.target.value); });
   const slot = el('div.fit-slot', {}, g.choose, radios);
   return { slot, edit: g.edit, sheet: g.sheet, dye: g.dye,
@@ -84,7 +86,7 @@ export function joinOffer({ el, id, piece, sizes, name, key, dye, ink, onAdd, on
   const g = gate({ el, id, piece, sizes,
     onPick(size) { if (wrapper.closest('main')) { offers.set(key, size); onReady(size); } },
     onForget() { if (wrapper.closest('main')) onReady(null); } });
-  if (dye) g.dye(dye, ink);
+  if (dye || name) g.dye(dye, ink, name);
   const help = sizeHelp(el, id, piece, sizes);
   help.button.classList.add('fit-help');
   g.choose.setAttribute('aria-label', `Find my size for ${name}`);
@@ -97,7 +99,7 @@ export function joinOffer({ el, id, piece, sizes, name, key, dye, ink, onAdd, on
     const selected = rec && (offers.get(key) ?? rec.size);
     g.choose.hidden = !hidden; g.edit.hidden = !g.guided || hidden;
     options.hidden = options.inert = hidden;
-    options.replaceChildren(el('span.quiet', {}, 'Add size'), ...sizes.map((size) => {
+    options.replaceChildren(el('span.quiet', {}, 'Tap a size to add'), ...sizes.map((size) => {
       const button = el('button', { type: 'button', 'data-key': `${key}-fit-size-${size}`,
         'aria-label': `Add ${name}, size ${size} (${SIZES[size]})${selected === size ? ', selected' : ''}`,
         onclick: () => { if (g.guided && !g.recommendation()) { render(); g.choose.focus({ preventScroll: true }); g.open(); return; } onAdd(size); } }, size);
