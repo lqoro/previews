@@ -11,7 +11,7 @@ import { Flat } from './flat.js';
 import { Path } from './path.js';
 import { Look, short } from './look.js';
 import * as Bag from './bag.js';
-import { fit } from './fit.js';
+import { joinSize, joinOffer, sizeHelp } from './join.js';
 import { notes } from './notes.js';
 import { altOf, artOf, colorsOf, inkOn, nameOf } from './colorway.js';
 import { SETTINGS } from './settings.js';
@@ -170,21 +170,22 @@ function piece(id, arrived, back) { // back: the piece, size and color of a "Buy
   const pieceSizes = sizesOf(id), said = el('p.said', { role: 'status' }), sizes = el('div.sizes', { role: 'radiogroup', 'aria-label': 'Size' }, ...pieceSizes.map((n) => el('label', {}, el('input', { type: 'radio', name: 'size', value: n, 'aria-label': `Size ${n} (${SIZES[n]})` }), el('span', {}, n))));
   sizes.style.setProperty('--n', pieceSizes.length);
   sizes.onchange = () => { said.textContent = ''; };
-  const noSize = () => { said.textContent = 'Choose a size first'; $('input', sizes).focus(); }; // back from Stripe: the size is still chosen
-  if (kept) $(`[value="${kept.size}"]`, sizes).checked = true; if (back) said.textContent = 'Checkout canceled. Nothing was charged.';
+  const fitting = joinSize({ el, id, piece: p, sizes: pieceSizes, radios: sizes, kept: kept?.size, onChange: () => { said.textContent = ''; } });
+  const noSize = (button) => { said.textContent = ''; button.focus({ preventScroll: true }); if (!fitting.open()) said.textContent = 'Choose a size first'; };
+  if (back) said.textContent = 'Checkout canceled. Nothing was charged.';
   const add = el('button.add', { onclick: () => {
-    const size = $(':checked', sizes)?.value;
-    if (!size) { noSize(); return; }
+    const size = fitting.chosen();
+    if (!size) { noSize(add); return; }
     if (!Bag.add({ id, size, color })) { said.textContent = FULL; return; }
     if (!plain) give(); tally(); said.replaceChildren(`Size ${size} added. `, el('a', { href: '#bag' }, 'See bag'));
   } }, 'Add to bag');
   /** This one piece straight to Stripe's page. The bag is neither sent nor changed. */
   const buy = el('button.now', { onclick: async () => {
     if (buy.hasAttribute('aria-disabled')) return;
-    const size = $(':checked', sizes)?.value;
-    if (!size) { noSize(); return; }
+    const size = fitting.chosen();
+    if (!size) { noSize(buy); return; }
     if (!CHECKOUT) { said.replaceChildren(...offSale()); return; }
-    const lock = (on) => { dots.inert = sizes.inert = add.inert = on; if (on) buy.setAttribute('aria-disabled', 'true'); else buy.removeAttribute('aria-disabled'); };
+    const lock = (on) => { dots.inert = fitting.slot.inert = fitting.edit.inert = add.inert = on; if (on) buy.setAttribute('aria-disabled', 'true'); else buy.removeAttribute('aria-disabled'); };
     lock(true); said.textContent = Bag.count() ? 'Opening checkout for this piece only' : 'Opening checkout';
     if (!(await Bag.open())) { lock(false); said.replaceChildren(...offSale()); return; }
     if (look !== mine) return; // the buyer has gone on to something else
@@ -203,7 +204,7 @@ function piece(id, arrived, back) { // back: the piece, size and color of a "Buy
   const goes = el('p.goes'), partner = () => { const mate = p.goes ?? Object.entries(PIECES).filter(([, o]) => o.goes?.id === id && o.goes.color === color).map(([other]) => ({ id: other }))[0]; goes.hidden = !mate; if (!mate) { goes.replaceChildren(); return; }
     goes.replaceChildren(el('a', { href: `#${mate.id}`, onclick: () => { if (mate.color) picked[mate.id] = mate.color; } }, el('img', { 'data-id': mate.id, src: `img/${artOf(mate.id, mate.color)}-${PIECES[mate.id].first}.webp`, width: 72, height: 90, alt: '' }), el('span', {}, el('span.quiet', {}, 'Goes with '), nameOf(mate.id, mate.color), ' ', el('span.cost', {}, money(PRICES[mate.id] * 100))))); };
   const name = () => { partner(); title.textContent = nameOf(id, color); about.textContent = altOf(id, color); hold.setAttribute('aria-label', `Look closer: ${title.textContent}`); if (colors.length < 2) return;
-    const { dot } = colors.find((c) => c.id === color); $(`[value="${color}"]`, dots).checked = true; add.classList.add('dyed'); add.style.setProperty('--dye', dot); add.style.setProperty('--on', inkOn(dot)); };
+    const { dot } = colors.find((c) => c.id === color); $(`[value="${color}"]`, dots).checked = true; add.classList.add('dyed'); add.style.setProperty('--dye', dot); add.style.setProperty('--on', inkOn(dot)); fitting.dye(dot, inkOn(dot)); };
   const choose = (c) => { picked[id] = color = c; name(); document.title = `${title.textContent}. ${TITLE}`; };
   let asks = 0;
   const pickColor = async (to) => { if (to === color) return; const ask = ++asks, before = colors.find((c) => artOf(id, c.id) === art).id; said.textContent = ''; choose(to); add.inert = buy.inert = true; if (ring && !ring.ready) await Promise.race([ring.loadAll(), new Promise((r) => { setTimeout(r, SOON); })]); if (ask !== asks || look !== mine) return; ring?.to(colors.findIndex((c) => c.id === to)); const came = await wear(artOf(id, to)); if (ask !== asks) return; add.inert = buy.inert = false; if (!came) { lost(artOf(id, before)); return; } colorNews.textContent = `${id === 'hoodie' ? 'Jacket' : p.name} preview updated to ${colors.find((c) => c.id === to).name}`; };
@@ -213,11 +214,11 @@ function piece(id, arrived, back) { // back: the piece, size and color of a "Buy
   const ring = colors.length > 1 && spin && !plain ? (revolver = new Revolver({ id, front: art, colors, spin, hold, el, landed: () => art === artOf(id, color) })) : null;
   ring?.place(colors.findIndex((c) => c.id === color));
   name();
-  const help = fit(p, el, id);
+  const help = sizeHelp(el, id, p, pieceSizes);
   return [el('article.one', soon,
     el('div.look', {}, ring?.stage ?? null, hold, row, told, about, colorNews),
     el('div.words', {},
-      el('div.buy', {}, title, el('p.price', {}, money(PRICES[id] * 100)), el('div.pick', {}, el('span', {}, 'Select size'), p.small ? el('span.quiet', {}, 'Runs small') : null, help.button), sizes, dots, said, add, SETTINGS.tax.on ? '' : buy /* there is nowhere here to answer the Texas question */, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), ...notes(el), goes, help.sheet),
+      el('div.buy', {}, title, el('p.price', {}, money(PRICES[id] * 100)), el('div.pick', {}, el('span', {}, 'Select size'), p.small ? el('span.quiet', {}, 'Runs small') : null, help.button, fitting.edit), fitting.slot, dots, said, add, SETTINGS.tax.on ? '' : buy /* there is nowhere here to answer the Texas question */, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), ...notes(el), goes, help.sheet, fitting.sheet),
       el('section.cloth', { 'aria-label': 'The cloth' },
         el('p.weight', {}, el('span', {}, String(p.gsm), el('small', {}, 'gsm')), el('small.oz', {}, `${p.oz} oz`)),
         el('ul.lines', {}, ...[...p.lines, ORIGIN[id]].filter(Boolean).map((l) => el('li', {}, l))), p.verse ? fold('verse', ...p.verse) : '',
@@ -228,6 +229,7 @@ let texas = null; // the answer to "Shipping to Texas?", while tax is on
 const taxOn = (total) => (SETTINGS.tax.on && texas ? Math.round(total * Math.round(SETTINGS.tax.percent * 100) / 10000) : 0); // cents
 const keyOf = (l) => `${artOf(l.id, l.color)}-${l.size}`; // names a bag line
 function basket(canceled) {
+  const sheets = []; // the finder and Size help of the pieces offered below the bag
   const sum = (list) => bill(list.reduce((n, b) => n + PRICES[b.id] * b.qty, 0) * 100), bag = Bag.read(), { shipping, total, missing } = sum(bag), said = el('p.said', { role: 'status' }, canceled && bag.length ? 'Checkout canceled. Nothing was charged and your bag is still here.' : '');
   const pay = el('button.add', { onclick: async () => {
     if (pay.hasAttribute('aria-disabled')) return;
@@ -256,11 +258,13 @@ function basket(canceled) {
   /* Up to two pieces that are not in the bag. First those that make shipping free, the cheapest of them before the others. */
   const cents = (id) => PRICES[id] * 100, rest = Object.keys(PIECES).filter((id) => !bag.some((b) => b.id === id) && Bag.fits({ id })), frees = (id) => cents(id) >= missing;
   const offer = [...rest.filter(frees).sort((a, b) => cents(a) - cents(b)), ...rest.filter((id) => !frees(id))].slice(0, MORE).map((id) => ({ id, color: colorsOf(id)[0]?.id }));
-  const more = (o) => { const name = nameOf(o.id, o.color); return el('li', {}, el('img', { 'data-id': o.id, src: `img/${artOf(o.id, o.color)}-${PIECES[o.id].first}.webp`, width: 72, height: 90, alt: '' }),
+  const more = (o) => { const name = nameOf(o.id, o.color), key = artOf(o.id, o.color), dye = colorsOf(o.id).find((c) => c.id === o.color)?.dot;
+    const onReady = (size) => { const target = size ? `${key}-fit-size-${size}` : `${key}-fit`; main.replaceChildren(...basket()); ($(`[data-key="${target}"]`, main) ?? main).focus({ preventScroll: true }); };
+    return el('li', {}, el('img', { 'data-id': o.id, src: `img/${key}-${PIECES[o.id].first}.webp`, width: 72, height: 90, alt: '' }),
     el('div', {}, el('a', { href: `#${o.id}`, onclick: () => { picked[o.id] = o.color; } }, name), PIECES[o.id].small ? el('p.quiet', {}, 'Runs small') : null), el('p', {}, money(cents(o.id))),
-    el('div.adds', { role: 'group', 'aria-label': `Add ${name}` }, el('span.quiet', {}, 'Add size'), ...sizesOf(o.id).map((size) => el('button', { 'aria-label': `Add ${name}, size ${size} (${SIZES[size]})`, onclick: () => change(() => Bag.add({ ...o, size }), `${keyOf({ ...o, size })}-more`) }, size)))); };
+    joinOffer({ el, ...o, piece: PIECES[o.id], sizes: sizesOf(o.id), name, key, dye, ink: dye ? inkOn(dye) : null, onReady, sheets, onAdd: (size) => change(() => Bag.add({ ...o, size }), `${keyOf({ ...o, size })}-more`) })); };
   return [el('section.basket', {}, el('h1', {}, 'Bag'), ...(bag.length ? [el('ul', {}, ...bag.map(row)), ...(offer.length ? [el('h2.also.quiet', {}, 'Also in the shop'), el('ul.more', {}, ...offer.map(more))] : []), el('p.sum', {}, el('span', {}, shipping ? 'Shipping' : 'Free shipping'), el('span', {}, money(shipping))), missing ? el('p.quiet', {}, `${money(missing)} more for free shipping`) : null, ...(SETTINGS.tax.on ? [el('fieldset.texas', {}, el('legend', {}, 'Shipping to Texas?'), ask(true, 'Yes'), ask(false, 'No')), ...(tax ? [el('p.sum', {}, el('span', {}, `${SETTINGS.tax.name} ${SETTINGS.tax.percent}%`), el('span', {}, money(tax)))] : [])] : []), el('p.total', {}, el('span', {}, 'Total'), el('span', {}, money(total + tax))),
-    new Set(bag.map((b) => DAYS[b.id])).size > 1 ? el('p.note', {}, 'Your order may arrive in two parcels.') : '', said, end] : [el('p.said', {}, 'Your bag is empty. ', el('a', { href: '#' }, 'See the pieces'))]))];
+    new Set(bag.map((b) => DAYS[b.id])).size > 1 ? el('p.note', {}, 'Your order may arrive in two parcels.') : '', said, end] : [el('p.said', {}, 'Your bag is empty. ', el('a', { href: '#' }, 'See the pieces'))])), ...sheets];
 }
 function thanks() {
   Bag.paid(); tally();
@@ -273,7 +277,9 @@ let opened = null;
 addEventListener('click', (e) => {
   if (!e.detail) return; // from the keyboard
   if (opened && e.timeStamp - opened.timeStamp < (opened.target.closest('.adds') ? 2 : 1) * DOUBLE_TAP && Math.hypot(e.clientX - opened.clientX, e.clientY - opened.clientY) < SAME_PLACE) { e.preventDefault(); e.stopImmediatePropagation(); opened = e; return; }
-  opened = e.target.closest('a[href^="#"], .adds button') ? e : null;
+  const buying = e.target.closest('.buy .add, .buy .now');
+  const finding = buying && !buying.closest('.buy').querySelector('.sizes:not([hidden]) :checked');
+  opened = !e.target.closest('dialog') /* in a sheet, quick taps on minus, plus and Next all count */ && (finding || e.target.closest('a[href^="#"], .adds button, .fit-choose, .fit-edit')) ? e : null;
 }, true);
 const tally = () => { count.textContent = Bag.count(); };
 const news = el('p.unseen', { role: 'status' }); document.body.append(news); // read aloud after a change in the bag
@@ -285,7 +291,8 @@ let first = true, place = 0, was = '', slid = false; // slid: the browser itself
 const whereabouts = (id) => { if (look?.id === id) return look.box(); const pic = tiles.find((t) => t.id === id)?.pic ?? $(`main [data-id="${id}"]`); return pic ? boxOf(pic) : null; };
 function page() {
   const back = CHECKOUT && location.hash === '#canceled' ? Bag.backedOut() : null; if (back) history.replaceState(history.state, '', `#${back.id}`); // a canceled "Buy now" goes back to its piece, not to the bag
-  const id = location.hash.slice(1), known = Object.hasOwn(PIECES, id), view = Object.hasOwn(VIEWS, id), plain = first || slid || calm.matches, flier = known ? id : Object.hasOwn(PIECES, was) ? was : null, from = !plain && flier ? whereabouts(flier) : null;
+  const sheets = [...main.querySelectorAll('dialog[open]')]; for (const sheet of sheets) sheet.close();
+  const id = location.hash.slice(1), known = Object.hasOwn(PIECES, id), view = Object.hasOwn(VIEWS, id), plain = first || slid || calm.matches || sheets.length > 0, flier = known ? id : Object.hasOwn(PIECES, was) ? was : null, from = !plain && flier ? whereabouts(flier) : null;
   news.textContent = ''; const tall = scrollY; if (!was) place = first ? 0 : scrollY;
   if (spin?.canvas.isConnected && !view) spin.canvas.remove(); // the next page draws on it
   if (look?.turning) angles[look.id] = (look.turned % 360 + 360) % 360;

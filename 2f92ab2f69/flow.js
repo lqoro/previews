@@ -49,7 +49,7 @@ export function swap(main) {
   last?.remove(); const r = main.getBoundingClientRect(), old = document.createElement('div'), inner = document.createElement('div'); old.className = 'old'; old.inert = true; old.setAttribute('aria-hidden', 'true'); inner.className = 'main'; last = old;
   Object.assign(inner.style, { top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, minHeight: `${r.height}px` });
   inner.append(...main.childNodes); old.append(inner); document.body.append(old);
-  return { hide(id) { const e = inner.querySelector('.hold') ?? inner.querySelector(`[data-id="${id}"]`); if (e) e.style.visibility = 'hidden'; }, // the garment that glides is not left behind
+  return { hide(id) { const own = inner.querySelector(`[data-id="${id}"]`), e = own?.closest('.hold') ?? own; if (e) e.style.visibility = 'hidden'; }, // the garment that glides is not left behind
     leave(page, done) {
     old.animate([{ opacity: 1 }, { opacity: 0 }], { ...FADE, fill: 'forwards' }).finished.catch(() => {}).then(() => { old.remove(); if (last === old) last = null; done(); });
     page.querySelectorAll(FADES).forEach(appear);

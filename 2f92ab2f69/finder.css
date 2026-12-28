@@ -1,0 +1,118 @@
+/* A measured, plain sheet in the shop's own type and ground. */
+.finder { width: min(100%, 560px); max-width: none; height: 94vh; height: 94dvh; max-height: none; margin: auto auto 0; padding: 0; border: 0; background: var(--ground); color: var(--ink); font: inherit; overscroll-behavior: contain; }
+.finder[open] { display: flex; flex-direction: column; overflow: hidden; transform: none; opacity: 1; transition: transform 420ms cubic-bezier(.3,.1,.15,1), opacity 420ms cubic-bezier(.3,.1,.15,1); }
+.finder::backdrop { background: #0009; opacity: 1; transition: opacity 420ms cubic-bezier(.3,.1,.15,1); }
+html:has(.finder[open]) { overflow: hidden; }
+.finder-opening[open], .finder-closing[open] { transform: translateY(100%); }
+.finder-opening[open], .finder-opening::backdrop { transition: none; }
+.finder-opening::backdrop, .finder-closing::backdrop { opacity: 0; }
+.finder-closing[open], .finder-closing::backdrop { transition-duration: 300ms; }
+.finder-step-in { animation: finder-step-fade 200ms cubic-bezier(.3,.1,.15,1); }
+@keyframes finder-step-fade { from { opacity: 0; } to { opacity: 1; } }
+.finder-top { flex: none; position: relative; z-index: 2; background: var(--ground); display: flex; justify-content: space-between; align-items: center; padding: 6px var(--edge) 4px; border-bottom: 1px solid var(--line); gap: 12px; }
+.finder-top h2 { font-size: 1.1em; text-transform: uppercase; }
+.finder button { min-width: 44px; min-height: 44px; }
+.finder-close, .finder-units, .finder-forget { text-decoration: underline; text-underline-offset: 4px; }
+.finder-progress { flex: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); list-style: none; gap: 5px; margin: 0 var(--edge); }
+.finder-progress li { color: var(--quiet); font-size: .9em; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.finder-progress li.finder-done, .finder-progress li[aria-current=step] { border-bottom: 2px solid var(--ink); color: var(--ink); }
+.finder-progress li[aria-current=step] { font-weight: 500; }
+.finder-stage { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 15px var(--edge) 4px; }
+.finder-line { display: flex; align-items: center; justify-content: space-between; min-width: 0; gap: 8px; }
+.finder-step-title { font-size: 1.15em; text-transform: uppercase; }
+.finder-step-title:focus { outline: none; } /* focused only so a screen reader starts there; nothing to press */
+.finder-units { flex: none; min-height: 44px; font-size: .9em; }
+.finder-study { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); gap: 16px; align-items: center; min-height: 124px; margin: 2px 0 9px; border-bottom: 1px solid var(--line); }
+.finder-figure { display: block; width: 100%; max-width: 170px; height: 148px; margin: auto; }
+.figure-outline { stroke: var(--ink); stroke-width: 1.7; fill: none; }
+.figure-ground { stroke: var(--line); stroke-width: 1; fill: none; }
+.finder-estimate { display: grid; gap: 4px; min-width: 0; }
+.finder-estimate-value { min-height: 1.2em; line-height: 1.1; font-size: 1.9em; text-transform: uppercase; }
+.finder-piece { overflow-wrap: anywhere; }
+.finder-choice { border: 0; min-width: 0; margin-top: 12px; padding: 0; }
+.finder-choice legend { margin-bottom: 5px; padding: 0; }
+.finder-choices { display: flex; align-items: stretch; gap: 5px; flex-wrap: wrap; }
+.finder-choices button { flex: 1 1 25%; min-width: 44px; min-height: 44px; padding: 5px .35em; border: 1px solid var(--quiet); overflow-wrap: anywhere; line-height: 1.3; }
+.finder-choices button[aria-pressed=true], .finder-compare button[aria-pressed=true] { border: 2px solid var(--ink); background: var(--ink); color: var(--ground); }
+.finder-choices button:focus-visible, .finder-compare button:focus-visible { outline-color: var(--ink); }
+.finder-micro { margin-top: 6px; font-size: .86em; line-height: 1.4; }
+.finder-dimension { margin-top: 11px; border-top: 1px solid var(--line); padding-top: 7px; }
+.finder-measure-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.finder h4 { font: inherit; }
+.finder-range-note { font-size: .82em; color: var(--quiet); }
+.finder-measure-controls { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 8px; }
+.finder-nudge { font-size: 1.2em; }
+.finder-nudge:disabled { color: var(--quiet); opacity: .65; cursor: default; }
+.finder-range { appearance: none; -webkit-appearance: none; background: transparent; width: 100%; height: 44px; min-width: 0; cursor: pointer; }
+.finder-range::-webkit-slider-runnable-track { height: 1px; background: var(--quiet); }
+.finder-range::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); margin-top: -9.5px; }
+.finder-range::-moz-range-track { height: 1px; background: var(--quiet); }
+.finder-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 0; }
+.finder-numbers { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.finder-numbers label { display: flex; flex: 1 1 80px; align-items: center; gap: 6px; justify-content: space-between; min-width: 0; }
+.finder-numbers label > span { color: var(--quiet); font-size: .86em; overflow-wrap: anywhere; }
+.finder-numbers input { color: var(--ink); background: var(--ground); border: 1px solid var(--quiet); border-radius: 0; width: min(max(44px,6ch),100%); min-width: max(44px,4ch); height: 44px; font: inherit; text-align: center; }
+.finder-numbers input { appearance: textfield; -moz-appearance: textfield; } .finder-numbers input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; } /* minus and plus are above */
+.finder-numbers input[aria-invalid=true] { border: 2px solid var(--ink); }
+.finder-error { min-height: 1em; font-size: .9em; }
+.finder-error:empty { min-height: 0; }
+.finder-privacy { margin-top: 12px; font-size: .87em; line-height: 1.4; }
+.finder-intro { margin-top: 8px; }
+.finder-fit-words { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 8px 12px; margin-top: 27px; }
+.finder-fit-words dt, .finder-fit-words dd { border-top: 1px solid var(--line); padding-top: 10px; overflow-wrap: anywhere; }
+.finder-fit-words dd { color: var(--quiet); }
+.finder-forget { margin-top: 8px; color: var(--quiet); text-align: left; }
+.finder-footer { flex: none; display: flex; flex-wrap: wrap; gap: 8px; position: relative; background: var(--ground); border-top: 1px solid var(--line); padding: 10px var(--edge) max(12px, env(safe-area-inset-bottom)); }
+.finder-footer:empty { display: none; }
+.finder-footer .finder-back { border: 1px solid var(--quiet); flex: 0 1 25%; padding: 4px 12px; }
+.finder-primary { flex: 1 1 auto; padding: 10px 14px; min-height: 48px !important; background: var(--ink); color: var(--ground); }
+.finder-primary:focus-visible { outline-color: var(--ink); }
+.finder-dyed .finder-primary { background: var(--dye); color: var(--on); border: 1px solid var(--quiet); }
+.finder-answer-number { font-size: 2.5em; line-height: 1.1; }
+.finder-asking { min-height: 2.4em; font-size: 1em; line-height: 1.2; }
+.finder-warning { font-size: .9em; margin: 9px 0; border-left: 2px solid var(--quiet); padding-left: 8px; }
+.finder-compare { display: grid; grid-template-columns: repeat(auto-fit,minmax(44px,1fr)); gap: 5px; margin: 14px 0; }
+.finder-compare button { position: relative; border: 1px solid var(--quiet); text-align: center; }
+.finder-compare .finder-recommended:not([aria-pressed=true]) { text-decoration: underline; text-underline-offset: 5px; border-color: var(--ink); }
+.finder-details { padding: 10px 0 0; border-top: 1px solid var(--line); }
+.finder-scale-key { display: flex; justify-content: space-between; gap: 4px; color: var(--quiet); font-size: .77em; margin-top: 10px; }
+.finder-scale-key span:nth-child(2) { text-align: center; }
+.finder-scale-key span:last-child { text-align: right; }
+.finder-part { margin: 9px 0 16px; }
+.finder-part p { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.finder-part small { color: var(--quiet); font-size: .83em; }
+.finder-meter { position: relative; height: 1px; background: var(--quiet); margin: 12px 7px 6px; }
+.finder-meter::before { content: ''; position: absolute; top: -4px; left: 50%; width: 1px; height: 9px; background: var(--quiet); }
+.finder-meter span { position: absolute; left: var(--at); top: -5px; width: 11px; height: 11px; background: var(--ink); border-radius: 50%; transform: translateX(-50%); }
+.fit-choose { min-height: 48px; width: 100%; border: 1px solid var(--quiet); }
+.fit-choose.dyed { background: var(--dye); color: var(--on); border: 1px solid var(--quiet); }
+.fit-choose:focus-visible { outline-color: var(--ink); }
+.fit-edit, .fit-help { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.fit-slot { min-height: 48px; }
+.fit-suggestions { min-width: 0; } .fit-suggestions button { min-height: 44px; }
+@media (min-width: 701px) {
+  .finder { margin: auto; height: min(760px, 90vh); height: min(760px, 90dvh); }
+  .finder-opening[open], .finder-closing[open] { transform: translateY(16px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finder[open], .finder::backdrop { transition: none; }
+  .finder-opening[open] { transform: none; opacity: 1; }
+  .finder-closing[open] { transform: none; opacity: 0; }
+  .finder-step-in { animation: none; }
+}
+
+.fit-suggestions .fit-options { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; } .fit-suggestions .fit-options button { min-width: 44px; min-height: 44px; } .fit-suggestions .fit-suggested { border: 1px solid var(--ink); }
+
+.finder-stage { scroll-padding-block: 8px; }
+.finder button, .finder input { scroll-margin-block: 8px; }
+/* In short viewports (including zoom), allow the fixed sheet itself to scroll. */
+@media (max-height: 540px) {
+  .finder[open] { overflow-y: auto; scroll-padding-block: 8px; }
+  .finder-stage { flex: 1 0 auto; overflow: visible; }
+}
+/* The Edit control reserves the same space before and after the size gate opens. */
+.buy .pick { margin-bottom: 0; }
+.buy .pick .fit-edit[hidden] { display: inline-block !important; visibility: hidden; pointer-events: none; }
+.fit-slot + .said { margin-top: -6px; }
+@media (max-width: 1200px) { .fit-slot + .said { min-height: 2.9em; margin-top: -12px; } }
+.finder p { text-wrap: balance; } /* no lone last word */
