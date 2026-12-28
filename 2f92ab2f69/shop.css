@@ -44,11 +44,14 @@ main { flex: 1; display: flex; flex-direction: column; overflow-x: clip; } /* a 
 
 /* One piece: the garment, then what it is, then the cloth. */
 .one { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--edge) 48px; } .one:has(.flying) { touch-action: pan-y pinch-zoom; }
-.look { display: flex; flex-direction: column; align-items: center; min-width: 0; touch-action: pan-y pinch-zoom; }
+.look { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; touch-action: pan-y pinch-zoom; }
 /* The stage is as wide as the phone. Its canvas shows the whole piece where the still picture was, then moves in. */
-.hold { position: relative; width: calc(100% + 2 * var(--edge)); display: grid; grid-template-rows: 100%; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; } .hold:active { cursor: grabbing; }
+.hold { position: relative; z-index: 1; width: calc(100% + 2 * var(--edge)); display: grid; grid-template-rows: 100%; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; } .hold:active { cursor: grabbing; }
+.ring-stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.ring-gl { width: 100%; height: 100%; pointer-events: none; }
 .hold { --h: clamp(200px, 100svh - var(--words, 392px), min((100vw - 2 * var(--edge)) * max(1.06, var(--tall, 1.02)), 58svh)); height: var(--h); } .hold .pic { width: min(100% - 2 * var(--edge), var(--h) / var(--tall, 1.02)); animation: none; } /* on a phone the button and the line under it stay above the browser's own bar */
 .near { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; } .live .near { opacity: 1; } .live .pic > * { opacity: 0; transition: none; }
+.hold.revolving > * { opacity: 0 !important; }
 .hold:focus-visible { outline: 0; } .hold:focus-visible::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 2px solid var(--ink); }
 .row { display: flex; margin: 0 -12px; } .arrow { color: var(--quiet); font-size: 1.25em; line-height: 1; } @media (hover: hover) { .arrow:hover { color: var(--ink); } }
 .marks { display: flex; } .marks button { display: grid; place-items: center; min-width: clamp(44px, 12vw, 48px); } .marks button::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .55; } .marks [aria-pressed=true]::before { height: 3px; opacity: 1; }
@@ -58,7 +61,7 @@ main { flex: 1; display: flex; flex-direction: column; overflow-x: clip; } /* a 
 .fit { width: min(100%, 560px); max-width: none; max-height: 92dvh; margin: auto auto 0; padding: 0; border: 0; background: var(--ground); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; } .fit::backdrop { background: #0009; } html:has(.fit[open]) { overflow: hidden; }
 .fit > div { padding: 0 var(--edge) max(24px, env(safe-area-inset-bottom)); text-align: left; } .fit table { table-layout: fixed; } .fit th:first-child { width: 28%; } .fit-top { position: sticky; top: 0; background: var(--ground); display: flex; justify-content: space-between; align-items: center; } .fit p, .fit dl { margin-top: 12px; } .fit h3 { margin-top: 24px; } .fit dt { margin-top: 8px; } .fit dd { color: var(--quiet); } .fit td small { display: block; color: var(--quiet); font-size: .8em; white-space: nowrap; } .fit th[scope=col] { color: var(--quiet); }
 @media (min-width: 701px) { .fit { margin: auto; } }
-.sizes { display: grid; grid-template-columns: repeat(4, 1fr); } .sizes label { position: relative; display: grid; place-items: center; min-height: 48px; cursor: pointer; }
+.sizes { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); } .sizes label { position: relative; display: grid; place-items: center; min-height: 48px; cursor: pointer; }
 .sizes input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .sizes:has(:checked) span { color: var(--quiet); } .sizes :checked + span { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; } .sizes label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
 .one:has(.dots label) .hold { --words: 436px; } .dots { display: flex; justify-content: center; } .dots label { position: relative; display: grid; place-items: center; width: var(--tap); height: var(--tap); cursor: pointer; } .dots input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 .dots span { width: 24px; height: 24px; border-radius: 50%; background: var(--dye); border: 1px solid var(--quiet); } .dots :checked + span { outline: 2px solid var(--ink); outline-offset: 3px; } .dots label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
@@ -80,7 +83,7 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 .note { margin-top: 10px; color: var(--quiet); text-transform: none; }
 @media (min-width: 901px) {
   .one { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; }
-  .look { position: sticky; top: 0; height: min(100svh, 1000px); justify-content: center; align-self: start; margin-top: -80px; pointer-events: none; } .look > * { pointer-events: auto; }
+  .look { position: sticky; top: 0; height: min(100svh, 1000px); justify-content: center; align-self: start; margin-top: -80px; pointer-events: none; } .look > * { pointer-events: auto; } .look > .ring-stage { pointer-events: none; }
   .hold { width: 100%; height: auto; } .hold .pic { width: min(88%, 62svh); }
   .buy, .cloth { width: min(100%, 520px); margin-left: 0; margin-right: 0; } .buy { text-align: left; margin-top: 5vh; } .pick, .dots { justify-content: flex-start; } .dots { margin-left: -9px; }
   .weight { font-size: clamp(90px, 9.4vw, 148px); }

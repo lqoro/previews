@@ -2,7 +2,8 @@
 import { PIECES } from './pieces.js';
 import { PRICES, DAYS, DELIVERY, ORIGIN, FREE_LINE, bill, money } from './prices.js';
 import { LINKS, CHECKOUT, WAITLIST } from './links.js';
-import { SIZES } from './sizes.js';
+import { SIZES, LARGEST } from './sizes.js';
+import { Revolver } from './revolver.js';
 import { Spin } from './spin.js';
 import { GARMENTS } from './garments.js';
 import { PACE } from './turn.js';
@@ -28,14 +29,15 @@ const el = (what, set = {}, ...kids) => {
 let paused = false;
 const SAME_PLACE = 24; // css pixels between two taps of a double tap
 const DOUBLE_TAP = 300; // ms: a second tap this soon belongs to the one that opened the piece
-const FULL = 'The bag holds 5 of a size and 10 pieces in all', MORE = 2; // pieces suggested in the bag
+const FULL = 'The bag holds 5 of one kind and 10 pieces in all', MORE = 2; // pieces suggested in the bag
 const LATE = 8000; // ms a new color's photos may take
 const SOON = 400; // ms a new color may take in 3D before its photos stand in
 const picked = {}; // the color each piece was last looked at in
 
 /* ---------- the models: one drawing engine; the still pictures stay wherever it cannot draw ---------- */
+const sizesOf = (id) => Object.keys(SIZES).filter((n) => Number(n) <= (LARGEST[id] ?? Infinity));
 let ease = 1, late = 0, judge = 0, good = 0, again = 0; // a device that cannot keep up draws fewer dots while the garments turn; standing still they are always sharp
-let spin = null, look = null, angles = {}, tiles = [], last = 0, close = () => {}; // look: the opened piece, if there is one
+let spin = null, look = null, revolver = null, angles = {}, tiles = [], last = 0, close = () => {}; // look: the opened piece, if there is one
 const without = (e) => { spin = null; console.warn('Still pictures only:', e.message); };
 try { spin = new Spin(() => { without(Error('the picture was taken away')); page(); }); } catch (e) { without(e); }
 const main3d = (id) => PIECES[id].first === 'back' ? 180 : 0; // the side with the main print
@@ -44,7 +46,13 @@ requestAnimationFrame(function tick(now) {
   if (tiles.some((t) => t.seen && !t.ready && !t.failed)) judge = now + 1500; // slow while something loads says nothing about the device
   if (now > judge) { late = dt > 24 ? late + 1 : Math.max(0, late - .25); good = dt > 24 ? 0 : good + 1; }
   if (late > 5 && ease > .5) { ease *= .75; late = 0; good = 0; } else if (good > 180 && ease < 1 && again < 3) { ease = Math.min(1, ease / .75); good = 0; again += 1; } // back up when it was only a busy moment, but no endless up and down
-  if (look) look.tick(dt / 1000, now, paused); else if (tiles.length && spin) turnAll(dt / 1000);
+  if (look) {
+    if (revolver) {
+      const st = look.path.stops[look.mode === 'rest' ? look.stop : look.path.index(look.s)], whole = !paused && !look.away && !st?.w;
+      if (revolver.tick(dt / 1000, now, whole ? look.box() : null, look.turned + main3d(look.id))) look.last = '';
+    }
+    look.tick(dt / 1000, now, paused);
+  } else if (tiles.length && spin) turnAll(dt / 1000);
 });
 
 /** A garment on the front page: turns slowly for as long as it is on the screen. */
@@ -86,7 +94,7 @@ const fold = (name, title, ...inside) => {
 
 /* ---------- pages ---------- */
 function home() {
-  const links = Object.entries(PIECES).map(([id, p]) => el('a.g', { href: `#${id}` }, picture(id), el('h2', {}, p.name), el('p', {}, money(PRICES[id] * 100)), el('p.quiet', {}, p.cloth)));
+  const links = Object.entries(PIECES).map(([id, p]) => el('a.g', { href: `#${id}` }, picture(id), el('h2', {}, colorsOf(id).length > 1 ? p.home ?? p.name : p.name), el('p', {}, money(PRICES[id] * 100)), el('p.quiet', {}, p.cloth)));
   if (spin && !calm.matches) tiles = links.map((a) => new Tile($('.pic', a).dataset.id, $('.pic', a))); close = watch(tiles);
   return [el('h1.unseen', {}, 'LQC shop, design preview'), FREE_LINE ? el('p.free', {}, FREE_LINE) : '', el('div.room', {}, ...links)];
 }
@@ -97,28 +105,45 @@ function piece(id, arrived, back) { // back: the piece, size and color of a "Buy
   if (GARMENTS[id].tall) hold.style.setProperty('--tall', GARMENTS[id].tall); // room for its whole turn
   const deep = (s) => { const a = (s.turn > 90 && s.turn < 270 ? s.turn - 180 : s.turn) * Math.PI / 180; return s.w ? { ...s, x: s.x - Math.sin(a) * GARMENTS[id].deep } : s; }; // on the model a print moves aside a little as it turns
   const stops = plain ? (p.calm ?? p.stops.filter((s) => !s.w)) : p.stops; hold.setAttribute('aria-valuemax', stops.length - 1);
-  const painter = { fresh: false, near() { if (!plain) spin?.near(art, () => { painter.fresh = true; }); }, paint: (cam, at, view) => !!spin?.draw(art, at + main3d(id), { ...view, k: Math.max(1, (view.k + 1) * (view.loose ? ease : 1)) }, cam) };
+  const small = (of) => `lite/${of}`, put = (next) => { art = next; painter.fresh = true; painter.near(); pic.replaceChildren(...pair(id, art)); };
+  const painter = { fresh: false, near() { if (!plain) spin?.near(art, () => { painter.fresh = true; }); }, paint: (cam, at, view) => !!revolver?.shown || !!spin?.draw(spin.has(art) ? art : small(art), at + main3d(id), { ...view, k: Math.max(1, (view.k + 1) * (view.loose ? ease : 1)) }, cam) };
   /** The photos under the same camera: until the 3D is here, when there is none, and with less motion. */
   const photos = (of) => { const near = el('canvas.near', { 'aria-hidden': 'true' }), flat = new Flat(near, of, [[p.first, 0], ...Object.entries(p.sides ?? {}), [p.first === 'front' ? 'back' : 'front', 180]], plain ? {} : p.near ?? {}, p.white); hold.append(near); return { near, flat }; };
   let photo = null; const flatten = (next) => { photo = next; mine.painter = next.flat; mine.path = new Path(stops.map((s) => ({ ...s, ...s.photo }))); };
-  let hinted = false; const hint = `${matchMedia('(pointer: coarse)').matches ? 'Swipe' : 'Drag'} to look closer`, say = () => { told.textContent = hinted && !mine.loose ? stops[mine.stop].name : hint; }, used = () => { hinted = true; say(); };
+  let hinted = false; const hint = `${matchMedia('(pointer: coarse)').matches ? 'Swipe' : 'Drag'} to look closer`, say = () => { told.textContent = hinted && !mine.loose ? stops[mine.stop].name : hint; }, used = () => { hinted = true; say(); revolver?.hide(); };
   const marks = el('div.marks', { role: 'group', 'aria-label': 'Views' }, ...stops.map(({ name }, i) => el('button', { 'aria-label': name, onclick: () => { used(); mine.goTo(i); } })));
   const arrow = (way, name) => el('button.arrow', { 'aria-label': name, onclick: () => { used(); mine.step(way); } }, way > 0 ? '\u203a' : '\u2039'), row = el('div.row', {}, arrow(-1, 'Previous view'), marks, arrow(1, 'Next view'));
   const tell = (i) => { hold.setAttribute('aria-valuenow', i); hold.setAttribute('aria-valuetext', `${stops[i].name}, ${i + 1} of ${stops.length}`); [...marks.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))); say(); };
-  const mine = new Look({ id, hold, painter, path: new Path(stops), whole: () => pic.clientWidth, still: plain, tell, onfirst: () => { hold.classList.add('live'); setTimeout(() => { if (look === mine) mine.painter.near(); }, 900); } });
+  const mine = new Look({ id, hold, painter, path: new Path(stops), whole: () => pic.clientWidth, still: plain, tell, onfirst: () => { hold.classList.add('live'); setTimeout(() => { if (look === mine) { mine.painter.near(); revolver?.loadAll(); } }, 600); } });
   mine.stop = 0; tell(0);
   /** The 3D takes over in the same view; the photo, if there was one, melts away over it. */
   const solid = () => { const was = photo; photo = null; spin.canvas.className = 'near'; hold.prepend(spin.canvas); mine.painter = painter; mine.path = new Path(stops.map(deep)); painter.fresh = true; mine.enter(arrived); if (was) { mine.draw(); mine.painter.near(); was.near.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished.catch(() => {}).then(() => { was.near.remove(); was.flat.stop(); }); } };
   const rise = () => { const of = art; if (model) spin?.load(of).then(() => { mine.incoming = () => { if (look === mine && want === of && art === of && mine.painter !== painter && spin?.has(of)) solid(); }; }).catch((e) => console.warn('No model:', e.message)); };
   if (model && spin.has(art)) solid(); else { flatten(photos(art)); photo.flat.start().catch((e) => console.warn('Still picture only:', e.message)); rise(); }
+  const crossfade = (fromCanvas) => {
+    if (!plain || !fromCanvas?.width || !fromCanvas?.height) return;
+    const veil = el('canvas.near', { width: fromCanvas.width, height: fromCanvas.height, 'aria-hidden': 'true' });
+    if (fromCanvas === spin?.canvas) { mine.last = ''; mine.draw(); } // copied in the same moment it is drawn: later it is empty
+    veil.getContext('2d').drawImage(fromCanvas, 0, 0);
+    hold.append(veil);
+    veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).finished.catch(() => {}).then(() => veil.remove());
+  };
   /** Another color in the same view: it takes over once it is here, until then the old one stays. False when it did not come. */
   const wear = async (next) => {
     want = next; const late = () => look !== mine || want !== next;
     if (next === art) { if (mine.painter !== painter) rise(); return true; }
-    if (mine.painter === painter) try { await Promise.race([spin.load(next), new Promise((_, no) => { setTimeout(no, SOON, Error('not here yet')); })]); if (late()) return true; art = next; painter.fresh = true; painter.near(); pic.replaceChildren(...pair(id, art)); return true; } catch (e) { console.warn('Photos first:', e.message); if (late()) return true; }
+    if (mine.painter === painter && spin.has(small(next)) && !spin.has(next)) { // the ring's smaller model wears the color until the large one is here
+      const before = art; put(next); spin.load(next).then(() => { if (look === mine && art === next) { painter.fresh = true; painter.near(); } }).catch(async () => { if (late() || art !== next || (await byPhoto(next)) || look !== mine || art !== next) return; want = before; put(before); lost(before); }); return true;
+    }
+    if (mine.painter === painter) try { await Promise.race([spin.load(next), new Promise((_, no) => { setTimeout(no, SOON, Error('not here yet')); })]); if (late()) return true; crossfade(spin.canvas); put(next); return true; } catch (e) { console.warn('Photos first:', e.message); if (late()) return true; }
+    return byPhoto(next);
+  };
+  const byPhoto = async (next) => {
+    const late = () => look !== mine || want !== next;
     const old = photo, now = photos(next), drop = (it) => { it?.near.remove(); it?.flat.stop(); };
     try { await Promise.race([now.flat.start(), new Promise((_, no) => { setTimeout(no, LATE, Error('no answer')); })]); } catch { drop(now); if (late()) return true; want = art; if (mine.painter !== painter) rise(); return false; }
     if (late()) { drop(now); return true; }
+    crossfade(mine.painter === painter ? spin.canvas : old?.near);
     art = next; if (mine.painter === painter) { spin?.canvas.remove(); Object.assign(mine, { idle: null, extra: 0, unwind: null }); mine.free(false); }
     flatten(now); drop(old); mine.draw(); pic.replaceChildren(...pair(id, art)); rise(); return true;
   };
@@ -131,7 +156,7 @@ function piece(id, arrived, back) { // back: the piece, size and color of a "Buy
     const tap = Math.hypot(x, y) < 6 && e.timeStamp - from.timeStamp < 400 && from.timeStamp - born > DOUBLE_TAP; if (!tap && (Math.abs(x) < 20 || Math.abs(x) < Math.abs(y))) return;
     const glide = hold.getAnimations().find((a) => a.id === 'glide'); Promise.resolve(glide?.finished).then(() => { if (look === mine && !mine.grip) { used(); mine.step(tap || x < 0 ? 1 : -1); } }).catch(() => {});
   } };
-  hold.addEventListener('pointermove', (e) => { if (!mine.grip) return; if (!e.buttons) { mine.drop(e); return; } mine.drag(e); if (mine.grip.far > 6 && !hinted) used(); });
+  hold.addEventListener('pointermove', (e) => { if (!mine.grip) return; if (Math.abs(e.clientX - mine.grip.x) > 6) revolver?.hide(); if (!e.buttons) { mine.drop(e); return; } mine.drag(e); if (mine.grip.far > 6 && !hinted) used(); });
   for (const n of ['pointerup', 'pointercancel']) hold.addEventListener(n, (e) => { if (mine.drop(e)) used(); });
   hold.addEventListener('keydown', (e) => { const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!way || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); if (!e.repeat) { used(); mine.step(way); } });
   let rolled = -1e3, went = 0;
@@ -142,7 +167,8 @@ function piece(id, arrived, back) { // back: the piece, size and color of a "Buy
     const was = went; went += e.deltaX; if (Math.abs(was) < 20 && Math.abs(went) >= 20) { used(); mine.step(Math.sign(went)); }
   };
 
-  const said = el('p.said', { role: 'status' }), sizes = el('div.sizes', { role: 'radiogroup', 'aria-label': 'Size' }, ...Object.keys(SIZES).map((n) => el('label', {}, el('input', { type: 'radio', name: 'size', value: n, 'aria-label': `Size ${n}` }), el('span', {}, n))));
+  const pieceSizes = sizesOf(id), said = el('p.said', { role: 'status' }), sizes = el('div.sizes', { role: 'radiogroup', 'aria-label': 'Size' }, ...pieceSizes.map((n) => el('label', {}, el('input', { type: 'radio', name: 'size', value: n, 'aria-label': `Size ${n} (${SIZES[n]})` }), el('span', {}, n))));
+  sizes.style.setProperty('--n', pieceSizes.length);
   sizes.onchange = () => { said.textContent = ''; };
   const noSize = () => { said.textContent = 'Choose a size first'; $('input', sizes).focus(); }; // back from Stripe: the size is still chosen
   if (kept) $(`[value="${kept.size}"]`, sizes).checked = true; if (back) said.textContent = 'Checkout canceled. Nothing was charged.';
@@ -166,22 +192,29 @@ function piece(id, arrived, back) { // back: the piece, size and color of a "Buy
   } }, 'Buy now');
   /** The piece goes softly to the bag: as it stands there now, or, close to a print, as its whole picture. */
   const give = () => {
+    revolver?.hide(); // the piece itself flies, not the ring
     const r = hold.getBoundingClientRect(), side = pic.clientWidth; if (r.bottom < 0 || !hold.classList.contains('live')) return;
     if (mine.box().frame) { const high = Math.min(side * 1.25, r.height) * .8; toBag(still(art, p.first).cloneNode(), { x: r.x + (r.width - high * .8) / 2, y: r.y + (r.height - high) / 2, width: high * .8, height: high }, $('.bag')); return; }
     mine.last = ''; mine.draw(); const now = $('.near', hold), copy = el('canvas', { width: now.width, height: now.height }); copy.getContext('2d').drawImage(now, 0, 0); toBag(copy, r, $('.bag')); // copied in the same moment it is drawn
   };
   /* The colors: only where there is a choice. The name, the button and the garment follow the dot. */
-  const title = el('h1'), about = el('p.unseen', { id: 'about' }), dots = el('div.dots', { role: 'radiogroup', 'aria-label': 'Color', hidden: colors.length < 2 }, ...(colors.length < 2 ? [] : colors.map((c) => { const spot = el('span'); spot.style.setProperty('--dye', c.dot); return el('label', {}, el('input', { type: 'radio', name: 'color', value: c.id, 'aria-label': c.name }), spot); })));
+  const title = el('h1'), about = el('p.unseen', { id: 'about' }), colorNews = el('p.unseen', { role: 'status' }), dots = el('div.dots', { role: 'radiogroup', 'aria-label': 'Color', hidden: colors.length < 2 }, ...(colors.length < 2 ? [] : colors.map((c) => { const spot = el('span'); spot.style.setProperty('--dye', c.dot); return el('label', {}, el('input', { type: 'radio', name: 'color', value: c.id, 'aria-label': c.name }), spot); })));
   const name = () => { title.textContent = nameOf(id, color); about.textContent = altOf(id, color); hold.setAttribute('aria-label', `Look closer: ${title.textContent}`); if (colors.length < 2) return;
     const { dot } = colors.find((c) => c.id === color); $(`[value="${color}"]`, dots).checked = true; add.classList.add('dyed'); add.style.setProperty('--dye', dot); add.style.setProperty('--on', inkOn(dot)); };
   const choose = (c) => { picked[id] = color = c; name(); document.title = `${title.textContent}. ${TITLE}`; };
-  let asks = 0; dots.onchange = async (e) => { const ask = ++asks, before = colors.find((c) => artOf(id, c.id) === art).id, to = e.target.value; said.textContent = ''; choose(to); add.inert = buy.inert = true; const came = await wear(artOf(id, to)); if (ask !== asks) return; add.inert = buy.inert = false; if (!came) { choose(before); said.textContent = 'That color did not load. Please try again.'; } };
+  let asks = 0;
+  const pickColor = async (to) => { if (to === color) return; const ask = ++asks, before = colors.find((c) => artOf(id, c.id) === art).id; said.textContent = ''; choose(to); add.inert = buy.inert = true; if (ring && !ring.ready) await Promise.race([ring.loadAll(), new Promise((r) => { setTimeout(r, SOON); })]); if (ask !== asks || look !== mine) return; ring?.to(colors.findIndex((c) => c.id === to)); const came = await wear(artOf(id, to)); if (ask !== asks) return; add.inert = buy.inert = false; if (!came) { lost(artOf(id, before)); return; } colorNews.textContent = `${id === 'hoodie' ? 'Jacket' : p.name} preview updated to ${colors.find((c) => c.id === to).name}`; };
+  /** The color did not come: back to the one before. */
+  const lost = (of) => { const c = colors.findIndex((x) => artOf(id, x.id) === of); choose(colors[c].id); ring?.to(c); said.textContent = 'That color did not load. Please try again.'; };
+  dots.onchange = (e) => pickColor(e.target.value);
+  const ring = colors.length > 1 && spin && !plain ? (revolver = new Revolver({ id, front: art, colors, spin, hold, el, landed: () => art === artOf(id, color) })) : null;
+  ring?.place(colors.findIndex((c) => c.id === color));
   name();
-  const help = fit(p, el);
+  const help = fit(p, el, id);
   return [el('article.one', soon,
-    el('div.look', {}, hold, row, told, about),
+    el('div.look', {}, ring?.stage ?? null, hold, row, told, about, colorNews),
     el('div.words', {},
-      el('div.buy', {}, title, el('p.price', {}, money(PRICES[id] * 100)), dots, el('div.pick', {}, el('span', {}, 'Select size'), p.small ? el('span.quiet', {}, 'Runs small') : null, help.button), sizes, said, add, SETTINGS.tax.on ? '' : buy /* there is nowhere here to answer the Texas question */, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), ...notes(el), help.sheet),
+      el('div.buy', {}, title, el('p.price', {}, money(PRICES[id] * 100)), el('div.pick', {}, el('span', {}, 'Select size'), p.small ? el('span.quiet', {}, 'Runs small') : null, help.button), sizes, dots, said, add, SETTINGS.tax.on ? '' : buy /* there is nowhere here to answer the Texas question */, el('p.when', {}, `Usually arrives in ${DAYS[id]} days`), ...notes(el), help.sheet),
       el('section.cloth', { 'aria-label': 'The cloth' },
         el('p.weight', {}, el('span', {}, String(p.gsm), el('small', {}, 'gsm')), el('small.oz', {}, `${p.oz} oz`)),
         el('ul.lines', {}, ...[...p.lines, ORIGIN[id]].filter(Boolean).map((l) => el('li', {}, l))), p.verse ? fold('verse', ...p.verse) : '',
@@ -211,7 +244,7 @@ function basket(canceled) {
     news.textContent = `${b ? `${nameOf(b.id, b.color)}, size ${b.size}, quantity ${b.qty}` : 'Removed'}. ${now.length ? `Total ${money(sum(now).total + taxOn(sum(now).total))}, ${sum(now).missing ? `${money(sum(now).missing)} more for free shipping` : 'free shipping'}` : 'Your bag is empty'}`; };
   const row = (b) => {
     const name = nameOf(b.id, b.color), of = `${name}, size ${b.size}`, key = keyOf(b), button = (says, does, how, sign, off) => el('button', { 'data-key': `${key}-${does}`, 'aria-label': `${says} ${of}`, disabled: off, onclick: () => change(() => how(b), `${key}-${does}`) }, sign);
-    const size = el('select', { 'data-key': `${key}-size`, 'aria-label': `Size of ${name}, now ${b.size}`, onchange: () => { const to = size.value; if (Bag.resize(b, to)) change(() => {}, `${keyOf({ ...b, size: to })}-${matchMedia('(pointer: coarse)').matches ? 'line' : 'size'}`); /* on a phone the focus on a size list opens it */ else { size.value = b.size; said.textContent = FULL; } } }, ...Object.keys(SIZES).map((n) => el('option', { value: n }, n))); size.value = b.size;
+    const size = el('select', { 'data-key': `${key}-size`, 'aria-label': `Size of ${name}, now ${b.size} (${SIZES[b.size]})`, onchange: () => { const to = size.value; if (Bag.resize(b, to)) change(() => {}, `${keyOf({ ...b, size: to })}-${matchMedia('(pointer: coarse)').matches ? 'line' : 'size'}`); /* on a phone the focus on a size list opens it */ else { size.value = b.size; said.textContent = FULL; } } }, ...sizesOf(b.id).map((n) => el('option', { value: n, 'aria-label': `Size ${n} (${SIZES[n]})` }, n))); size.value = b.size;
     return el('li', { tabindex: '-1', 'data-key': `${key}-line` }, el('img', { 'data-id': b.id, src: `img/${artOf(b.id, b.color)}-${PIECES[b.id].first}.webp`, width: 72, height: 90, decoding: 'sync', alt: '' }),
       el('div', {}, el('a', { href: `#${b.id}`, onclick: () => { picked[b.id] = b.color; } }, name), el('label.quiet.resize', {}, 'Size ', size), el('p.quiet.when', {}, `Usually ${DAYS[b.id]} days`),
         el('div.steps', { role: 'group', 'aria-label': `Quantity of ${of}` }, button('One less', 'less', Bag.less, '\u2212', false), el('span', {}, String(b.qty)), button('One more', 'more', Bag.add, '+', !Bag.fits(b))), button('Remove', 'remove', Bag.remove, 'Remove', false)),
@@ -222,7 +255,7 @@ function basket(canceled) {
   const offer = [...rest.filter(frees).sort((a, b) => cents(a) - cents(b)), ...rest.filter((id) => !frees(id))].slice(0, MORE).map((id) => ({ id, color: colorsOf(id)[0]?.id }));
   const more = (o) => { const name = nameOf(o.id, o.color); return el('li', {}, el('img', { 'data-id': o.id, src: `img/${artOf(o.id, o.color)}-${PIECES[o.id].first}.webp`, width: 72, height: 90, alt: '' }),
     el('div', {}, el('a', { href: `#${o.id}`, onclick: () => { picked[o.id] = o.color; } }, name), PIECES[o.id].small ? el('p.quiet', {}, 'Runs small') : null), el('p', {}, money(cents(o.id))),
-    el('div.adds', { role: 'group', 'aria-label': `Add ${name}` }, el('span.quiet', {}, 'Add size'), ...Object.keys(SIZES).map((size) => el('button', { 'aria-label': `Add ${name}, size ${size}`, onclick: () => change(() => Bag.add({ ...o, size }), `${keyOf({ ...o, size })}-more`) }, size)))); };
+    el('div.adds', { role: 'group', 'aria-label': `Add ${name}` }, el('span.quiet', {}, 'Add size'), ...sizesOf(o.id).map((size) => el('button', { 'aria-label': `Add ${name}, size ${size} (${SIZES[size]})`, onclick: () => change(() => Bag.add({ ...o, size }), `${keyOf({ ...o, size })}-more`) }, size)))); };
   return [el('section.basket', {}, el('h1', {}, 'Bag'), ...(bag.length ? [el('ul', {}, ...bag.map(row)), ...(offer.length ? [el('h2.also.quiet', {}, 'Also in the shop'), el('ul.more', {}, ...offer.map(more))] : []), el('p.sum', {}, el('span', {}, shipping ? 'Shipping' : 'Free shipping'), el('span', {}, money(shipping))), missing ? el('p.quiet', {}, `${money(missing)} more for free shipping`) : null, ...(SETTINGS.tax.on ? [el('fieldset.texas', {}, el('legend', {}, 'Shipping to Texas?'), ask(true, 'Yes'), ask(false, 'No')), ...(tax ? [el('p.sum', {}, el('span', {}, `${SETTINGS.tax.name} ${SETTINGS.tax.percent}%`), el('span', {}, money(tax)))] : [])] : []), el('p.total', {}, el('span', {}, 'Total'), el('span', {}, money(total + tax))),
     new Set(bag.map((b) => DAYS[b.id])).size > 1 ? el('p.note', {}, 'Your order may arrive in two parcels.') : '', said, end] : [el('p.said', {}, 'Your bag is empty. ', el('a', { href: '#' }, 'See the pieces'))]))];
 }
@@ -254,7 +287,7 @@ function page() {
   if (spin?.canvas.isConnected && !view) spin.canvas.remove(); // the next page draws on it
   if (look?.turning) angles[look.id] = (look.turned % 360 + 360) % 360;
   if (known && was === 'bag') angles[id] = 0; // it comes out of its small picture there
-  const old = plain ? null : swap(main); close(); close = () => {}; look = null; const gone = tiles; tiles = [];
+  const old = plain ? null : swap(main); close(); close = () => {}; look = null; revolver = null; const gone = tiles; tiles = [];
   main.replaceChildren(...(known ? piece(id, !!from && !!spin?.has(id), back) : view ? VIEWS[id]() : home()));
   was = known || view ? id : ''; $('.back').hidden = !was; document.title = known ? `${$('main h1').textContent}. ${TITLE}` : view ? `${id === 'thanks' ? 'Thank you' : 'Bag'}. ${TITLE}` : TITLE;
   scrollTo(0, was ? 0 : place); if (!first) ((!was && flier && $(`main a.g[href="#${flier}"]`)) || main).focus({ preventScroll: true }); // back on the front page: on the piece you came from

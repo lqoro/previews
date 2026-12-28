@@ -1,12 +1,13 @@
 // The bag and the trip to Stripe. The server alone decides prices and what may be ordered.
 import { PIECES } from './pieces.js';
-import { SIZES } from './sizes.js';
+import { SIZES, LARGEST } from './sizes.js';
 import { colored, sold } from './colorway.js';
 
 const KEY = 'lqc-bag', MAX_LINE = 5, MAX_ALL = 10; // the server enforces the same limits
-const valid = (l) => Object.hasOwn(PIECES, l?.id) && Object.hasOwn(SIZES, l?.size) && Number.isInteger(l.qty) && l.qty >= 1 && l.qty <= MAX_LINE && sold(l);
+const hasSize = (id, s) => Object.hasOwn(SIZES, s) && Number(s) <= (LARGEST[id] ?? Infinity);
+const valid = (l) => Object.hasOwn(PIECES, l?.id) && hasSize(l.id, l?.size) && Number.isInteger(l.qty) && l.qty >= 1 && l.qty <= MAX_LINE && sold(l);
 const same = (a) => (b) => a.id === b.id && a.size === b.size && a.color === b.color; // a line is a piece in one size and one color
-const whole = (l) => (Object.hasOwn(PIECES, l?.id) ? colored(l) : null); // a line saved before there were colors gets the default one
+const whole = (l) => (Object.hasOwn(PIECES, l?.id) ? colored({ ...l, size: l?.size !== undefined ? String(l.size) : l?.size }) : null); // a line saved before there were colors gets the default one
 function load() {
   try { const saved = JSON.parse(sessionStorage.getItem(KEY)); return Array.isArray(saved) ? saved.map(whole).filter(valid) : []; } catch { return []; }
 }
@@ -21,7 +22,7 @@ export const count = () => lines.reduce((n, l) => n + l.qty, 0);
 export const fits = (line) => count() < MAX_ALL && (lines.find(same(line))?.qty ?? 0) < MAX_LINE;
 /** line: { id, size, color }, here and below; color only for a piece that has some. */
 export function add(line) {
-  if (!fits(line)) return false;
+  if (!hasSize(line?.id, line?.size) || !fits(line)) return false;
   const { id, size, color } = line, old = lines.find(same(line));
   keep(old ? lines.map((l) => (l === old ? { ...l, qty: l.qty + 1 } : l)) : [...lines, { id, size, qty: 1, color }]);
   return true;
@@ -32,7 +33,7 @@ export function remove(line) { keep(lines.filter((l) => !same(line)(l))); }
  * Returns false, changing nothing, when the two together would pass the limit. */
 export function resize(from, to) {
   const line = lines.find(same(from)), other = lines.find(same({ ...from, size: to }));
-  if (!line || line === other || !Object.hasOwn(SIZES, to)) return true;
+  if (!line || line === other || !hasSize(from.id, to)) return true;
   if (other && other.qty + line.qty > MAX_LINE) return false;
   keep(other ? lines.filter((l) => l !== line).map((l) => (l === other ? { ...l, qty: l.qty + line.qty } : l))
     : lines.map((l) => (l === line ? { ...l, size: to } : l)));

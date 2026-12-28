@@ -15,4 +15,4 @@
 .texas { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 16px; border: 0; padding: 0; } .texas legend { float: left; margin-right: 8px; } .texas label { display: inline-flex; align-items: center; min-height: var(--tap); gap: 6px; }
 .basket.done ul li { display: block; }
 .also { margin-top: 24px; } .basket .more { margin-top: 6px; border-top: 1px solid var(--line); } .basket .more li { padding: 8px 0 4px; row-gap: 0; } .more img { grid-row: 1 / 3; } .basket .more button { text-align: center; }
-.adds { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; } .adds .quiet { margin-right: 6px; } @media (max-width: 379px) { .adds .quiet { flex-basis: 100%; } }
+.adds { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; } .adds .quiet { margin-right: 6px; } @media (max-width: 419px) { .adds .quiet { flex-basis: 100%; } }

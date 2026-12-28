@@ -15,4 +15,7 @@ export const GARMENTS = {
   baby: { ...TEE, hue: [.75, 1.1, 1.02], plain: [.36, .55, .28, .12], deep: 115, near: { front: { src: 'baby-front', boxes: [box(398, 454, 601, 593)] }, back: { src: 'baby-back', boxes: [box(367, 462, 632, 823)] } } },
 };
 // Another color is the same garment with its own files, also for the sharp prints.
-for (const [id, colors] of Object.entries(COLORS)) for (const art of colors.slice(1).map((c) => artOf(id, c.id))) GARMENTS[art] = { ...GARMENTS[id], near: Object.fromEntries(Object.entries(GARMENTS[id].near).map(([side, n]) => [side, { ...n, src: n.src.replace(id, art) }])) };
+for (const [id, colors] of Object.entries(COLORS)) for (const art of colors.map((c) => artOf(id, c.id))) {
+  if (art !== id) GARMENTS[art] = { ...GARMENTS[id], ...(id === 'hoodie' ? { hue: [1, 1, 1] } : {}), near: Object.fromEntries(Object.entries(GARMENTS[id].near).map(([side, n]) => [side, { ...n, src: n.src.replace(id, art) }])) };
+  GARMENTS[`lite/${art}`] = { ...GARMENTS[art], near: {} };
+}

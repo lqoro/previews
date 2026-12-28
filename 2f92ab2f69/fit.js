@@ -1,5 +1,5 @@
 // Size help, one tap from the size buttons: the garment laid flat in inches and centimetres, and how to measure one you own. The numbers are the maker's (`chart` in pieces.js, in cm).
-import { SIZES } from './sizes.js';
+import { SIZES, LARGEST } from './sizes.js';
 
 const INCH = 2.54, inches = (cm) => (cm / INCH + 1e-6).toFixed(1);
 const tall = (cm) => { const all = Math.round(cm / INCH); return `${Math.floor(all / 12)}'${all % 12}" (${cm} cm)`; };
@@ -12,17 +12,17 @@ const HOW = { // the maker's own way of measuring
 const ORDER = ['Chest', 'Length', 'Sleeve', 'Shoulder'];
 
 /** The button and the sheet it opens. p: the piece; el: the maker of elements in shop.js. */
-export function fit(p, el) {
-  const rows = ORDER.filter((n) => p.chart[n]), letters = Object.values(SIZES), seams = !!p.chart.Shoulder;
+export function fit(p, el, id) {
+  const rows = ORDER.filter((n) => p.chart[n]), nums = Object.keys(SIZES).filter((n) => Number(n) <= (LARGEST[id] ?? Infinity)), letters = nums.map((n) => SIZES[n]), seams = !!p.chart.Shoulder;
   const cell = (n) => el('td', {}, inches(n), el('small', {}, `${n} cm`));
-  const chart = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...Object.keys(SIZES).map((n) => el('th', { scope: 'col' }, n)))),
+  const chart = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Inches'), ...nums.map((n) => el('th', { scope: 'col' }, n)))),
     el('tbody', {}, ...rows.map((name) => el('tr', {}, el('th', { scope: 'row' }, name), ...letters.map((l) => cell(p.chart[name][l]))))));
   const worn = (p.worn ?? []).map(({ who, cm, size }) => el('p', {}, `${who}, ${tall(cm)}, wears size ${size}.`));
   const shut = el('button.link', { onclick: () => sheet.close() }, 'Close');
   const sheet = el('dialog.fit', { 'aria-labelledby': 'fit', onclick: (e) => { if (e.target === sheet) sheet.close(); } }, el('div', {},
     el('div.fit-top', {}, el('h2', { id: 'fit' }, 'Size help'), shut),
     p.small ? el('p', {}, 'Runs small: smaller than standard sizes. Compare the numbers before you pick.') : null,
-    chart, el('p.quiet', {}, `${Object.entries(SIZES).map(([n, l]) => `${n} = ${l}`).join(', ')}. Garment laid flat. Can vary 0.4 to 1.2 inches (1 to 3 cm).`),
+    chart, el('p.quiet', {}, `${nums.map((n) => `${n} = ${SIZES[n]}`).join(', ')}. Garment laid flat. Can vary 0.4 to 1.2 inches (1 to 3 cm).`),
     ...worn,
     el('h3', {}, 'Measure one you own'), el('p', {}, 'Lay a piece that fits you flat, measure it, and pick the closest size.'),
     el('dl', {}, ...rows.filter((n) => seams || n !== 'Sleeve').flatMap((n) => [el('dt', {}, n), el('dd', {}, HOW[n])])),

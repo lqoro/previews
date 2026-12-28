@@ -91,6 +91,11 @@ export class Spin {
     const { gl } = this, wide = Math.min(3, list.length), high = Math.ceil(list.length / 3); this.#clean(wide * side, high * side);
     return list.map(([id, degrees], i) => { const x = i % 3 * side, y = Math.floor(i / 3) * side; gl.viewport(x, (high * side) - y - side, side, side); this.#one(id, degrees, { wide: side, high: side }, null); return [x, y]; });
   }
+  /** The colors' ring: the nearest garment large, the others half that size beside it; the sheet keeps its size for the whole turn. Gives back [x, y, wide, high] of each one. */
+  ring(list, side) {
+    const { gl } = this, half = Math.floor(side / 2); this.#clean(side * 2, side);
+    return list.map(([id, degrees], i) => { const d = i ? half : side, x = i ? side + (i - 1) % 2 * half : 0, y = i > 2 ? half : 0; gl.viewport(x, side - y - d, d, d); this.#one(id, degrees, { wide: d, high: d }, null); return [x, y, d, d]; });
+  }
   #clean(w, h) { const { gl, canvas } = this; if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); }
   #one(id, degrees, { wide, high, close = 0, resting = true }, cam) {
     const { gl } = this, m = this.#models[id], g = GARMENTS[id], u = this.#at, a = degrees * Math.PI / 180;
