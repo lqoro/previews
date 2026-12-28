@@ -36,8 +36,11 @@ main { flex: 1; display: flex; flex-direction: column; overflow-x: clip; } /* a 
 .g { display: block; text-align: center; min-width: 0; } .g h2 { margin-top: 10px; text-wrap: balance; } .g p { margin-top: 2px; }
 .g:nth-child(3n) { --t: 5.4s; --from: -3s; } .g:nth-child(3n + 1) { --t: 6.6s; --from: -5s; } .g:nth-child(4n) { --t: 7.2s; --from: -8s; }
 @media (hover: hover) { .g:is(:hover, :focus-visible) .turnable .on { opacity: 0; } .g:is(:hover, :focus-visible) .turnable .off { opacity: 1; } }
-@media (min-width: 701px) { /* three across in two rows; a square frame trims the empty space over and under each garment */
-  .room { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; max-width: 1680px; width: 100%; margin: 0 auto; }
+@media (min-width: 701px) { /* two centered in row 1, three across below; a square frame trims the empty space over and under each garment */
+  .room { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 24px; max-width: 1680px; width: 100%; margin: 0 auto; }
+  .g { grid-column: span 2; }
+  .g:first-child { grid-column: 2 / span 2; }
+  .g:nth-child(2) { grid-column: 4 / span 2; }
   .g .pic { aspect-ratio: 1; } .g .turnable > * { object-fit: cover; }
   .g h2 { margin-top: 10%; } /* a turning garment comes out under its square frame by up to 7.5% of its width; the name stays clear of it */
 }

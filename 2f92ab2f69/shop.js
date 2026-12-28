@@ -37,6 +37,11 @@ const FROM_SLUG = { green: 'dark-green', black: 'black', wine: 'jujube-red', pin
 const parseHash = (h = location.hash) => { const [id, slug] = h.slice(1).split('/'); return { id, color: FROM_SLUG[slug] }; };
 const hashOf = (id, color) => { const s = SLUGS[color]; return s ? `#${id}/${s}` : `#${id}`; };
 let fromBag = null; // one-shot { id, size, color } when opening a piece from a bag row
+const COLOR_KEY = 'lqc-hoodie';
+const validHoodie = (c) => colorsOf('hoodie').some((x) => x.id === c);
+const loadHoodie = () => { try { const c = localStorage.getItem(COLOR_KEY); return validHoodie(c) ? c : colorsOf('hoodie')[0]?.id; } catch { return colorsOf('hoodie')[0]?.id; } };
+let keptHoodie = loadHoodie();
+const keepHoodie = (c) => { if (!validHoodie(c)) return; keptHoodie = c; try { localStorage.setItem(COLOR_KEY, c); } catch { /* storage blocked: kept for this visit */ } };
 
 /* ---------- the models: one drawing engine; the still pictures stay wherever it cannot draw ---------- */
 const sizesOf = (id) => Object.keys(SIZES).filter((n) => Number(n) <= (LARGEST[id] ?? Infinity));
@@ -62,15 +67,15 @@ requestAnimationFrame(function tick(now) {
 /** A garment on the front page: turns slowly for as long as it is on the screen. */
 class Tile {
   seen = false; ready = false; sharp = 0;
-  constructor(id, pic) { Object.assign(this, { id, pic, canvas: el('canvas', { 'aria-hidden': 'true' }) }); this.ctx = this.canvas.getContext('2d'); pic.append(this.canvas); }
-  async load() { try { await spin?.load(this.id); this.pic.classList.add('melt'); this.ready = !!spin; } catch (e) { this.failed = true; console.warn('Still picture only:', e.message); } }
+  constructor(id, art, pic) { Object.assign(this, { id, art, pic, canvas: el('canvas', { 'aria-hidden': 'true' }) }); this.ctx = this.canvas.getContext('2d'); pic.append(this.canvas); }
+  async load() { try { await spin?.load(this.art); this.pic.classList.add('melt'); this.ready = !!spin; } catch (e) { this.failed = true; console.warn('Still picture only:', e.message); } }
 }
 /** All the garments on the screen, drawn on one sheet and then each put in its place. */
 function turnAll(dt) {
-  const on = tiles.filter((t) => t.ready && t.seen && spin?.has(t.id)), wide = Math.max(0, ...on.map((t) => t.canvas.clientWidth)); if (!wide || (paused && on.every((t) => t.sharp === wide))) return;
+  const on = tiles.filter((t) => t.ready && t.seen && spin?.has(t.art)), wide = Math.max(0, ...on.map((t) => t.canvas.clientWidth)); if (!wide || (paused && on.every((t) => t.sharp === wide))) return;
   if (!paused) for (const t of on) angles[t.id] = ((angles[t.id] ?? 0) + dt * PACE) % 360;
   const dots = Math.min(3, devicePixelRatio || 1), k = paused ? dots + 1 : Math.max(1, (dots + 1) * ease); // drawn larger than shown, for smooth edges
-  const side = Math.min(1365, Math.round(wide * k)), show = paused ? Math.round(wide * dots) : side, at = spin.sheet(on.map((t) => [t.id, (angles[t.id] ?? 0) + main3d(t.id)]), side); // 1365: three beside each other fit every phone; while they turn the page itself shrinks them, which costs less
+  const side = Math.min(1365, Math.round(wide * k)), show = paused ? Math.round(wide * dots) : side, at = spin.sheet(on.map((t) => [t.art, (angles[t.id] ?? 0) + main3d(t.id)]), side); // 1365: three beside each other fit every phone; while they turn the page itself shrinks them, which costs less
   on.forEach((t, i) => {
     if (t.canvas.width !== show) { t.canvas.width = show; t.canvas.height = show; } else t.ctx.clearRect(0, 0, show, show);
     t.ctx.imageSmoothingQuality = 'high'; t.ctx.drawImage(spin.canvas, ...at[i], side, side, 0, 0, show, show); t.sharp = paused ? wide : 0; t.pic.classList.add('live');
@@ -102,13 +107,22 @@ const fold = (name, title, ...inside) => {
 
 /* ---------- pages ---------- */
 function home() {
-  const links = Object.entries(PIECES).map(([id, p]) => { const n = colorsOf(id).length; return el('a.g', { href: `#${id}` }, picture(id, id, id === 'hoodie'), el('h2', {}, n > 1 ? `${p.home ?? p.name} · ${n} colors` : p.name), el('p', {}, money(PRICES[id] * 100)), el('p.quiet', {}, p.cloth)); });
-  if (spin && !calm.matches) tiles = links.map((a) => new Tile($('.pic', a).dataset.id, $('.pic', a))); close = watch(tiles);
+  const order = Object.keys(PIECES), pants = order.filter((id) => PIECES[id].goes?.id === 'hoodie');
+  const pink = pants.find((id) => PIECES[id].goes.color === colorsOf('hoodie')[0]?.id);
+  const match = pants.find((id) => PIECES[id].goes.color === keptHoodie) ?? pink;
+  const rowed = [pink, ...pants.filter((id) => id !== pink)].map((id) => (id === pink ? match : id === match ? pink : id));
+  const list = ['hoodie', ...rowed, ...order.filter((id) => id !== 'hoodie' && !pants.includes(id))];
+  const links = list.map((id, i) => {
+    const p = PIECES[id], n = colorsOf(id).length, color = id === 'hoodie' ? keptHoodie : undefined, art = color ? artOf(id, color) : id;
+    return el('a.g', { href: color ? hashOf(id, color) : `#${id}` }, picture(id, art, i < 2), el('h2', {}, n > 1 ? `${p.home ?? p.name} · ${n} colors` : p.name), el('p', {}, money(PRICES[id] * 100)), el('p.quiet', {}, p.cloth));
+  });
+  if (spin && !calm.matches) tiles = list.map((id, i) => new Tile(id, id === 'hoodie' ? artOf(id, keptHoodie) : id, $('.pic', links[i]))); close = watch(tiles);
   return [el('h1.unseen', {}, 'LQC shop, design preview'), FREE_LINE ? el('p.free', {}, FREE_LINE) : '', el('div.room', {}, ...links)];
 }
 function piece(id, arrived, back, routeColor) { // back: the piece, size and color of a "Buy now" that was canceled at Stripe
   const rawBag = fromBag?.id === id ? fromBag : history.state?.bagRow; fromBag = null;
   const p = PIECES[id], colors = colorsOf(id), kept = back ?? Bag.tried(id); let color = (colors.find((c) => c.id === (back?.color ?? routeColor)) ?? colors[0])?.id, art = artOf(id, color), want = art; // art: the color that shows; want: the one it is changing to
+  if (id === 'hoodie') keepHoodie(color);
   const bagRow = !back && rawBag?.id === id && rawBag.color === color && Bag.read().some((l) => l.id === id && l.size === rawBag.size && l.color === color) ? rawBag : null;
   if (bagRow) history.replaceState({ ...history.state, bagRow }, '', location.href);
   else if (history.state?.bagRow) { const { bagRow: _, ...rest } = history.state; history.replaceState(rest, '', location.href); }
@@ -226,7 +240,7 @@ function piece(id, arrived, back, routeColor) { // back: the piece, size and col
     goes.replaceChildren(el('a', { href: hashOf(mate.id, mate.color) }, el('img', { 'data-id': mate.id, src: `img/${artOf(mate.id, mate.color)}-${PIECES[mate.id].first}.webp`, width: 72, height: 90, alt: '' }), el('span', {}, el('span.quiet', {}, 'Goes with '), nameOf(mate.id, mate.color), ' ', el('span.cost', {}, money(PRICES[mate.id] * 100))))); };
   const name = () => { partner(); title.textContent = nameOf(id, color); about.textContent = altOf(id, color, sideOf(stops[mine.stop])); hold.setAttribute('aria-label', `Look closer: ${title.textContent}`); if (colors.length < 2) { fitting.dye(null, null, title.textContent); return; }
     const { dot } = colors.find((c) => c.id === color); $(`[value="${color}"]`, dots).checked = true; add.classList.add('dyed'); add.style.setProperty('--dye', dot); add.style.setProperty('--on', inkOn(dot)); fitting.dye(dot, inkOn(dot), title.textContent); };
-  const choose = (c) => { color = c; name(); if (look === mine) { const state = history.state?.bagRow && history.state.bagRow.color !== c ? (({ bagRow: _, ...rest }) => rest)(history.state) : history.state; history.replaceState(state, '', hashOf(id, c)); } document.title = `${title.textContent}. ${TITLE}`; };
+  const choose = (c) => { color = c; if (id === 'hoodie') keepHoodie(c); name(); if (look === mine) { const state = history.state?.bagRow && history.state.bagRow.color !== c ? (({ bagRow: _, ...rest }) => rest)(history.state) : history.state; history.replaceState(state, '', hashOf(id, c)); } document.title = `${title.textContent}. ${TITLE}`; };
   let asks = 0;
   const pickColor = async (to) => { if (to === color) return; const ask = ++asks, before = colors.find((c) => artOf(id, c.id) === art).id; said.textContent = ''; choose(to); add.inert = buy.inert = true; if (ring && !ring.ready) await Promise.race([ring.loadAll(), new Promise((r) => { setTimeout(r, SOON); })]); if (ask !== asks || look !== mine) return; ring?.to(colors.findIndex((c) => c.id === to)); const came = await wear(artOf(id, to)); if (ask !== asks) return; add.inert = buy.inert = false; if (!came) { lost(artOf(id, before)); return; } colorNews.textContent = `${id === 'hoodie' ? 'Zip hoodie' : p.name} preview updated to ${colors.find((c) => c.id === to).name}`; };
   /** The color did not come: back to the one before. */
@@ -320,11 +334,11 @@ function page() {
   if (look?.turning) angles[look.id] = (look.turned % 360 + 360) % 360;
   if (known && was) angles[id] = 0; // it comes out of its small picture there: in the bag, or under what it goes with
   const old = plain ? null : swap(main); close(); close = () => {}; look = null; revolver = null; const gone = tiles; tiles = [];
-  main.replaceChildren(...(known ? piece(id, !!from && !!spin?.has(id), back, routeColor) : view ? VIEWS[id]() : home()));
+  main.replaceChildren(...(known ? piece(id, !!from && !!spin?.has(artOf(id, back?.color ?? routeColor)), back, routeColor) : view ? VIEWS[id]() : home()));
   was = known || view ? id : ''; $('.back').hidden = !was; document.title = known ? `${$('main h1').textContent}. ${TITLE}` : view ? `${id === 'thanks' ? 'Thank you' : 'Bag'}. ${TITLE}` : TITLE;
-  scrollTo(0, was ? 0 : place); if (!first) ((!was && flier && $(`main a.g[href="#${flier}"]`)) || main).focus({ preventScroll: true }); // back on the front page: on the piece you came from
-  for (const t of tiles) { const r = t.pic.getBoundingClientRect(); t.seen = r.bottom > 0 && r.top < innerHeight; t.ready = !!spin?.has(t.id); } if (tiles.length && spin) turnAll(0); // drawn before anyone sees the page
-  if (look && spin?.has(id)) { if (look.idle) look.extra = short(angles[id] ?? 0); look.tick(0, performance.now(), paused); }
+  scrollTo(0, was ? 0 : place); if (!first) ((!was && flier && $(`main a.g[href="#${flier}"], main a.g[href^="#${flier}/"]`)) || main).focus({ preventScroll: true }); // back on the front page: on the piece you came from
+  for (const t of tiles) { const r = t.pic.getBoundingClientRect(); t.seen = r.bottom > 0 && r.top < innerHeight; t.ready = !!spin?.has(t.art); } if (tiles.length && spin) turnAll(0); // drawn before anyone sees the page
+  if (look && spin?.has(artOf(id, back?.color ?? routeColor))) { if (look.idle) look.extra = short(angles[id] ?? 0); look.tick(0, performance.now(), paused); }
   const target = !from ? null : look ? $('.hold') : $(`main [data-id="${flier}"]`); if (target) { fly(target, from, look ? look.box() : boxOf(target)); if (!view) old.hide(flier); }
   if (old && was && from && tall > 0) appear($('header')); // it was scrolled away, so it comes in with the words
   if (old) old.leave(main, () => { for (const t of gone) t.canvas.width = 0; }); else for (const t of gone) t.canvas.width = 0; // gives the pictures' memory back
@@ -340,5 +354,8 @@ const dark = () => document.documentElement.dataset.mode === 'dark', nameMode = 
 modeButton.onclick = () => switchMode(); addEventListener('mode', nameMode); nameMode();
 $('footer').append(...Object.entries(LINKS).filter(([, href]) => href).map(([name, href]) => el('a', { href }, name)));
 tally(); page();
-addEventListener('pageshow', (e) => { if (e.persisted) { tally(); page(); } });
-addEventListener('storage', (e) => { if (e.key !== null && e.key !== 'lqc-bag') return; tally(); if (was === 'bag') main.replaceChildren(...basket()); });
+addEventListener('pageshow', (e) => { if (e.persisted) { keptHoodie = loadHoodie(); tally(); page(); } });
+addEventListener('storage', (e) => {
+  if (e.key === COLOR_KEY || e.key === null) { keptHoodie = loadHoodie(); if (!was) page(); }
+  if (e.key !== null && e.key !== 'lqc-bag') return; tally(); if (was === 'bag') main.replaceChildren(...basket());
+});
